@@ -1,0 +1,62 @@
+ma<template>
+  <nav class="global-navigation-bar container">
+    <ul>
+      <li><img
+          src="https://www.bmw.de/content/dam/bmw/common/images/logo-icons/BMW/BMW_White_Logo.svg.asset.1670245093434.svg"
+          alt="BMW Logo"
+          style="height: 52px; padding-left: 12px;"
+      /></li>
+    </ul>
+    <ul>
+      <li class="global-navigation-link">
+        <NuxtLink to="https://www.bmw.de/de/fastlane/bmw-partner.html" aria-label="BWM Händlerübersicht">
+          <UIcon name="lineicons:heart" :size="26"/>
+        </NuxtLink>
+      </li>
+      <li>
+        <NuxtLink to="/ziel" aria-label="Zum Ziel">
+          <UIcon name="lineicons:cart-1" :size="26"/>
+        </NuxtLink>
+      </li>
+      <li>
+        <NuxtLink
+            to="https://customer.bmwgroup.com/oneid/#/login?client=bmwwebcom&country=DE&language=de&brand=bmw&scope=svds%20remote_services%20vehicle_data%20authenticate_user%20smacc%20fupo%20cesim%20perseus&response_type=code&redirect_uri=https%3A%2F%2Fwww.bmw.de%2Fstatic%2Flogin%2Ftoken-handler&state=eyJyZXR1cm5VUkwiOiJodHRwczovL3d3dy5ibXcuZGUvZGUtZGUvbXlibXcvZ2FyYWdlL3dpc2hsaXN0IiwiZGF0YSI6eyJsYW5ndWFnZSI6ImRlIiwiY291bnRyeSI6ImRlIiwiYnJhbmQiOiJibXcifX0="
+            aria-label="BWM ID Anmeldung">
+          <UIcon name="lineicons:heart" :size="26"/>
+        </NuxtLink>
+      </li>
+      <li>
+        <NuxtLink to="https://www.bmw.de/de/fastlane/bmw-partner.html" aria-label="BWM Händlerübersicht">
+          <UIcon name="lineicons:map-marker-5" :size="26"/>
+        </NuxtLink>
+      </li>
+    </ul>
+  </nav>
+  <div class="global-navigation-bar-border-wrapper container">
+    <div class="global-navigation-bar-border" />
+  </div>
+</template>
+<script setup lang="ts">
+</script>
+
+<style scoped>
+.global-navigation-bar {
+  height: 84px;
+}
+
+.global-navigation-bar-border-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-left: 12px;
+  padding-right: 12px;
+  box-sizing: border-box;
+}
+
+.global-navigation-bar-border {
+  height: 1px;
+  width: 100%;
+  background-color: #000;
+}
+
+</style>
