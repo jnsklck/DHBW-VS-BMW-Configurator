@@ -349,15 +349,18 @@ onMounted(() => {
   gap: 4px;
   padding: 0;
   height: 100%;
-  outline: none;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .dropdown-button:focus {
-  outline: none;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .dropdown-button:focus-visible {
-  outline: none;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 /* Icon Farben */
