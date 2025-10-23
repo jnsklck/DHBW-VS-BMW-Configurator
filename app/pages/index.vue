@@ -7,6 +7,6 @@
 
 <style>
 .container {
-  max-width: 1728px;
+  max-width: 1920px;
 }
 </style>

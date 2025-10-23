@@ -1,6 +1,7 @@
 <template>
 	<div>
 		<nav-bar />
+    <BackgroundVideo />
 		<main class="container">
 			<slot />
 		</main>
