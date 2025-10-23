@@ -56,7 +56,7 @@
   position: absolute;
   inset: 0;
   z-index: 1; /* unter dem Blocker, über dem iframe */
-  background: rgba(0,0,0,0.25);
+  background: rgba(0, 0, 0, 0.25);
   pointer-events: none; /* lässt Interaktionen durch */
 }
 </style>

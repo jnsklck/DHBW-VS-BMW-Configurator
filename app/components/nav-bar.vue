@@ -17,7 +17,8 @@
           />
         </li>
         <li class="nav-item">
-          <NuxtLink to="/modelle" id="first-nav-item" class="nav-text-link nav-bar-font">Alle Modelle & Konfigurator</NuxtLink>
+          <NuxtLink to="/modelle" id="first-nav-item" class="nav-text-link nav-bar-font">Alle Modelle & Konfigurator
+          </NuxtLink>
         </li>
         <li class="nav-item dropdown-item">
           <button @click="toggleDropdown('elektro')" class="nav-text-link nav-bar-font dropdown-button">
@@ -52,7 +53,8 @@
       </ul>
       <ul class="nav-list nav-list-right">
         <li class="nav-item">
-          <NuxtLink to="https://www.bmw.de/de/fastlane/bmw-partner.html" aria-label="BWM Händlerübersicht" class="nav-icon-link">
+          <NuxtLink to="https://www.bmw.de/de/fastlane/bmw-partner.html" aria-label="BWM Händlerübersicht"
+                    class="nav-icon-link">
             <UIcon
                 name="lineicons:heart"
                 :size="20"
@@ -61,7 +63,8 @@
           </NuxtLink>
         </li>
         <li class="nav-item">
-          <NuxtLink to="https://www.bmw.de/de/shop/ls/cart/digital-services" aria-label="BMW Warenkorb" class="nav-icon-link">
+          <NuxtLink to="https://www.bmw.de/de/shop/ls/cart/digital-services" aria-label="BMW Warenkorb"
+                    class="nav-icon-link">
             <UIcon
                 name="lineicons:cart-1"
                 :size="20"
@@ -82,7 +85,8 @@
           </NuxtLink>
         </li>
         <li class="nav-item">
-          <NuxtLink to="https://www.bmw.de/de/fastlane/bmw-partner.html" aria-label="BWM Händlerübersicht" class="nav-icon-link">
+          <NuxtLink to="https://www.bmw.de/de/fastlane/bmw-partner.html" aria-label="BWM Händlerübersicht"
+                    class="nav-icon-link">
             <UIcon
                 name="lineicons:map-marker-5"
                 :size="20"
@@ -431,17 +435,6 @@ onMounted(() => {
 .dropdown-link:hover {
   color: rgb(28, 105, 212);
   transform: translateX(4px);
-}
-
-/* Transition Animation */
-.dropdown-fade-enter-active,
-.dropdown-fade-leave-active {
-  transition: opacity 0.3s ease;
-}
-
-.dropdown-fade-enter-from,
-.dropdown-fade-leave-to {
-  opacity: 0;
 }
 
 .dropdown-fade-enter-active .dropdown-content-wrapper {
