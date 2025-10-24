@@ -60,10 +60,10 @@
       </ul>
       <ul class="nav-list nav-list-right">
         <li class="nav-item">
-          <NuxtLink to="https://www.bmw.de/de/fastlane/bmw-partner.html" aria-label="BWM Händlerübersicht"
+          <NuxtLink to="https://customer.bmwgroup.com/oneid/#/login?client=bmwwebcom&country=DE&language=de&brand=bmw&scope=svds%20remote_services%20vehicle_data%20authenticate_user%20smacc%20fupo%20cesim%20perseus%20gcdm%3Acil%3Acardata%3Acreate%20gcdm%3Acil%3Acardata%3Adelete%20gcdm%3Acil%3Acardata%3Aread%20gcdm%3Acil%3Acardata%3Aupdate&response_type=code&redirect_uri=https%3A%2F%2Fwww.bmw.de%2Fstatic%2Flogin%2Ftoken-handler&state=eyJyZXR1cm5VUkwiOiJodHRwczovL3d3dy5ibXcuZGUvZGUvaG9tZS5odG1sP2ZseW91dD1vcGVuIiwiZGF0YSI6eyJsYW5ndWFnZSI6ImRlIiwiY291bnRyeSI6IkRFIiwiYnJhbmQiOiJibXcifX0%3D&epaas_consenttoken=19a1839649aa7b5a2a24fb1376b000000030ZGVfREV8ZHMyfmJtdy1kZQ" aria-label="My BMW"
                     class="nav-icon-link">
             <UIcon
-                name="lineicons:heart"
+                name="lineicons:user-4"
                 :size="20"
                 :class="activeDropdown ? 'icon-dark' : 'icon-light'"
             />
