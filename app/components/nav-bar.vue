@@ -21,10 +21,10 @@
           </NuxtLink>
         </li>
         <li class="nav-item dropdown-item">
-          <button @click="toggleDropdown('elektro')" class="nav-bar-font dropdown-button">
+          <button @click="toggleDropdown('electric')" class="nav-bar-font dropdown-button">
             Elektrofahrzeuge
             <UIcon
-                name="lineicons:chevron-down"
+                :name="activeDropdown === 'electric' ? 'lineicons:chevron-up' : 'lineicons:chevron-down'"
                 :size="24"
                 :class="activeDropdown ? 'icon-dark' : 'icon-light'"
             />
@@ -34,17 +34,17 @@
           <button @click="toggleDropdown('shop')" class=" nav-bar-font dropdown-button">
             Online-Kaufen
             <UIcon
-                name="lineicons:chevron-down"
+                :name="activeDropdown === 'shop' ? 'lineicons:chevron-up' : 'lineicons:chevron-down'"
                 :size="24"
                 :class="activeDropdown ? 'icon-dark' : 'icon-light'"
             />
           </button>
         </li>
         <li class="nav-item dropdown-item">
-          <button @click="toggleDropdown('mehr')" class="nav-bar-font dropdown-button">
+          <button @click="toggleDropdown('more')" class="nav-bar-font dropdown-button">
             Mehr BMW
             <UIcon
-                name="lineicons:chevron-down"
+                :name="activeDropdown === 'more' ? 'lineicons:chevron-up' : 'lineicons:chevron-down'"
                 :size="24"
                 :class="activeDropdown ? 'icon-dark' : 'icon-light'"
             />
@@ -106,7 +106,7 @@
       <div class="dropdown-content-wrapper" @click.stop>
         <div class="dropdown-content container">
           <!-- Elektrofahrzeuge Dropdown -->
-          <div v-if="activeDropdown === 'elektro'" class="dropdown-grid">
+          <div v-if="activeDropdown === 'electric'" class="dropdown-grid">
             <div class="dropdown-section">
               <h3 class="dropdown-title">Elektrofahrzeuge</h3>
               <NuxtLink to="https://www.bmw.de/de/elektroauto.html" class="dropdown-link">BMW Elektroautos</NuxtLink>
@@ -172,7 +172,7 @@
           </div>
 
           <!-- Mehr BMW Dropdown -->
-          <div v-if="activeDropdown === 'mehr'" class="dropdown-grid">
+          <div v-if="activeDropdown === 'more'" class="dropdown-grid">
             <div class="dropdown-section">
               <h3 class="dropdown-title">Service & Support</h3>
               <NuxtLink to="/service" class="dropdown-link">Service Übersicht</NuxtLink>
@@ -274,7 +274,6 @@ onMounted(() => {
   padding: 0 18px 0 20px !important;
   text-decoration: none;
 }
-
 
 /* ensures right icons and first link are correctly vertically centered to the other elements */
 .nav-item {
