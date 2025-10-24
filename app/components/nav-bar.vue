@@ -2,19 +2,21 @@
   <div class="navbar-wrapper" :class="{ 'dropdown-open': activeDropdown }">
     <nav class="global-navigation-bar container">
       <ul class="nav-list">
-        <li class="nav-item">
-          <img
-              v-if="!activeDropdown"
-              src="https://www.bmw.de/content/dam/bmw/common/images/logo-icons/BMW/BMW_White_Logo.svg.asset.1670245093434.svg"
-              alt="BMW Logo"
-              class="bmw-logo"
-          />
-          <img
-              v-else
-              src="https://www.bmw.de/content/dam/bmw/common/images/logo-icons/BMW/BMW_Grey-Colour_RGB.svg.asset.1756199978277.svg"
-              alt="BMW Logo"
-              class="bmw-logo"
-          />
+        <li id="BMW-logo-nav-bar-item" class="nav-item">
+          <NuxtLink to="/" aria-label="BMW Homepage">
+            <img
+                v-if="!activeDropdown"
+                src="https://www.bmw.de/content/dam/bmw/common/images/logo-icons/BMW/BMW_White_Logo.svg.asset.1670245093434.svg"
+                alt="BMW Logo"
+                class="bmw-logo"
+            />
+            <img
+                v-else
+                src="https://www.bmw.de/content/dam/bmw/common/images/logo-icons/BMW/BMW_Grey-Colour_RGB.svg.asset.1756199978277.svg"
+                alt="BMW Logo"
+                class="bmw-logo"
+            />
+          </NuxtLink>
         </li>
         <li class="nav-item">
           <NuxtLink to="/modelle" id="first-nav-item" class="nav-bar-font">Alle Modelle & Konfigurator
@@ -313,6 +315,11 @@ onMounted(() => {
   transform: scaleX(1);
 }
 
+/* Ensures the BMW logo is not underlines on hover */
+#BMW-logo-nav-bar-item:hover::after {
+  transform: scaleX(0);
+}
+
 /* Change Text color when hovering over text */
 .nav-item:hover .nav-bar-font {
   color: rgb(28, 105, 212) !important;
@@ -330,6 +337,8 @@ onMounted(() => {
   width: auto;
   display: block;
   transition: opacity 0.2s ease;
+  cursor: pointer;
+  pointer-events: auto;
 }
 
 /* styling for the wrapper of the thin line below the navbar */
