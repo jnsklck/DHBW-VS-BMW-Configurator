@@ -279,12 +279,42 @@ onMounted(() => {
 .nav-item {
   display: flex;
   align-items: center;
+  position: relative;
   height: 100%;
 }
 
 /* ensures the chevron icon is directly next to the text */
 .nav-item:first-child {
   padding-left: 0;
+}
+
+/* Style Blue underline */
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: rgb(28, 105, 212);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+/* Blue underline on hover */
+.nav-item:hover::after {
+  transform: scaleX(1);
+}
+
+/* Change Text color when hovering over text */
+.nav-item:hover .nav-bar-font {
+  color: rgb(28, 105, 212) !important;
+}
+
+/* Change Icon color when hovering over icons */
+.nav-item:hover .icon-light,
+.nav-item:hover .icon-dark {
+  color: rgb(28, 105, 212) !important;
 }
 
 /* BMW logo styling and transition to dark logo */
