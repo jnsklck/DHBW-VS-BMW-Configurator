@@ -21,32 +21,39 @@
           </NuxtLink>
         </li>
         <li class="nav-item dropdown-item">
-          <button @click="toggleDropdown('electric')" class="nav-bar-font dropdown-button">
+          <button @click="toggleDropdown('electric')" class="nav-bar-font dropdown-button"
+                  :style="{ color: activeDropdown === 'electric' ? 'rgb(28, 105, 212)' : '' }">
             Elektrofahrzeuge
+
             <UIcon
                 :name="activeDropdown === 'electric' ? 'lineicons:chevron-up' : 'lineicons:chevron-down'"
                 :size="24"
                 :class="activeDropdown ? 'icon-dark' : 'icon-light'"
+                :style="{ color: activeDropdown === 'electric' ? 'rgb(28, 105, 212)' : '' }"
             />
           </button>
         </li>
         <li class="nav-item dropdown-item">
-          <button @click="toggleDropdown('shop')" class=" nav-bar-font dropdown-button">
+          <button @click="toggleDropdown('shop')" class=" nav-bar-font dropdown-button"
+                  :style="{ color: activeDropdown === 'shop' ? 'rgb(28, 105, 212)' : '' }">
             Online-Kaufen
             <UIcon
                 :name="activeDropdown === 'shop' ? 'lineicons:chevron-up' : 'lineicons:chevron-down'"
                 :size="24"
                 :class="activeDropdown ? 'icon-dark' : 'icon-light'"
+                :style="{ color: activeDropdown === 'shop' ? 'rgb(28, 105, 212)' : '' }"
             />
           </button>
         </li>
         <li class="nav-item dropdown-item">
-          <button @click="toggleDropdown('more')" class="nav-bar-font dropdown-button">
+          <button @click="toggleDropdown('more')" class="nav-bar-font dropdown-button"
+                  :style="{ color: activeDropdown === 'more' ? 'rgb(28, 105, 212)' : '' }">
             Mehr BMW
             <UIcon
                 :name="activeDropdown === 'more' ? 'lineicons:chevron-up' : 'lineicons:chevron-down'"
                 :size="24"
                 :class="activeDropdown ? 'icon-dark' : 'icon-light'"
+                :style="{ color: activeDropdown === 'more' ? 'rgb(28, 105, 212)' : '' }"
             />
           </button>
         </li>
