@@ -17,11 +17,11 @@
           />
         </li>
         <li class="nav-item">
-          <NuxtLink to="/modelle" id="first-nav-item" class="nav-text-link nav-bar-font">Alle Modelle & Konfigurator
+          <NuxtLink to="/modelle" id="first-nav-item" class="nav-bar-font">Alle Modelle & Konfigurator
           </NuxtLink>
         </li>
         <li class="nav-item dropdown-item">
-          <button @click="toggleDropdown('elektro')" class="nav-text-link nav-bar-font dropdown-button">
+          <button @click="toggleDropdown('elektro')" class="nav-bar-font dropdown-button">
             Elektrofahrzeuge
             <UIcon
                 name="lineicons:chevron-down"
@@ -31,7 +31,7 @@
           </button>
         </li>
         <li class="nav-item dropdown-item">
-          <button @click="toggleDropdown('shop')" class="nav-text-link nav-bar-font dropdown-button">
+          <button @click="toggleDropdown('shop')" class=" nav-bar-font dropdown-button">
             Online-Kaufen
             <UIcon
                 name="lineicons:chevron-down"
@@ -41,7 +41,7 @@
           </button>
         </li>
         <li class="nav-item dropdown-item">
-          <button @click="toggleDropdown('mehr')" class="nav-text-link nav-bar-font dropdown-button">
+          <button @click="toggleDropdown('mehr')" class="nav-bar-font dropdown-button">
             Mehr BMW
             <UIcon
                 name="lineicons:chevron-down"
@@ -223,6 +223,7 @@ onMounted(() => {
 
 <style scoped>
 
+/* Sets container width for the navbar */
 .container {
   max-width: 1728px;
   margin: 0 auto;
@@ -239,10 +240,12 @@ onMounted(() => {
   z-index: 100;
 }
 
+/* changes the background color of the navbar (max page width) when the dropdown is open */
 .navbar-wrapper.dropdown-open {
   background-color: #ffffff;
 }
 
+/* sets height and layout of the navbar */
 .global-navigation-bar {
   height: 84px;
   display: flex;
@@ -250,6 +253,7 @@ onMounted(() => {
   align-items: center;
 }
 
+/* Layout for the 4 buttons on the left side of the navbar */
 .nav-list {
   display: flex;
   align-items: center;
@@ -260,26 +264,30 @@ onMounted(() => {
   height: 100%;
 }
 
+/* Layout for the 4 buttons on the right side of the navbar */
 .nav-list-right {
   gap: 0;
 }
 
+/* Specific padding for the first nav item bc it is not a button */
 #first-nav-item {
   padding: 0 18px 0 20px !important;
 }
 
+
+/* ensures right icons and first link are correctly vertically centered to the other elements */
 .nav-item {
   display: flex;
   align-items: center;
   height: 100%;
-  margin: 0;
-  padding: 0 12px;
 }
 
+/* ensures the chevron icon is directly next to the text */
 .nav-item:first-child {
   padding-left: 0;
 }
 
+/* BMW logo styling and transition to dark logo */
 .bmw-logo {
   height: 52px;
   width: auto;
@@ -287,6 +295,7 @@ onMounted(() => {
   transition: opacity 0.2s ease;
 }
 
+/* styling for the wrapper of the thin line below the navbar */
 .global-navigation-bar-border-wrapper {
   width: 100%;
   display: flex;
@@ -294,11 +303,7 @@ onMounted(() => {
   box-sizing: border-box;
 }
 
-.global-navigation-bar, .global-navigation-bar-border-wrapper {
-  position: relative;
-  z-index: 100;
-}
-
+/* styling for the thin line below the navbar and transition do dark line */
 .global-navigation-bar-border {
   height: 1px;
   width: 100%;
@@ -306,10 +311,18 @@ onMounted(() => {
   transition: background-color 0.3s ease;
 }
 
+/* ensures the navbar, thin line and dropdown menus appear in front of the video */
+.global-navigation-bar, .global-navigation-bar-border-wrapper .dropdown-item {
+  position: relative;
+  z-index: 100;
+}
+
+/* sets color of the thin line to dark grey when dropdown is open */
 .navbar-wrapper.dropdown-open .global-navigation-bar-border {
   background-color: #666666;
 }
 
+/* text styling for navbar buttons */
 .nav-bar-font {
   font-family: "bmwTypeNextWeb", "Arial", "Helvetica", "Roboto", sans-serif;
   font-weight: 700;
@@ -319,31 +332,20 @@ onMounted(() => {
   transition: color 0.3s ease;
 }
 
+/* changes font color to dark grey when dropdown is open */
 .navbar-wrapper.dropdown-open .nav-bar-font {
   color: #666666;
 }
 
-.nav-text-link {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  padding: 0;
-  height: 100%;
-}
-
+/* ensures propper spacing between icons on the right */
 .nav-icon-link {
   display: flex;
   align-items: center;
   justify-content: center;
-  text-decoration: none;
   padding: 0 12px;
-  height: 100%;
 }
 
-.dropdown-item {
-  position: relative;
-}
-
+/* aligns chevrons and removes all button effects */
 .dropdown-button {
   background: none;
   border: none;
@@ -357,28 +359,19 @@ onMounted(() => {
   box-shadow: none !important;
 }
 
-.dropdown-button:focus {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-.dropdown-button:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-/* Icon Farben */
+/* Icons light Version */
 .icon-light {
   color: #ffffff;
   transition: color 0.3s ease;
 }
 
+/* Icons dark Version */
 .icon-dark {
   color: #666666;
   transition: color 0.3s ease;
 }
 
-/* Full-Width Dropdown Styles */
+/* Ensures correct position of dropdown menu, z-index and darker background color when dropdown is open */
 .dropdown-overlay {
   position: fixed;
   top: 85px;
@@ -390,27 +383,33 @@ onMounted(() => {
   overflow-y: auto;
 }
 
+
+/* ensures correct color of dropdown menu */
 .dropdown-content-wrapper {
   width: 100%;
   background-color: #ffffff;
 }
 
+/* Adds padding to the dropdown */
 .dropdown-content {
   margin: 0 auto;
   padding: 80px 12px;
 }
 
+/* Adds grid for the dropdown sections */
 .dropdown-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 48px;
 }
 
+/* Adds column in the dropdown */
 .dropdown-section {
   display: flex;
   flex-direction: column;
 }
 
+/* Font styling for the headers in the dropdown */
 .dropdown-title {
   font-family: "bmwTypeNextWeb", "Arial", "Helvetica", "Roboto", sans-serif;
   font-weight: 300;
@@ -420,6 +419,7 @@ onMounted(() => {
   margin: 0 0 32px 0;
 }
 
+/* Font styling for the links in the dropdown */
 .dropdown-link {
   display: block;
   color: #262626;
@@ -432,26 +432,28 @@ onMounted(() => {
   transition: color 0.2s, transform 0.2s;
 }
 
+/* Sliding animation for the links in the dropdown on hover */
 .dropdown-link:hover {
   color: rgb(28, 105, 212);
   transform: translateX(4px);
 }
 
-/* Transition Animation */
-.dropdown-fade-enter-active,
-.dropdown-fade-leave-active {
+/* DO NOT REMOVE Transition Animation DO NOT REMOVE */
+.dropdown-fade-enter-active, .dropdown-fade-leave-active {
   transition: opacity 0.3s ease;
 }
 
-.dropdown-fade-enter-from,
-.dropdown-fade-leave-to {
+/* DO NOT REMOVE Transition Animation DO NOT REMOVE */
+.dropdown-fade-enter-from, .dropdown-fade-leave-to {
   opacity: 0;
 }
 
+/* Animation for the dropdown OPENING */
 .dropdown-fade-enter-active .dropdown-content-wrapper {
   animation: slideDown 0.3s ease;
 }
 
+/* Animation for the dropdown OPENING */
 @keyframes slideDown {
   from {
     transform: translateY(-20px);
@@ -463,15 +465,10 @@ onMounted(() => {
   }
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .dropdown-grid {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-
-  .dropdown-content {
-    padding: 32px 16px;
   }
 }
 </style>
