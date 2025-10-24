@@ -272,6 +272,7 @@ onMounted(() => {
 /* Specific padding for the first nav item bc it is not a button */
 #first-nav-item {
   padding: 0 18px 0 20px !important;
+  text-decoration: none;
 }
 
 
