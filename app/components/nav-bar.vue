@@ -437,6 +437,17 @@ onMounted(() => {
   transform: translateX(4px);
 }
 
+/* Transition Animation */
+.dropdown-fade-enter-active,
+.dropdown-fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.dropdown-fade-enter-from,
+.dropdown-fade-leave-to {
+  opacity: 0;
+}
+
 .dropdown-fade-enter-active .dropdown-content-wrapper {
   animation: slideDown 0.3s ease;
 }
