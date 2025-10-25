@@ -8,8 +8,17 @@ export default defineNuxtConfig({
 		"@nuxt/test-utils",
 		"@nuxt/ui",
 	],
+
+    fonts: {
+        families: [
+            {
+                name: 'Rajdhani',
+                provider: 'local',
+            }
+        ],
+    },
 	devtools: { enabled: true },
 
-	css: [],
+	css: ['~/assets/css/main.css'],
 	compatibilityDate: "2025-07-15",
 });

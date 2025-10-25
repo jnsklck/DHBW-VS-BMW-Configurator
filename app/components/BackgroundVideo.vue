@@ -1,5 +1,12 @@
 <template>
   <div class="global-max-width yt-section">
+    <div class="flex flex-col items-center md:items-start text-overlay">
+      <span class="header-font text-white">Mit Hingabe gebaut.</span>
+      <span class="subheader-font text-white">Erleben Sie unsere exklusiven BMW Modelle.</span>
+      <button class="w-[264px] h-[52px] mt-[40px] bg-BMW text-white rounded-xs hover:bg-BMWhover transition-colors" style="cursor: pointer">
+        Jetzt entdecken
+      </button>
+    </div>
     <div class="yt-box" aria-hidden="true">
       <iframe
           class="yt-media"
@@ -21,6 +28,37 @@
 </script>
 
 <style scoped>
+
+.text-overlay {
+  position: absolute;
+  top: 60%;
+  left: 20%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  text-align: center;
+}
+
+.button-font {
+  font-family: 'Rajdhani-Regular', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.header-font {
+  font-family: 'Rajdhani-Regular', sans-serif;
+  font-weight: 300;
+  font-size: 60px;
+  line-height: 84px;
+}
+
+.subheader-font {
+  font-family: 'Rajdhani-Regular', sans-serif;
+  font-weight: 300;
+  font-size: 19px;
+  line-height: 30px;
+}
+
 .yt-section {
   margin-top: -85px;
   position: relative;

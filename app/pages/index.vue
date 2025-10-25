@@ -1,5 +1,5 @@
 <template>
-  <h1>Hello World</h1>
+  <h1 class="text-8xl">Hello World</h1>
 </template>
 
 <script setup lang="ts">

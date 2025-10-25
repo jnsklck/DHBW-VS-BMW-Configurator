@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import url('/fonts/WEB/css/rajdhani.css');
+
+@theme {
+    --color-BMW: rgb(28, 105, 212);
+    --color-BMWhover: rgb(6, 83, 182);
+}
