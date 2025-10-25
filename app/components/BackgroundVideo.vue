@@ -1,5 +1,5 @@
 <template>
-  <div class="container yt-section">
+  <div class="global-max-width yt-section">
     <div class="yt-box" aria-hidden="true">
       <iframe
           class="yt-media"

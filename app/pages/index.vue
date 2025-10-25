@@ -6,7 +6,10 @@
 </script>
 
 <style>
-.container {
+.global-max-width {
   max-width: 1920px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
 }
 </style>

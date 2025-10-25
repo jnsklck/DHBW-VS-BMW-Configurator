@@ -2,7 +2,7 @@
 	<div>
 		<nav-bar />
     <BackgroundVideo />
-		<main class="container">
+		<main class="global-max-width">
 			<slot />
 		</main>
 	</div>

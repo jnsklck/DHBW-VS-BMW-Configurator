@@ -1,6 +1,6 @@
 <template>
   <div class="navbar-wrapper" :class="{ 'dropdown-open': activeDropdown }">
-    <nav class="global-navigation-bar container">
+    <nav class="global-navigation-bar nav-max-width">
       <ul class="nav-list">
         <li id="BMW-logo-nav-bar-item" class="nav-item">
           <NuxtLink to="/" aria-label="BMW Homepage">
@@ -105,7 +105,7 @@
         </li>
       </ul>
     </nav>
-    <div class="global-navigation-bar-border-wrapper container">
+    <div class="global-navigation-bar-border-wrapper nav-max-width">
       <div class="global-navigation-bar-border"/>
     </div>
   </div>
@@ -113,7 +113,7 @@
   <Transition name="dropdown-fade">
     <div v-if="activeDropdown" class="dropdown-overlay" @click="activeDropdown = null">
       <div class="dropdown-content-wrapper" @click.stop>
-        <div class="dropdown-content container">
+        <div class="dropdown-content nav-max-width">
           <!-- Elektrofahrzeuge Dropdown -->
           <div v-if="activeDropdown === 'electric'" class="dropdown-grid">
             <div class="dropdown-section">
@@ -232,10 +232,13 @@ onMounted(() => {
 
 <style scoped>
 
-/* Sets container width for the navbar */
-.container {
+/* Sets width and centers navbar */
+.nav-max-width {
   max-width: 1728px;
   margin: 0 auto;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
 }
 
 /* Navbar Wrapper für Hintergrund */
@@ -280,7 +283,7 @@ onMounted(() => {
 
 /* Specific padding for the first nav item bc it is not a button */
 #first-nav-item {
-  padding: 0 18px 0 20px !important;
+  padding: 0 6px 0 8px !important;
   text-decoration: none;
 }
 
@@ -290,6 +293,7 @@ onMounted(() => {
   align-items: center;
   position: relative;
   height: 100%;
+  padding: 0 12px;
 }
 
 /* ensures the chevron icon is directly next to the text */
@@ -358,7 +362,7 @@ onMounted(() => {
 }
 
 /* ensures the navbar, thin line and dropdown menus appear in front of the video */
-.global-navigation-bar, .global-navigation-bar-border-wrapper .dropdown-item {
+.global-navigation-bar, .global-navigation-bar-border-wrapper {
   position: relative;
   z-index: 100;
 }
@@ -388,7 +392,6 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 12px;
 }
 
 /* aligns chevrons and removes all button effects */

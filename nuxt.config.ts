@@ -10,6 +10,6 @@ export default defineNuxtConfig({
 	],
 	devtools: { enabled: true },
 
-	css: ["@picocss/pico"],
+	css: [],
 	compatibilityDate: "2025-07-15",
 });
