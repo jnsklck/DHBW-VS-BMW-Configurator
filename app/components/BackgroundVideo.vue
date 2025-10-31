@@ -3,7 +3,7 @@
     <div class="flex flex-col items-center md:items-start text-overlay">
       <span class="header-font text-white">Mit Hingabe gebaut.</span>
       <span class="subheader-font text-white">Erleben Sie unsere exklusiven BMW Modelle.</span>
-      <button class="w-[264px] h-[52px] mt-[40px] bg-BMW text-white rounded-xs hover:bg-BMWhover transition-colors" style="cursor: pointer">
+      <button class="w-[264px] h-[52px] mt-[40px] bg-BMW text-white rounded-xs hover:bg-BMWhover transition-colors button-font" style="cursor: pointer">
         Jetzt entdecken
       </button>
     </div>
@@ -12,14 +12,13 @@
           class="yt-media"
           src="https://www.youtube.com/watch?v=D7aVxrTejlU"
           title="Background video"
-          frameborder="0"
           allow="autoplay; fullscreen; picture-in-picture"
           allowfullscreen
-      ></iframe>
-      <!-- Blockiert alle Interaktionen mit dem iframe (inkl. Hover-Overlays) -->
-      <div class="yt-blocker"></div>
+      />
+      <!-- Blockiert alle Interaktionen mit dem Video -->
+      <div class="yt-blocker" />
       <!-- Optional: dunkler Overlay für visuellen Effekt -->
-      <div class="yt-overlay"></div>
+      <div class="yt-overlay" />
     </div>
   </div>
 </template>
@@ -39,21 +38,21 @@
 }
 
 .button-font {
-  font-family: 'Rajdhani-Regular', sans-serif;
-  font-weight: 700;
+  font-family: var(--font-BMW);
+  font-weight: 500;
   font-size: 16px;
   line-height: 26px;
 }
 
 .header-font {
-  font-family: 'Rajdhani-Regular', sans-serif;
+  font-family: var(--font-BMW);
   font-weight: 300;
   font-size: 60px;
   line-height: 84px;
 }
 
 .subheader-font {
-  font-family: 'Rajdhani-Regular', sans-serif;
+  font-family: var(--font-BMW);
   font-weight: 300;
   font-size: 19px;
   line-height: 30px;

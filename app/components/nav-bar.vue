@@ -309,7 +309,7 @@ onMounted(() => {
   left: 0;
   right: 0;
   height: 4px;
-  background-color: rgb(28, 105, 212);
+  background-color: var(--color-BMW);
   transform: scaleX(0);
   transition: transform 0.3s ease;
 }
@@ -326,13 +326,13 @@ onMounted(() => {
 
 /* Change Text color when hovering over text */
 .nav-item:hover .nav-bar-font {
-  color: rgb(28, 105, 212) !important;
+  color: var(--color-BMW) !important;
 }
 
 /* Change Icon color when hovering over icons */
 .nav-item:hover .icon-light,
 .nav-item:hover .icon-dark {
-  color: rgb(28, 105, 212) !important;
+  color: var(--color-BMW) !important;
 }
 
 /* BMW logo styling and transition to dark logo */
@@ -483,7 +483,7 @@ onMounted(() => {
 
 /* Sliding animation for the links in the dropdown on hover */
 .dropdown-link:hover {
-  color: rgb(28, 105, 212);
+  color: var(--color-BMW);
   transform: translateX(4px);
 }
 
