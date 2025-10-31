@@ -10,7 +10,7 @@
     <div class="yt-box" aria-hidden="true">
       <iframe
           class="yt-media"
-          src="https://www.youtube.com/embed/BgC1cRcp_n0?autoplay=1&loop=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&showinfo=0&iv_load_policy=3&enablejsapi=1&playlist=BgC1cRcp_n0"
+          src="https://www.youtube.com/watch?v=D7aVxrTejlU"
           title="Background video"
           frameborder="0"
           allow="autoplay; fullscreen; picture-in-picture"
