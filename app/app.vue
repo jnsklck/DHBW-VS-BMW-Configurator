@@ -1,8 +1,11 @@
 <template>
 <UApp>
-  <NuxtLayout>
-    <NuxtPage />
-  </NuxtLayout>
+  <nav-bar />
+  <UMain>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </UMain>
 </UApp>
 </template>
 

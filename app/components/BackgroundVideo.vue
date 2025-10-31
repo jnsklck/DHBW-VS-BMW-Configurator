@@ -1,5 +1,5 @@
 <template>
-  <div class="global-max-width yt-section">
+  <UContainer class="w-[1920px] yt-section">
     <div class="flex flex-col items-center md:items-start text-overlay">
       <span class="header-font text-white">Mit Hingabe gebaut.</span>
       <span class="subheader-font text-white">Erleben Sie unsere exklusiven BMW Modelle.</span>
@@ -20,7 +20,7 @@
       <!-- Optional: dunkler Overlay für visuellen Effekt -->
       <div class="yt-overlay" />
     </div>
-  </div>
+  </UContainer>
 </template>
 
 <script setup lang="ts">
@@ -38,21 +38,21 @@
 }
 
 .button-font {
-  font-family: var(--font-BMW);
+  font-family: var(--font-BMW), sans-serif;
   font-weight: 500;
   font-size: 16px;
   line-height: 26px;
 }
 
 .header-font {
-  font-family: var(--font-BMW);
+  font-family: var(--font-BMW), sans-serif;
   font-weight: 300;
   font-size: 60px;
   line-height: 84px;
 }
 
 .subheader-font {
-  font-family: var(--font-BMW);
+  font-family: var(--font-BMW), sans-serif;
   font-weight: 300;
   font-size: 19px;
   line-height: 30px;

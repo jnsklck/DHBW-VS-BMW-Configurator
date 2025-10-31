@@ -1,8 +1,12 @@
 <template>
-  <h1 class="text-8xl">Hello World</h1>
+  <div>
+    <BackgroundVideo />
+    <FeatureSelector />
+  </div>
 </template>
 
 <script setup lang="ts">
+
 </script>
 
 <style>

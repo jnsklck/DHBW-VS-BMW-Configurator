@@ -1,5 +1,5 @@
 <template>
-  <div class="navbar-wrapper" :class="{ 'dropdown-open': activeDropdown }">
+  <UContainer class="navbar-wrapper" :class="{ 'dropdown-open': activeDropdown }">
     <nav class="global-navigation-bar nav-max-width">
       <ul class="nav-list">
         <li id="BMW-logo-nav-bar-item" class="nav-item">
@@ -108,7 +108,7 @@
     <div class="global-navigation-bar-border-wrapper nav-max-width">
       <div class="global-navigation-bar-border"/>
     </div>
-  </div>
+  </UContainer>
 
   <Transition name="dropdown-fade">
     <div v-if="activeDropdown" class="dropdown-overlay" @click="activeDropdown = null">
@@ -236,8 +236,6 @@ onMounted(() => {
 .nav-max-width {
   max-width: 1728px;
   margin: 0 auto;
-  margin-left: auto;
-  margin-right: auto;
   box-sizing: border-box;
 }
 

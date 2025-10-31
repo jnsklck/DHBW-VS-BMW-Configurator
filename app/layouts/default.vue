@@ -1,7 +1,5 @@
 <template>
 	<div>
-		<nav-bar />
-    <BackgroundVideo />
 		<main class="global-max-width">
 			<slot />
 		</main>
