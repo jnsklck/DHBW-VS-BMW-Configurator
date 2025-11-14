@@ -67,7 +67,7 @@
             <span class="title-font block">Gebrauchtwagen</span>
           </div>
           <div class="pt-[32px]">
-            <button class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer">
+            <button class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer" @click="() => navigateTo('/construction-page')">
               Gebrauchtwagen suchen
             </button>
           </div>
@@ -102,7 +102,7 @@
             <span class="title-font block">konfigurieren</span>
           </div>
           <div class="pt-[32px]">
-            <button class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer">
+            <button class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer" @click="() => navigateTo('/construction-page')">
               Konfigurieren & Preise
             </button>
           </div>
@@ -137,7 +137,7 @@
             <span class="title-font block">Fahrzeugempfehlung</span>
           </div>
           <div class="pt-[32px]">
-            <button class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer">
+            <button class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer" @click="() => navigateTo('/construction-page')">
               Jetzt testen
             </button>
           </div>
@@ -148,7 +148,6 @@
 </template>
 
 <script setup lang="ts">
-
 </script>
 
 <style scoped>
