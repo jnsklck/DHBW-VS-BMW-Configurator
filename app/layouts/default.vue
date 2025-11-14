@@ -1,8 +1,14 @@
 <template>
 	<div>
-		<main class="global-max-width">
+    <header>
+      <nav-bar />
+    </header>
+		<UMain class="global-max-width">
 			<slot />
-		</main>
+		</UMain>
+    <footer>
+
+    </footer>
 	</div>
 </template>
 

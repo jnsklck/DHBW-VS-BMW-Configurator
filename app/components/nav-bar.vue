@@ -414,7 +414,7 @@ onMounted(() => {
 
 /* Icons dark Version */
 .icon-dark {
-  color: #666666;
+  color: var(--color-BMWblack);
   transition: color 0.3s ease;
 }
 
@@ -462,14 +462,14 @@ onMounted(() => {
   font-weight: 300;
   font-size: 25px;
   line-height: 38px;
-  color: #262626;
+  color: var(--color-BMWblack);
   margin: 0 0 32px 0;
 }
 
 /* Font styling for the links in the dropdown */
 .dropdown-link {
   display: block;
-  color: #262626;
+  color: var(--color-BMWblack);
   text-decoration: none;
   font-family: "bmwTypeNextWeb", "Arial", "Helvetica", "Roboto", sans-serif;
   font-size: 16px;

@@ -39,21 +39,21 @@
 
 .button-font {
   font-family: var(--font-BMW), sans-serif;
-  font-weight: 500;
+  font-weight: 700;
   font-size: 16px;
   line-height: 26px;
 }
 
 .header-font {
   font-family: var(--font-BMW), sans-serif;
-  font-weight: 300;
+  font-weight: 500;
   font-size: 60px;
   line-height: 84px;
 }
 
 .subheader-font {
   font-family: var(--font-BMW), sans-serif;
-  font-weight: 300;
+  font-weight: 500;
   font-size: 19px;
   line-height: 30px;
 }
