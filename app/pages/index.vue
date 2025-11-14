@@ -2,6 +2,8 @@
   <div>
     <BackgroundVideo />
     <FeatureSelector />
+    <ix3-banner />
+    <bmw7-banner />
   </div>
 </template>
 

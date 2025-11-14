@@ -8,13 +8,15 @@
       </button>
     </div>
     <div class="yt-box" aria-hidden="true">
+      <client-only>
       <iframe
           class="yt-media"
-          src="https://www.youtube.com/watch?v=D7aVxrTejlU"
+          src="https://www.youtube.com/embed/D7aVxrTejlU?autoplay=1&mute=1&loop=1&controls=0&playlist=D7aVxrTejlU"
           title="Background video"
           allow="autoplay; fullscreen; picture-in-picture"
-          allowfullscreen
-      />
+          allowfullscreen>
+      </iframe>
+        </client-only>
       <!-- Blockiert alle Interaktionen mit dem Video -->
       <div class="yt-blocker" />
       <!-- Optional: dunkler Overlay für visuellen Effekt -->
