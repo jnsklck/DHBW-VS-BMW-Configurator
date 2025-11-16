@@ -162,7 +162,7 @@
   font-family: var(--font-BMW), sans-serif;
   color: var(--color-BMWblack);
   font-weight: 500;
-  font-size: 25px;
+  font-size: 28px;
   line-height: 38px;
 }
 
