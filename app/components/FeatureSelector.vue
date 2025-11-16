@@ -7,22 +7,22 @@
       <div class="w-[414px] h-[311px] px-[12px] flex items-center justify-center flex-col text-center">
         <div class="h-[87px]">
           <NuxtImg
-              src="/img/Neuwagen.png"
-              alt="image"
-              width="80"
-              height="80"
-              :custom="true"
               v-slot="{ src, isLoaded, imgAttrs }"
+              :custom="true"
+              alt="image"
+              height="80"
+              src="/img/Neuwagen.png"
+              width="80"
           >
             <img
                 v-if="isLoaded"
-                v-bind="imgAttrs"
                 :src="src"
+                v-bind="imgAttrs"
             >
             <img
                 v-else
-                src="https://placehold.co/80x80"
                 alt="placeholder"
+                src="https://placehold.co/80x80"
             >
           </NuxtImg>
         </div>
@@ -36,28 +36,28 @@
               Neuwagen suchen
             </button>
           </div>
-          </div>
+        </div>
       </div>
       <!-- second column -->
       <div class="w-[414px] h-[311px] px-[12px] flex items-center justify-center flex-col text-center">
         <div class="h-[87px]">
           <NuxtImg
-              src="/img/Gebrauchtwagen.png"
-              alt="image"
-              width="80"
-              height="80"
-              :custom="true"
               v-slot="{ src, isLoaded, imgAttrs }"
+              :custom="true"
+              alt="image"
+              height="80"
+              src="/img/Gebrauchtwagen.png"
+              width="80"
           >
             <img
                 v-if="isLoaded"
-                v-bind="imgAttrs"
                 :src="src"
+                v-bind="imgAttrs"
             >
             <img
                 v-else
-                src="https://placehold.co/80x80"
                 alt="placeholder"
+                src="https://placehold.co/80x80"
             >
           </NuxtImg>
         </div>
@@ -67,7 +67,9 @@
             <span class="title-font block">Gebrauchtwagen</span>
           </div>
           <div class="pt-[32px]">
-            <button class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer" @click="() => navigateTo('/construction-page')">
+            <button
+                class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer"
+                @click="() => navigateTo('/construction-page')">
               Gebrauchtwagen suchen
             </button>
           </div>
@@ -77,22 +79,22 @@
       <div class="w-[414px] h-[311px] px-[12px] flex items-center justify-center flex-col text-center">
         <div class="h-[87px]">
           <NuxtImg
-              src="/img/Konfigurator.png"
-              alt="image"
-              width="80"
-              height="80"
-              :custom="true"
               v-slot="{ src, isLoaded, imgAttrs }"
+              :custom="true"
+              alt="image"
+              height="80"
+              src="/img/Konfigurator.png"
+              width="80"
           >
             <img
                 v-if="isLoaded"
-                v-bind="imgAttrs"
                 :src="src"
+                v-bind="imgAttrs"
             >
             <img
                 v-else
-                src="https://placehold.co/80x80"
                 alt="placeholder"
+                src="https://placehold.co/80x80"
             >
           </NuxtImg>
         </div>
@@ -102,7 +104,9 @@
             <span class="title-font block">konfigurieren</span>
           </div>
           <div class="pt-[32px]">
-            <button class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer" @click="() => navigateTo('/construction-page')">
+            <button
+                class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer"
+                @click="() => navigateTo('/construction-page')">
               Konfigurieren & Preise
             </button>
           </div>
@@ -112,22 +116,22 @@
       <div class="w-[414px] h-[311px] px-[12px] flex items-center justify-center flex-col text-center">
         <div class="h-[87px]">
           <NuxtImg
-              src="/img/Fahrzeugempfehlung.png"
-              alt="image"
-              width="80"
-              height="80"
-              :custom="true"
               v-slot="{ src, isLoaded, imgAttrs }"
+              :custom="true"
+              alt="image"
+              height="80"
+              src="/img/Fahrzeugempfehlung.png"
+              width="80"
           >
             <img
                 v-if="isLoaded"
-                v-bind="imgAttrs"
                 :src="src"
+                v-bind="imgAttrs"
             >
             <img
                 v-else
-                src="https://placehold.co/80x80"
                 alt="placeholder"
+                src="https://placehold.co/80x80"
             >
           </NuxtImg>
         </div>
@@ -137,7 +141,9 @@
             <span class="title-font block">Fahrzeugempfehlung</span>
           </div>
           <div class="pt-[32px]">
-            <button class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer" @click="() => navigateTo('/construction-page')">
+            <button
+                class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer"
+                @click="() => navigateTo('/construction-page')">
               Jetzt testen
             </button>
           </div>
@@ -147,18 +153,10 @@
   </UContainer>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 </script>
 
 <style scoped>
-
-.header-font {
-  font-family: var(--font-BMW), sans-serif;
-  color: var(--color-BMWblack);
-  font-size: 45px;
-  font-weight: 500;
-  line-height: 62px;
-}
 
 .title-font {
   font-family: var(--font-BMW), sans-serif;
@@ -166,14 +164,6 @@
   font-weight: 500;
   font-size: 25px;
   line-height: 38px;
-}
-
-.button-font {
-  font-family: var(--font-BMW), sans-serif;
-  color: var(--color-BMWblack);
-  font-weight: 700;
-  font-size: 16px;
-  line-height: 26px;
 }
 
 </style>

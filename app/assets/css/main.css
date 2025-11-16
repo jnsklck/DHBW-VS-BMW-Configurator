@@ -7,3 +7,52 @@
     --color-BMWblack: #262626;
     --font-BMW: 'Rajdhani', sans-serif;
 }
+
+.header-font {
+    font-family: var(--font-BMW), sans-serif;
+    font-weight: 300;
+    font-size: 65px;
+    line-height: 84px;
+}
+
+.subheader-font {
+    font-family: var(--font-BMW), sans-serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 30px;
+}
+
+.button-font {
+    font-family: var(--font-BMW), sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 26px;
+}
+
+/* Navbar fonts */
+.nav-bar-font {
+    font-family: var(--font-BMW), sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 26px;
+    color: #ffffff;
+    transition: color 0.3s ease;
+}
+
+.dropdown-title {
+    font-family: var(--font-BMW), sans-serif;
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 38px;
+    color: var(--color-BMWblack);
+    margin: 0 0 32px 0;
+}
+
+.dropdown-link {
+    color: var(--color-BMWblack);
+    text-decoration: none;
+    font-family: var(--font-BMW), sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 26px;
+}

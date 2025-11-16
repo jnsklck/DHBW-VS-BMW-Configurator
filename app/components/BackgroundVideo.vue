@@ -3,29 +3,30 @@
     <div class="flex flex-col items-center md:items-start text-overlay">
       <span class="header-font text-white">Mit Hingabe gebaut.</span>
       <span class="subheader-font text-white">Erleben Sie unsere exklusiven BMW Modelle.</span>
-      <button class="w-[264px] h-[52px] mt-[40px] bg-BMW text-white rounded-xs hover:bg-BMWhover transition-colors button-font" style="cursor: pointer">
+      <button
+          class="w-[264px] h-[52px] mt-[40px] bg-BMW text-white rounded-xs hover:bg-BMWhover transition-colors button-font"
+          style="cursor: pointer">
         Jetzt entdecken
       </button>
     </div>
-    <div class="yt-box" aria-hidden="true">
+    <div aria-hidden="true" class="yt-box">
       <client-only>
-      <iframe
-          class="yt-media"
-          src="https://www.youtube.com/embed/D7aVxrTejlU?autoplay=1&mute=1&loop=1&controls=0&playlist=D7aVxrTejlU"
-          title="Background video"
-          allow="autoplay; fullscreen; picture-in-picture"
-          allowfullscreen>
-      </iframe>
-        </client-only>
+        <iframe
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+            class="yt-media"
+            src="https://www.youtube.com/embed/D7aVxrTejlU?autoplay=1&mute=1&loop=1&controls=0&playlist=D7aVxrTejlU"
+            title="Background video"/>
+      </client-only>
       <!-- Blockiert alle Interaktionen mit dem Video -->
-      <div class="yt-blocker" />
+      <div class="yt-blocker"/>
       <!-- Optional: dunkler Overlay für visuellen Effekt -->
-      <div class="yt-overlay" />
+      <div class="yt-overlay"/>
     </div>
   </UContainer>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 </script>
 
 <style scoped>
@@ -37,27 +38,6 @@
   transform: translate(-50%, -50%);
   z-index: 3;
   text-align: center;
-}
-
-.button-font {
-  font-family: var(--font-BMW), sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  line-height: 26px;
-}
-
-.header-font {
-  font-family: var(--font-BMW), sans-serif;
-  font-weight: 500;
-  font-size: 60px;
-  line-height: 84px;
-}
-
-.subheader-font {
-  font-family: var(--font-BMW), sans-serif;
-  font-weight: 500;
-  font-size: 19px;
-  line-height: 30px;
 }
 
 .yt-section {

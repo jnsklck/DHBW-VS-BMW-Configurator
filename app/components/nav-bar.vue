@@ -1,60 +1,66 @@
 <template>
-  <UContainer class="navbar-wrapper" :class="{ 'dropdown-open': activeDropdown }">
+  <UContainer :class="{ 'dropdown-open': activeDropdown }" class="navbar-wrapper">
     <nav class="global-navigation-bar nav-max-width">
       <ul class="nav-list">
         <li id="BMW-logo-nav-bar-item" class="nav-item">
-          <NuxtLink to="/" aria-label="BMW Homepage">
+          <NuxtLink aria-label="BMW Homepage" to="/">
             <img
                 v-if="!activeDropdown"
-                src="https://www.bmw.de/content/dam/bmw/common/images/logo-icons/BMW/BMW_White_Logo.svg.asset.1670245093434.svg"
                 alt="BMW Logo"
                 class="bmw-logo"
-            />
+                src="https://www.bmw.de/content/dam/bmw/common/images/logo-icons/BMW/BMW_White_Logo.svg.asset.1670245093434.svg"
+            >
             <img
                 v-else
-                src="https://www.bmw.de/content/dam/bmw/common/images/logo-icons/BMW/BMW_Grey-Colour_RGB.svg.asset.1756199978277.svg"
                 alt="BMW Logo"
                 class="bmw-logo"
-            />
+                src="https://www.bmw.de/content/dam/bmw/common/images/logo-icons/BMW/BMW_Grey-Colour_RGB.svg.asset.1756199978277.svg"
+            >
           </NuxtLink>
         </li>
         <li class="nav-item">
-          <NuxtLink to="/modelle" id="first-nav-item" class="nav-bar-font">Alle Modelle & Konfigurator
+          <NuxtLink id="first-nav-item" class="nav-bar-font" to="/modelle">Alle Modelle & Konfigurator
           </NuxtLink>
         </li>
         <li class="nav-item dropdown-item">
-          <button @click="toggleDropdown('electric')" class="nav-bar-font dropdown-button"
-                  :style="{ color: activeDropdown === 'electric' ? 'rgb(28, 105, 212)' : '' }">
+          <button
+              :style="{ color: activeDropdown === 'electric' ? 'rgb(28, 105, 212)' : '' }"
+              class="nav-bar-font dropdown-button"
+              @click="toggleDropdown('electric')">
             Elektrofahrzeuge
 
             <UIcon
+                :class="activeDropdown ? 'icon-dark' : 'icon-light'"
                 :name="activeDropdown === 'electric' ? 'lineicons:chevron-up' : 'lineicons:chevron-down'"
                 :size="24"
-                :class="activeDropdown ? 'icon-dark' : 'icon-light'"
                 :style="{ color: activeDropdown === 'electric' ? 'rgb(28, 105, 212)' : '' }"
             />
           </button>
         </li>
         <li class="nav-item dropdown-item">
-          <button @click="toggleDropdown('shop')" class=" nav-bar-font dropdown-button"
-                  :style="{ color: activeDropdown === 'shop' ? 'rgb(28, 105, 212)' : '' }">
+          <button
+              :style="{ color: activeDropdown === 'shop' ? 'rgb(28, 105, 212)' : '' }"
+              class=" nav-bar-font dropdown-button"
+              @click="toggleDropdown('shop')">
             Online-Kaufen
             <UIcon
+                :class="activeDropdown ? 'icon-dark' : 'icon-light'"
                 :name="activeDropdown === 'shop' ? 'lineicons:chevron-up' : 'lineicons:chevron-down'"
                 :size="24"
-                :class="activeDropdown ? 'icon-dark' : 'icon-light'"
                 :style="{ color: activeDropdown === 'shop' ? 'rgb(28, 105, 212)' : '' }"
             />
           </button>
         </li>
         <li class="nav-item dropdown-item">
-          <button @click="toggleDropdown('more')" class="nav-bar-font dropdown-button"
-                  :style="{ color: activeDropdown === 'more' ? 'rgb(28, 105, 212)' : '' }">
+          <button
+              :style="{ color: activeDropdown === 'more' ? 'rgb(28, 105, 212)' : '' }"
+              class="nav-bar-font dropdown-button"
+              @click="toggleDropdown('more')">
             Mehr BMW
             <UIcon
+                :class="activeDropdown ? 'icon-dark' : 'icon-light'"
                 :name="activeDropdown === 'more' ? 'lineicons:chevron-up' : 'lineicons:chevron-down'"
                 :size="24"
-                :class="activeDropdown ? 'icon-dark' : 'icon-light'"
                 :style="{ color: activeDropdown === 'more' ? 'rgb(28, 105, 212)' : '' }"
             />
           </button>
@@ -62,44 +68,48 @@
       </ul>
       <ul class="nav-list nav-list-right">
         <li class="nav-item">
-          <NuxtLink to="https://customer.bmwgroup.com/oneid/#/login?client=bmwwebcom&country=DE&language=de&brand=bmw&scope=svds%20remote_services%20vehicle_data%20authenticate_user%20smacc%20fupo%20cesim%20perseus%20gcdm%3Acil%3Acardata%3Acreate%20gcdm%3Acil%3Acardata%3Adelete%20gcdm%3Acil%3Acardata%3Aread%20gcdm%3Acil%3Acardata%3Aupdate&response_type=code&redirect_uri=https%3A%2F%2Fwww.bmw.de%2Fstatic%2Flogin%2Ftoken-handler&state=eyJyZXR1cm5VUkwiOiJodHRwczovL3d3dy5ibXcuZGUvZGUvaG9tZS5odG1sP2ZseW91dD1vcGVuIiwiZGF0YSI6eyJsYW5ndWFnZSI6ImRlIiwiY291bnRyeSI6IkRFIiwiYnJhbmQiOiJibXcifX0%3D&epaas_consenttoken=19a1839649aa7b5a2a24fb1376b000000030ZGVfREV8ZHMyfmJtdy1kZQ" aria-label="My BMW"
-                    class="nav-icon-link">
+          <NuxtLink
+              aria-label="My BMW"
+              class="nav-icon-link"
+              to="https://customer.bmwgroup.com/oneid/#/login?client=bmwwebcom&country=DE&language=de&brand=bmw&scope=svds%20remote_services%20vehicle_data%20authenticate_user%20smacc%20fupo%20cesim%20perseus%20gcdm%3Acil%3Acardata%3Acreate%20gcdm%3Acil%3Acardata%3Adelete%20gcdm%3Acil%3Acardata%3Aread%20gcdm%3Acil%3Acardata%3Aupdate&response_type=code&redirect_uri=https%3A%2F%2Fwww.bmw.de%2Fstatic%2Flogin%2Ftoken-handler&state=eyJyZXR1cm5VUkwiOiJodHRwczovL3d3dy5ibXcuZGUvZGUvaG9tZS5odG1sP2ZseW91dD1vcGVuIiwiZGF0YSI6eyJsYW5ndWFnZSI6ImRlIiwiY291bnRyeSI6IkRFIiwiYnJhbmQiOiJibXcifX0%3D&epaas_consenttoken=19a1839649aa7b5a2a24fb1376b000000030ZGVfREV8ZHMyfmJtdy1kZQ">
             <UIcon
+                :class="activeDropdown ? 'icon-dark' : 'icon-light'"
+                :size="20"
                 name="lineicons:user-4"
-                :size="20"
-                :class="activeDropdown ? 'icon-dark' : 'icon-light'"
-            />
-          </NuxtLink>
-        </li>
-        <li class="nav-item">
-          <NuxtLink to="https://www.bmw.de/de/shop/ls/cart/digital-services" aria-label="BMW Warenkorb"
-                    class="nav-icon-link">
-            <UIcon
-                name="lineicons:cart-1"
-                :size="20"
-                :class="activeDropdown ? 'icon-dark' : 'icon-light'"
             />
           </NuxtLink>
         </li>
         <li class="nav-item">
           <NuxtLink
-              to="https://customer.bmwgroup.com/oneid/#/login?client=bmwwebcom&country=DE&language=de&brand=bmw&scope=svds%20remote_services%20vehicle_data%20authenticate_user%20smacc%20fupo%20cesim%20perseus&response_type=code&redirect_uri=https%3A%2F%2Fwww.bmw.de%2Fstatic%2Flogin%2Ftoken-handler&state=eyJyZXR1cm5VUkwiOiJodHRwczovL3d3dy5ibXcuZGUvZGUtZGUvbXlibXcvZ2FyYWdlL3dpc2hsaXN0IiwiZGF0YSI6eyJsYW5ndWFnZSI6ImRlIiwiY291bnRyeSI6ImRlIiwiYnJhbmQiOiJibXcifX0="
-              aria-label="BWM ID Anmeldung"
-              class="nav-icon-link">
+              aria-label="BMW Warenkorb" class="nav-icon-link"
+              to="https://www.bmw.de/de/shop/ls/cart/digital-services">
             <UIcon
-                name="lineicons:heart"
-                :size="20"
                 :class="activeDropdown ? 'icon-dark' : 'icon-light'"
+                :size="20"
+                name="lineicons:cart-1"
             />
           </NuxtLink>
         </li>
         <li class="nav-item">
-          <NuxtLink to="https://www.bmw.de/de/fastlane/bmw-partner.html" aria-label="BWM Händlerübersicht"
-                    class="nav-icon-link">
+          <NuxtLink
+              aria-label="BWM ID Anmeldung"
+              class="nav-icon-link"
+              to="https://customer.bmwgroup.com/oneid/#/login?client=bmwwebcom&country=DE&language=de&brand=bmw&scope=svds%20remote_services%20vehicle_data%20authenticate_user%20smacc%20fupo%20cesim%20perseus&response_type=code&redirect_uri=https%3A%2F%2Fwww.bmw.de%2Fstatic%2Flogin%2Ftoken-handler&state=eyJyZXR1cm5VUkwiOiJodHRwczovL3d3dy5ibXcuZGUvZGUtZGUvbXlibXcvZ2FyYWdlL3dpc2hsaXN0IiwiZGF0YSI6eyJsYW5ndWFnZSI6ImRlIiwiY291bnRyeSI6ImRlIiwiYnJhbmQiOiJibXcifX0=">
             <UIcon
-                name="lineicons:map-marker-5"
-                :size="20"
                 :class="activeDropdown ? 'icon-dark' : 'icon-light'"
+                :size="20"
+                name="lineicons:heart"
+            />
+          </NuxtLink>
+        </li>
+        <li class="nav-item">
+          <NuxtLink
+              aria-label="BWM Händlerübersicht" class="nav-icon-link"
+              to="https://www.bmw.de/de/fastlane/bmw-partner.html">
+            <UIcon
+                :class="activeDropdown ? 'icon-dark' : 'icon-light'"
+                :size="20"
+                name="lineicons:map-marker-5"
             />
           </NuxtLink>
         </li>
@@ -118,44 +128,44 @@
           <div v-if="activeDropdown === 'electric'" class="dropdown-grid">
             <div class="dropdown-section">
               <h3 class="dropdown-title">Elektrofahrzeuge</h3>
-              <NuxtLink to="https://www.bmw.de/de/elektroauto.html" class="dropdown-link">BMW Elektroautos</NuxtLink>
-              <NuxtLink to="https://www.bmw.de/de/elektroauto/gebrauchte-elektroautos.html" class="dropdown-link">BMW
+              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto.html">BMW Elektroautos</NuxtLink>
+              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/gebrauchte-elektroautos.html">BMW
                 gebrauchte Elektroautos
               </NuxtLink>
-              <NuxtLink to="https://www.bmw.de/de/elektroauto/elektroautos-vorteile.html" class="dropdown-link">Vorteile
+              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/elektroautos-vorteile.html">Vorteile
                 von Elektroautos
               </NuxtLink>
-              <NuxtLink to="https://www.bmw.de/de/elektroauto/elektroauto-kosten.html" class="dropdown-link">Die Kosten
+              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/elektroauto-kosten.html">Die Kosten
                 eines Elektroautos
               </NuxtLink>
-              <NuxtLink to="https://www.bmw.de/de/elektroauto/plug-in-hybrid.html" class="dropdown-link">BMW
+              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/plug-in-hybrid.html">BMW
                 Plug-in-Hybrid
               </NuxtLink>
-              <NuxtLink to="https://www.bmw.de/de/mehr-bmw/neue-klasse.html" class="dropdown-link">Die Neue Klasse
+              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/mehr-bmw/neue-klasse.html">Die Neue Klasse
               </NuxtLink>
             </div>
             <div class="dropdown-section">
               <h3 class="dropdown-title">Elektroauto laden und Reichweite</h3>
-              <NuxtLink to="https://www.bmw.de/de/elektroauto/home-charging.html" class="dropdown-link">Zuhause Laden
+              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/home-charging.html">Zuhause Laden
               </NuxtLink>
-              <NuxtLink to="https://www.bmw.de/de/elektroauto/public-charging.html" class="dropdown-link">Öffentliches
+              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/public-charging.html">Öffentliches
                 Laden
               </NuxtLink>
-              <NuxtLink to="https://www.bmw.de/de/elektroauto/batterie-technologie.html" class="dropdown-link">
+              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/batterie-technologie.html">
                 E-Auto-Batterie und E-Motor
               </NuxtLink>
-              <NuxtLink to="https://www.bmw.de/de/elektroauto/elektroauto-reichweite.html" class="dropdown-link">Die
+              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/elektroauto-reichweite.html">Die
                 Reichweite von Elektroautos
               </NuxtLink>
-              <NuxtLink to="https://www.bmw.de/de/elektroauto/kundenerfahrungen.html" class="dropdown-link">
+              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/kundenerfahrungen.html">
                 Ladeerfahrungen
               </NuxtLink>
             </div>
             <div class="dropdown-section">
               <h3 class="dropdown-title">Informationen</h3>
-              <NuxtLink to="/elektro/reichweite" class="dropdown-link">Reichweite</NuxtLink>
-              <NuxtLink to="/elektro/vorteile" class="dropdown-link">Vorteile</NuxtLink>
-              <NuxtLink to="/elektro/foerderung" class="dropdown-link">Förderung</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/elektro/reichweite">Reichweite</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/elektro/vorteile">Vorteile</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/elektro/foerderung">Förderung</NuxtLink>
             </div>
           </div>
 
@@ -163,20 +173,20 @@
           <div v-if="activeDropdown === 'shop'" class="dropdown-grid">
             <div class="dropdown-section">
               <h3 class="dropdown-title">Fahrzeuge kaufen</h3>
-              <NuxtLink to="/shop/neuwagen" class="dropdown-link">Neuwagen</NuxtLink>
-              <NuxtLink to="/shop/gebrauchtwagen" class="dropdown-link">Gebrauchtwagen</NuxtLink>
-              <NuxtLink to="/shop/konfigurator" class="dropdown-link">Konfigurator</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/shop/neuwagen">Neuwagen</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/shop/gebrauchtwagen">Gebrauchtwagen</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/shop/konfigurator">Konfigurator</NuxtLink>
             </div>
             <div class="dropdown-section">
               <h3 class="dropdown-title">Services</h3>
-              <NuxtLink to="/shop/finanzierung" class="dropdown-link">Finanzierung</NuxtLink>
-              <NuxtLink to="/shop/leasing" class="dropdown-link">Leasing</NuxtLink>
-              <NuxtLink to="/shop/inzahlungnahme" class="dropdown-link">Inzahlungnahme</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/shop/finanzierung">Finanzierung</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/shop/leasing">Leasing</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/shop/inzahlungnahme">Inzahlungnahme</NuxtLink>
             </div>
             <div class="dropdown-section">
               <h3 class="dropdown-title">Zubehör</h3>
-              <NuxtLink to="/shop/zubehoer" class="dropdown-link">Original Zubehör</NuxtLink>
-              <NuxtLink to="/shop/lifestyle" class="dropdown-link">Lifestyle</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/shop/zubehoer">Original Zubehör</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/shop/lifestyle">Lifestyle</NuxtLink>
             </div>
           </div>
 
@@ -184,20 +194,20 @@
           <div v-if="activeDropdown === 'more'" class="dropdown-grid">
             <div class="dropdown-section">
               <h3 class="dropdown-title">Service & Support</h3>
-              <NuxtLink to="/service" class="dropdown-link">Service Übersicht</NuxtLink>
-              <NuxtLink to="/service/wartung" class="dropdown-link">Wartung & Reparatur</NuxtLink>
-              <NuxtLink to="/service/termine" class="dropdown-link">Termin vereinbaren</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/service">Service Übersicht</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/service/wartung">Wartung & Reparatur</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/service/termine">Termin vereinbaren</NuxtLink>
             </div>
             <div class="dropdown-section">
               <h3 class="dropdown-title">BMW Welt</h3>
-              <NuxtLink to="/mehr/innovation" class="dropdown-link">Innovation</NuxtLink>
-              <NuxtLink to="/mehr/nachhaltigkeit" class="dropdown-link">Nachhaltigkeit</NuxtLink>
-              <NuxtLink to="/mehr/motorsport" class="dropdown-link">BMW Motorsport</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/mehr/innovation">Innovation</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/mehr/nachhaltigkeit">Nachhaltigkeit</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/mehr/motorsport">BMW Motorsport</NuxtLink>
             </div>
             <div class="dropdown-section">
               <h3 class="dropdown-title">Kontakt</h3>
-              <NuxtLink to="/kontakt/haendler" class="dropdown-link">Händler finden</NuxtLink>
-              <NuxtLink to="/kontakt/kundenservice" class="dropdown-link">Kundenservice</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/kontakt/haendler">Händler finden</NuxtLink>
+              <NuxtLink class="dropdown-link" to="/kontakt/kundenservice">Kundenservice</NuxtLink>
             </div>
           </div>
         </div>
@@ -208,7 +218,7 @@
 </template>
 
 
-<script setup lang="ts">
+<script lang="ts" setup>
 
 const activeDropdown = ref<string | null>(null)
 
@@ -241,7 +251,7 @@ onMounted(() => {
 
 /* Navbar Wrapper für Hintergrund */
 .navbar-wrapper {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
@@ -367,17 +377,7 @@ onMounted(() => {
 
 /* sets color of the thin line to dark grey when dropdown is open */
 .navbar-wrapper.dropdown-open .global-navigation-bar-border {
-  background-color: #666666;
-}
-
-/* text styling for navbar buttons */
-.nav-bar-font {
-  font-family: "bmwTypeNextWeb", "Arial", "Helvetica", "Roboto", sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  line-height: 26px;
-  color: #ffffff;
-  transition: color 0.3s ease;
+  background-color: rgb(187, 187, 187);
 }
 
 /* changes font color to dark grey when dropdown is open */
@@ -456,25 +456,9 @@ onMounted(() => {
   flex-direction: column;
 }
 
-/* Font styling for the headers in the dropdown */
-.dropdown-title {
-  font-family: "bmwTypeNextWeb", "Arial", "Helvetica", "Roboto", sans-serif;
-  font-weight: 300;
-  font-size: 25px;
-  line-height: 38px;
-  color: var(--color-BMWblack);
-  margin: 0 0 32px 0;
-}
-
 /* Font styling for the links in the dropdown */
 .dropdown-link {
   display: block;
-  color: var(--color-BMWblack);
-  text-decoration: none;
-  font-family: "bmwTypeNextWeb", "Arial", "Helvetica", "Roboto", sans-serif;
-  font-size: 16px;
-  font-weight: 300;
-  line-height: 26px;
   margin: 0 0 12px 0;
   transition: color 0.2s, transform 0.2s;
 }

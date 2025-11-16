@@ -2,19 +2,23 @@
   <UContainer class="global-max-width my-[48px]">
     <div class="relative gradiant-overlay">
       <NuxtPicture
+          :img-attrs="{ class: 'w-full h-auto object-cover' }"
+          class="w-full mx-auto"
           format="webp"
           src="/img/ix3-banner.webp"
-          class="w-full mx-auto"
-          :img-attrs="{ class: 'w-full h-auto object-cover' }"
       />
       <div class="text-overlay content-max-width flex flex-col">
         <span class="header-font text-white">Der neue BMW iX3</span>
         <span class="subheader-font text-white">Eine neue Ära der Fahrfreude.</span>
         <span class="mt-[40px] mb-[32px]">
-          <button class="w-[264px] h-[52px] mr-[12px] bg-BMW text-white rounded-xs hover:bg-BMWhover transition-colors button-font" style="cursor: pointer">
+          <button
+              class="w-[264px] h-[52px] mr-[12px] bg-BMW text-white rounded-xs hover:bg-BMWhover transition-colors button-font"
+              style="cursor: pointer">
             Konfigurieren & Preise
           </button>
-          <button class="w-[264px] h-[52px] mx-[12px] bg-transparent border button-font rounded-xs text-white border-white" style="cursor: pointer">
+          <button
+              class="w-[264px] h-[52px] mx-[12px] bg-transparent border button-font rounded-xs text-white border-white"
+              style="cursor: pointer">
               Jetzt entdecken
           </button>
         </span>
@@ -23,31 +27,11 @@
   </UContainer>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 
 </script>
 
 <style scoped>
-.button-font {
-  font-family: var(--font-BMW), sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  line-height: 26px;
-}
-
-.header-font {
-  font-family: var(--font-BMW), sans-serif;
-  font-weight: 500;
-  font-size: 60px;
-  line-height: 84px;
-}
-
-.subheader-font {
-  font-family: var(--font-BMW), sans-serif;
-  font-weight: 500;
-  font-size: 19px;
-  line-height: 30px;
-}
 
 .text-overlay {
   position: absolute;
