@@ -230,12 +230,31 @@ const toggleDropdown = (dropdown: string) => {
   }
 }
 
+// Watch for changes in activeDropdown and toggle body scroll
+watch(activeDropdown, (newValue) => {
+  if (newValue) {
+    // Disable scrolling on body
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+  } else {
+    // Enable scrolling on body
+    document.body.style.overflow = ''
+    document.documentElement.style.overflow = ''
+  }
+})
+
 onMounted(() => {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       activeDropdown.value = null
     }
   })
+})
+
+// Cleanup: Re-enable scrolling when component is unmounted
+onUnmounted(() => {
+  document.body.style.overflow = ''
+  document.documentElement.style.overflow = ''
 })
 
 </script>
@@ -428,6 +447,8 @@ onMounted(() => {
   background-color: rgba(0, 0, 0, 0.8);
   z-index: 99;
   overflow-y: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 

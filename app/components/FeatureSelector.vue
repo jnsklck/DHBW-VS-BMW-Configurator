@@ -154,6 +154,41 @@
 </template>
 
 <script lang="ts" setup>
+
+const activeDropdown = ref<string | null>(null)
+
+const toggleDropdown = (dropdown: string) => {
+  if (activeDropdown.value === dropdown) {
+    activeDropdown.value = null
+  } else {
+    activeDropdown.value = dropdown
+  }
+}
+
+// Watch for changes in activeDropdown and toggle body scroll
+watch(activeDropdown, (newValue) => {
+  if (newValue) {
+    // Disable scrolling
+    document.body.style.overflow = 'hidden'
+  } else {
+    // Enable scrolling
+    document.body.style.overflow = ''
+  }
+})
+
+onMounted(() => {
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      activeDropdown.value = null
+    }
+  })
+})
+
+// Cleanup: Re-enable scrolling when component is unmounted
+onUnmounted(() => {
+  document.body.style.overflow = ''
+})
+
 </script>
 
 <style scoped>
