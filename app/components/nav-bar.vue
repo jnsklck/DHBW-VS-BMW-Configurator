@@ -312,7 +312,7 @@ onUnmounted(() => {
   align-items: center;
   position: relative;
   height: 100%;
-  padding: 0 12px;
+  padding: 0 var(--gap-BMW);
 }
 
 /* ensures the chevron icon is directly next to the text */
@@ -453,7 +453,7 @@ onUnmounted(() => {
 /* Adds padding to the dropdown */
 .dropdown-content {
   margin: 0 auto;
-  padding: 80px 12px;
+  padding: 80px var(--gap-BMW);
 }
 
 /* Adds grid for the dropdown sections */
@@ -472,7 +472,7 @@ onUnmounted(() => {
 /* Font styling for the links in the dropdown */
 .dropdown-link {
   display: block;
-  margin: 0 0 12px 0;
+  margin: 0 0 var(--gap-BMW) 0;
   transition: color 0.2s, transform 0.2s;
 }
 
