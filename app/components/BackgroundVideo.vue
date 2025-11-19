@@ -2,11 +2,11 @@
   <UContainer class="w-[1920px] yt-section">
     <div class="flex flex-col items-center md:items-start text-overlay">
       <span class="header-font text-white">Mit Hingabe gebaut.</span>
-      <span class="subheader-font text-white">Erleben Sie unsere exklusiven BMW Modelle.</span>
+      <span class="subheader-font text-white">Entdecken Sie jetzt den brandneuen BMW iX3!</span>
       <button
           class="w-[264px] h-[52px] mt-[40px] bg-BMW text-white rounded-xs hover:bg-BMWhover transition-colors button-font"
           style="cursor: pointer">
-        Jetzt entdecken
+        Jetzt konfigurieren
       </button>
     </div>
     <div aria-hidden="true" class="yt-box">

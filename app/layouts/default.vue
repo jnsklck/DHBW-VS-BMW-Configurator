@@ -1,16 +1,15 @@
 <template>
-	<div>
+  <div>
     <header>
-      <nav-bar />
+      <nav-bar/>
     </header>
-		<UMain class="global-max-width">
-			<slot />
-		</UMain>
+    <UMain class="global-max-width">
+      <slot/>
+    </UMain>
     <footer>
-
+      <lazy-page-footer/>
     </footer>
-	</div>
+  </div>
 </template>
 
-<script setup lang="ts">
-</script>
+<script lang="ts" setup></script>

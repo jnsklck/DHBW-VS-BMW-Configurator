@@ -1,10 +1,13 @@
 <template>
-<UApp>
+  <UApp>
     <NuxtLayout>
-      <NuxtPage />
+      <NuxtPage/>
     </NuxtLayout>
-</UApp>
+  </UApp>
 </template>
+
+<script lang="ts" setup>
+</script>
 
 <style>
 
@@ -16,12 +19,9 @@
 }
 
 .content-max-width {
-  max-width: 1728px;
+  max-width: 1752px;
   margin-left: auto;
   margin-right: auto;
   box-sizing: border-box;
 }
 </style>
-
-<script setup lang="ts">
-</script>

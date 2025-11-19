@@ -1,0 +1,9 @@
+<template>
+  <div>
+    <header/>
+    <UMain>
+      <slot/>
+    </UMain>
+    <footer/>
+  </div>
+</template>

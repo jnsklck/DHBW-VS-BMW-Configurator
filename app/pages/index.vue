@@ -1,13 +1,13 @@
 <template>
   <div>
-    <BackgroundVideo />
-    <FeatureSelector />
-    <ix3-banner />
-    <bmw7-banner />
+    <BackgroundVideo/>
+    <FeatureSelector/>
+    <lazy-ix3-banner/>
+    <lazy-bmw7-banner/>
   </div>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 
 </script>
 

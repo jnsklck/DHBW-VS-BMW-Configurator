@@ -1,6 +1,6 @@
 <template>
   <UContainer :class="{ 'dropdown-open': activeDropdown }" class="navbar-wrapper">
-    <nav class="global-navigation-bar nav-max-width">
+    <nav class="global-navigation-bar content-max-width">
       <ul class="nav-list">
         <li id="BMW-logo-nav-bar-item" class="nav-item">
           <NuxtLink aria-label="BMW Homepage" to="/">
@@ -115,7 +115,7 @@
         </li>
       </ul>
     </nav>
-    <div class="global-navigation-bar-border-wrapper nav-max-width">
+    <div class="global-navigation-bar-border-wrapper content-max-width">
       <div class="global-navigation-bar-border"/>
     </div>
   </UContainer>
@@ -123,7 +123,7 @@
   <Transition name="dropdown-fade">
     <div v-if="activeDropdown" class="dropdown-overlay" @click="activeDropdown = null">
       <div class="dropdown-content-wrapper" @click.stop>
-        <div class="dropdown-content nav-max-width">
+        <div class="dropdown-content content-max-width">
           <!-- Elektrofahrzeuge Dropdown -->
           <div v-if="activeDropdown === 'electric'" class="dropdown-grid">
             <div class="dropdown-section">
@@ -251,7 +251,6 @@ onMounted(() => {
   })
 })
 
-// Cleanup: Re-enable scrolling when component is unmounted
 onUnmounted(() => {
   document.body.style.overflow = ''
   document.documentElement.style.overflow = ''
@@ -260,13 +259,6 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-
-/* Sets width and centers navbar */
-.nav-max-width {
-  max-width: 1728px;
-  margin: 0 auto;
-  box-sizing: border-box;
-}
 
 /* Navbar Wrapper für Hintergrund */
 .navbar-wrapper {

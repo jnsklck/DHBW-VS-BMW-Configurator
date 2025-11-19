@@ -5,7 +5,9 @@
     --color-BMW: rgb(28, 105, 212);
     --color-BMWhover: rgb(6, 83, 182);
     --color-BMWblack: #262626;
+    --color-BMWgrey: #F6F6F6;
     --font-BMW: 'Rajdhani', sans-serif;
+    --gap-BMW: 12px;
 }
 
 .header-font {
@@ -13,6 +15,30 @@
     font-weight: 300;
     font-size: 65px;
     line-height: 84px;
+}
+
+.title-font {
+    font-family: var(--font-BMW), sans-serif;
+    color: var(--color-BMWblack);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 38px;
+}
+
+.link-font {
+    color: var(--color-BMWblack);
+    text-decoration: none;
+    font-family: var(--font-BMW), sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 26px;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.link-font:hover {
+    color: var(--color-BMW) !important;
+    transform: translateX(4px);
+    cursor: pointer;
 }
 
 .subheader-font {
