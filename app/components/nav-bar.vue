@@ -19,7 +19,7 @@
           </NuxtLink>
         </li>
         <li class="nav-item">
-          <NuxtLink id="first-nav-item" class="nav-bar-font" to="/modelle">Alle Modelle & Konfigurator
+          <NuxtLink id="first-nav-item" class="nav-bar-font" to="">Alle Modelle & Konfigurator
           </NuxtLink>
         </li>
         <li class="nav-item dropdown-item">
@@ -127,87 +127,87 @@
           <!-- Elektrofahrzeuge Dropdown -->
           <div v-if="activeDropdown === 'electric'" class="dropdown-grid">
             <div class="dropdown-section">
-              <h3 class="dropdown-title">Elektrofahrzeuge</h3>
-              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto.html">BMW Elektroautos</NuxtLink>
-              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/gebrauchte-elektroautos.html">BMW
+              <h3 class="dropdown-title title-font">Elektrofahrzeuge</h3>
+              <NuxtLink class="link-font" to="https://www.bmw.de/de/elektroauto.html">BMW Elektroautos</NuxtLink>
+              <NuxtLink class="link-font" to="https://www.bmw.de/de/elektroauto/gebrauchte-elektroautos.html">BMW
                 gebrauchte Elektroautos
               </NuxtLink>
-              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/elektroautos-vorteile.html">Vorteile
+              <NuxtLink class="link-font" to="https://www.bmw.de/de/elektroauto/elektroautos-vorteile.html">Vorteile
                 von Elektroautos
               </NuxtLink>
-              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/elektroauto-kosten.html">Die Kosten
+              <NuxtLink class="link-font" to="https://www.bmw.de/de/elektroauto/elektroauto-kosten.html">Die Kosten
                 eines Elektroautos
               </NuxtLink>
-              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/plug-in-hybrid.html">BMW
+              <NuxtLink class="link-font" to="https://www.bmw.de/de/elektroauto/plug-in-hybrid.html">BMW
                 Plug-in-Hybrid
               </NuxtLink>
-              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/mehr-bmw/neue-klasse.html">Die Neue Klasse
+              <NuxtLink class="link-font" to="https://www.bmw.de/de/mehr-bmw/neue-klasse.html">Die Neue Klasse
               </NuxtLink>
             </div>
             <div class="dropdown-section">
-              <h3 class="dropdown-title">Elektroauto laden und Reichweite</h3>
-              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/home-charging.html">Zuhause Laden
+              <h3 class="dropdown-title title-font">Elektroauto laden und Reichweite</h3>
+              <NuxtLink class="link-font" to="https://www.bmw.de/de/elektroauto/home-charging.html">Zuhause Laden
               </NuxtLink>
-              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/public-charging.html">Öffentliches
+              <NuxtLink class="link-font" to="https://www.bmw.de/de/elektroauto/public-charging.html">Öffentliches
                 Laden
               </NuxtLink>
-              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/batterie-technologie.html">
+              <NuxtLink class="link-font" to="https://www.bmw.de/de/elektroauto/batterie-technologie.html">
                 E-Auto-Batterie und E-Motor
               </NuxtLink>
-              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/elektroauto-reichweite.html">Die
+              <NuxtLink class="link-font" to="https://www.bmw.de/de/elektroauto/elektroauto-reichweite.html">Die
                 Reichweite von Elektroautos
               </NuxtLink>
-              <NuxtLink class="dropdown-link" to="https://www.bmw.de/de/elektroauto/kundenerfahrungen.html">
+              <NuxtLink class="link-font-link" to="https://www.bmw.de/de/elektroauto/kundenerfahrungen.html">
                 Ladeerfahrungen
               </NuxtLink>
             </div>
             <div class="dropdown-section">
-              <h3 class="dropdown-title">Informationen</h3>
-              <NuxtLink class="dropdown-link" to="/elektro/reichweite">Reichweite</NuxtLink>
-              <NuxtLink class="dropdown-link" to="/elektro/vorteile">Vorteile</NuxtLink>
-              <NuxtLink class="dropdown-link" to="/elektro/foerderung">Förderung</NuxtLink>
+              <h3 class="dropdown-title title-font">Informationen</h3>
+              <NuxtLink class="link-font" to="">Reichweite</NuxtLink>
+              <NuxtLink class="link-font" to="">Vorteile</NuxtLink>
+              <NuxtLink class="link-font" to="">Förderung</NuxtLink>
             </div>
           </div>
 
           <!-- Online-Kaufen Dropdown -->
           <div v-if="activeDropdown === 'shop'" class="dropdown-grid">
             <div class="dropdown-section">
-              <h3 class="dropdown-title">Fahrzeuge kaufen</h3>
-              <NuxtLink class="dropdown-link" to="/shop/neuwagen">Neuwagen</NuxtLink>
-              <NuxtLink class="dropdown-link" to="/shop/gebrauchtwagen">Gebrauchtwagen</NuxtLink>
-              <NuxtLink class="dropdown-link" to="/shop/konfigurator">Konfigurator</NuxtLink>
+              <h3 class="dropdown-title title-font">Fahrzeuge kaufen</h3>
+              <NuxtLink class="link-font" to="">Neuwagen</NuxtLink>
+              <NuxtLink class="link-font" to="">Gebrauchtwagen</NuxtLink>
+              <NuxtLink class="link-font" to="">Konfigurator</NuxtLink>
             </div>
             <div class="dropdown-section">
-              <h3 class="dropdown-title">Services</h3>
-              <NuxtLink class="dropdown-link" to="/shop/finanzierung">Finanzierung</NuxtLink>
-              <NuxtLink class="dropdown-link" to="/shop/leasing">Leasing</NuxtLink>
-              <NuxtLink class="dropdown-link" to="/shop/inzahlungnahme">Inzahlungnahme</NuxtLink>
+              <h3 class="dropdown-title title-font">Services</h3>
+              <NuxtLink class="link-font" to="">Finanzierung</NuxtLink>
+              <NuxtLink class="link-font" to="">Leasing</NuxtLink>
+              <NuxtLink class="link-font" to="">Inzahlungnahme</NuxtLink>
             </div>
             <div class="dropdown-section">
-              <h3 class="dropdown-title">Zubehör</h3>
-              <NuxtLink class="dropdown-link" to="/shop/zubehoer">Original Zubehör</NuxtLink>
-              <NuxtLink class="dropdown-link" to="/shop/lifestyle">Lifestyle</NuxtLink>
+              <h3 class="dropdown-title title-font">Zubehör</h3>
+              <NuxtLink class="link-font" to="">Original Zubehör</NuxtLink>
+              <NuxtLink class="link-font" to="">Lifestyle</NuxtLink>
             </div>
           </div>
 
           <!-- Mehr BMW Dropdown -->
           <div v-if="activeDropdown === 'more'" class="dropdown-grid">
             <div class="dropdown-section">
-              <h3 class="dropdown-title">Service & Support</h3>
-              <NuxtLink class="dropdown-link" to="/service">Service Übersicht</NuxtLink>
-              <NuxtLink class="dropdown-link" to="/service/wartung">Wartung & Reparatur</NuxtLink>
-              <NuxtLink class="dropdown-link" to="/service/termine">Termin vereinbaren</NuxtLink>
+              <h3 class="dropdown-title title-font">Service & Support</h3>
+              <NuxtLink class="link-font" to="">Service Übersicht</NuxtLink>
+              <NuxtLink class="link-font" to="">Wartung & Reparatur</NuxtLink>
+              <NuxtLink class="link-font" to="">Termin vereinbaren</NuxtLink>
             </div>
             <div class="dropdown-section">
-              <h3 class="dropdown-title">BMW Welt</h3>
-              <NuxtLink class="dropdown-link" to="/mehr/innovation">Innovation</NuxtLink>
-              <NuxtLink class="dropdown-link" to="/mehr/nachhaltigkeit">Nachhaltigkeit</NuxtLink>
-              <NuxtLink class="dropdown-link" to="/mehr/motorsport">BMW Motorsport</NuxtLink>
+              <h3 class="dropdown-title title-font">BMW Welt</h3>
+              <NuxtLink class="link-font" to="">Innovation</NuxtLink>
+              <NuxtLink class="link-font" to="">Nachhaltigkeit</NuxtLink>
+              <NuxtLink class="link-font" to="">BMW Motorsport</NuxtLink>
             </div>
             <div class="dropdown-section">
-              <h3 class="dropdown-title">Kontakt</h3>
-              <NuxtLink class="dropdown-link" to="/kontakt/haendler">Händler finden</NuxtLink>
-              <NuxtLink class="dropdown-link" to="/kontakt/kundenservice">Kundenservice</NuxtLink>
+              <h3 class="dropdown-title title-font">Kontakt</h3>
+              <NuxtLink class="link-font" to="">Händler finden</NuxtLink>
+              <NuxtLink class="link-font" to="">Kundenservice</NuxtLink>
             </div>
           </div>
         </div>
@@ -233,11 +233,11 @@ const toggleDropdown = (dropdown: string) => {
 // Watch for changes in activeDropdown and toggle body scroll
 watch(activeDropdown, (newValue) => {
   if (newValue) {
-    // Disable scrolling on body
+    // Disable scrolling for body
     document.body.style.overflow = 'hidden'
     document.documentElement.style.overflow = 'hidden'
   } else {
-    // Enable scrolling on body
+    // Enable scrolling for body
     document.body.style.overflow = ''
     document.documentElement.style.overflow = ''
   }
@@ -439,7 +439,6 @@ onUnmounted(() => {
   background-color: rgba(0, 0, 0, 0.8);
   z-index: 99;
   overflow-y: auto;
-  overflow-y: auto;
   overscroll-behavior: contain;
 }
 
@@ -469,17 +468,8 @@ onUnmounted(() => {
   flex-direction: column;
 }
 
-/* Font styling for the links in the dropdown */
-.dropdown-link {
-  display: block;
-  margin: 0 0 var(--gap-BMW) 0;
-  transition: color 0.2s, transform 0.2s;
-}
-
-/* Sliding animation for the links in the dropdown on hover */
-.dropdown-link:hover {
-  color: var(--color-BMW);
-  transform: translateX(4px);
+.dropdown-title {
+  margin: 0 0 32px 0;
 }
 
 /* DO NOT REMOVE Transition Animation DO NOT REMOVE */
@@ -506,13 +496,6 @@ onUnmounted(() => {
   to {
     transform: translateY(0);
     opacity: 1;
-  }
-}
-
-@media (max-width: 768px) {
-  .dropdown-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
   }
 }
 </style>

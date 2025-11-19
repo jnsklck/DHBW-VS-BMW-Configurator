@@ -87,11 +87,6 @@
   padding: 0 var(--gap-BMW);
 }
 
-.footer-link {
-  color: var(--color-BMWblack);
-  margin-bottom: var(--gap-BMW);
-}
-
 .footer-icon-link {
   padding: 0 32px;
   display: flex;

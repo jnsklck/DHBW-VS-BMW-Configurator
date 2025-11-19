@@ -33,6 +33,7 @@
     font-weight: 500;
     line-height: 26px;
     transition: color 0.2s, transform 0.2s;
+    margin-bottom: var(--gap-BMW);
 }
 
 .link-font:hover {
@@ -63,22 +64,4 @@
     line-height: 26px;
     color: #ffffff;
     transition: color 0.3s ease;
-}
-
-.dropdown-title {
-    font-family: var(--font-BMW), sans-serif;
-    font-weight: 500;
-    font-size: 28px;
-    line-height: 38px;
-    color: var(--color-BMWblack);
-    margin: 0 0 32px 0;
-}
-
-.dropdown-link {
-    color: var(--color-BMWblack);
-    text-decoration: none;
-    font-family: var(--font-BMW), sans-serif;
-    font-size: 19px;
-    font-weight: 500;
-    line-height: 26px;
 }
