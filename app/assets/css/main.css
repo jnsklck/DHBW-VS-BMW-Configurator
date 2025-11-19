@@ -25,6 +25,13 @@
     line-height: 38px;
 }
 
+.subheader-font {
+    font-family: var(--font-BMW), sans-serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 30px;
+}
+
 .link-font {
     color: var(--color-BMWblack);
     text-decoration: none;
@@ -42,13 +49,6 @@
     cursor: pointer;
 }
 
-.subheader-font {
-    font-family: var(--font-BMW), sans-serif;
-    font-weight: 500;
-    font-size: 22px;
-    line-height: 30px;
-}
-
 .button-font {
     font-family: var(--font-BMW), sans-serif;
     font-weight: 700;
@@ -56,7 +56,6 @@
     line-height: 26px;
 }
 
-/* Navbar fonts */
 .nav-bar-font {
     font-family: var(--font-BMW), sans-serif;
     font-weight: 700;
