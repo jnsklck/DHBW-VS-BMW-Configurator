@@ -34,13 +34,14 @@ const buttonStyles: Record<string, {
     text: 'text-white'
   },
   'bmw-transparent-dark': {
-    bg: 'bg-gray-800',
-    hover: 'hover:bg-black hover:text-white', // needs changing to #262626
-    text: 'var(--color-BMWblack)'
+    bg: 'bg-color-BMWblack', // needs changing to #262626
+    hover: 'hover:bg-color-BMWblack hover:text-white', // needs changing to #262626
+    text: 'var(--color-BMWblack)',
+    border: 'var(--color-BMWblack)'
   },
   'bmw-transparent-light': {
-    bg: 'bg-gray-200',
-    hover: 'hover:bg-white hover:text-black', // needs changing to #262626
+    bg: 'bg-white',
+    hover: 'hover:bg-white hover:text--color-BMWblack', // needs changing to #262626
     text: 'text-white',
     border: 'border-white'
   },
