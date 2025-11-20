@@ -106,7 +106,7 @@
           <div class="pt-[32px]">
             <button
                 class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer"
-                @click="() => navigateTo('/construction-page')">
+                @click="() => navigateTo('/configurator')">
               Konfigurieren & Preise
             </button>
           </div>

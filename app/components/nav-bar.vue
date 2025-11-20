@@ -14,7 +14,7 @@
                 v-else
                 alt="BMW Logo"
                 class="bmw-logo"
-                src="/img/bmw-logo-white.svg"
+                src="https://www.bmw.de/content/dam/bmw/common/images/logo-icons/BMW/BMW_Grey-Colour_RGB.svg.asset.1756199978277.svg"
             >
           </NuxtLink>
         </li>
