@@ -3,10 +3,9 @@
     <div class="content-max-width mb-[32px]">
       <div class="h-[130px] flex items-center">
         <div class="flex-none px-(--gap-BMW)">
-          <NuxtPicture
-              :img-attrs="{ class: 'w-[122px] h-[122px]' }"
+          <NuxtImg
               alt="BMW Logo"
-              class="w-full mx-auto"
+              class="w-[122px] h-[122px] mx-auto"
               format="webp"
               src="/img/social-logos-grey-bg.webp"
           />
