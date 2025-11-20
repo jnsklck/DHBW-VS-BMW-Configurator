@@ -14,20 +14,28 @@
     font-family: var(--font-BMW), sans-serif;
     font-weight: 300;
     font-size: 24px;
-    font-color: var(--color-BMWblack);
-}
-
-.cfg-font-header-alt {
-    font-family: var(--font-BMW), sans-serif;
-    font-weight: 300;
-    font-size: var(--text-2xl);
-    line-height: var(--text-2xl--line-height);
+    color: var(--color-BMWblack);
 }
 
 .cfg-font-info {
     font-family: var(--font-BMW), sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.cfg-font-values {
+    font-family: var(--font-BMW), sans-serif;
     font-weight: 700;
     font-size: 16px;
+}
+
+.cfg-hoverable {
+    transition: color 0.2s;
+}
+
+.cfg-hoverable:hover {
+    color: var(--color-BMW) !important;
+    cursor: pointer;
 }
 
 .header-font {
