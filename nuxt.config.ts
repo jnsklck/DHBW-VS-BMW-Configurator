@@ -1,13 +1,13 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-	modules: [
-		"@nuxt/content",
-		"@nuxt/eslint",
-		"@nuxt/image",
-		"@nuxt/scripts",
-		"@nuxt/test-utils",
-		"@nuxt/ui",
-	],
+    modules: [
+        "@nuxt/content",
+        "@nuxt/eslint",
+        "@nuxt/image",
+        "@nuxt/scripts",
+        "@nuxt/test-utils",
+        "@nuxt/ui",
+    ],
 
     fonts: {
         families: [
@@ -17,8 +17,23 @@ export default defineNuxtConfig({
             }
         ],
     },
-	devtools: { enabled: true },
+    devtools: {enabled: true},
 
-	css: ['~/assets/css/main.css'],
-	compatibilityDate: "2025-07-15",
+    css: ['~/assets/css/main.css'],
+    compatibilityDate: "2025-07-15",
+
+    app: {
+        head: {
+            title: 'BMW Website + Configurator',
+            htmlAttrs: {
+                lang: 'de',
+            },
+            meta: [
+                {name: 'description', content: 'The BMW Website + Configurator'}
+            ],
+            link: [
+                {rel: 'icon', type: 'image/x-icon', href: '/favicon.ico'}
+            ],
+        },
+    },
 });

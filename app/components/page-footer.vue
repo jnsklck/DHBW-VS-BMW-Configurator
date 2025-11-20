@@ -5,6 +5,7 @@
         <div class="flex-none px-(--gap-BMW)">
           <NuxtPicture
               :img-attrs="{ class: 'w-[122px] h-[122px]' }"
+              alt="BMW Logo"
               class="w-full mx-auto"
               format="webp"
               src="/img/social-logos-grey-bg.webp"
@@ -46,16 +47,16 @@
           © BMW AG
         </div>
         <div class="footer-social-icons px-(--gap-BMW) flex items-center">
-          <NuxtLink aria-label="My BMW" class="footer-icon-link" to="https://www.facebook.com/BMW/">
+          <NuxtLink class="footer-icon-link" to="https://www.facebook.com/BMW/">
             <UIcon :size="25" name="lineicons:facebook"/>
           </NuxtLink>
-          <NuxtLink aria-label="My BMW" class="footer-icon-link" to="https://www.instagram.com/bmw/">
+          <NuxtLink class="footer-icon-link" to="https://www.instagram.com/bmw/">
             <UIcon :size="25" name="lineicons:instagram"/>
           </NuxtLink>
-          <NuxtLink aria-label="My BMW" class="footer-icon-link" to="https://www.youtube.com/@BMW">
+          <NuxtLink class="footer-icon-link" to="https://www.youtube.com/@BMW">
             <UIcon :size="25" name="lineicons:youtube"/>
           </NuxtLink>
-          <NuxtLink id="right-icon" aria-label="My BMW" class="footer-icon-link" to="https://x.com/BMW">
+          <NuxtLink id="right-icon" class="footer-icon-link" to="https://x.com/BMW">
             <UIcon :size="25" name="lineicons:x"/>
           </NuxtLink>
         </div>

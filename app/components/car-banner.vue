@@ -3,13 +3,14 @@
     <div class="relative gradiant-overlay">
       <NuxtPicture
           :img-attrs="{ class: 'w-full h-auto object-cover' }"
-          :src="imgSrc"
+          :src="displayImgSrc"
+          alt="{{ displayImgAltText }}"
           class="w-full mx-auto"
           format="webp"
       />
       <div class="text-overlay content-max-width flex flex-col">
-        <span class="header-font text-white">{{ headerText }}</span>
-        <span class="subheader-font text-white">{{ subheaderText }}</span>
+        <span class="header-font text-white">{{ displayHeaderText }}</span>
+        <span class="subheader-font text-white">{{ displaySubheaderText }}</span>
         <span class="mt-[40px] mb-[32px]">
           <button
               class="w-[264px] h-[52px] mr-[12px] bg-BMW text-white rounded-xs hover:bg-BMWhover transition-colors button-font"
@@ -34,15 +35,38 @@
 
 <script lang="ts" setup>
 const _props = withDefaults(defineProps<{
-  imgSrc: string
-  headerText: string
-  subheaderText: string
+  carModel: string
   primaryButtonText?: string
   secondaryButtonText?: string
 }>(), {
   primaryButtonText: 'Konfigurieren & Preise',
   secondaryButtonText: 'Jetzt entdecken'
 })
+
+const carAdvertisement: Record<string, {
+  imgSrc: string;
+  imgAltText: string;
+  headerText: string;
+  subheaderText: string
+}> = {
+  'bmw-iX3': {
+    imgSrc: "/img/ix3-banner.webp",
+    imgAltText: "BMW iX3",
+    headerText: "Der neue BMW iX3",
+    subheaderText: "Eine neue Ära der Fahrfreude."
+  },
+  'bmw-7series': {
+    imgSrc: "/img/i7-banner.webp",
+    imgAltText: "BMW 7 series",
+    headerText: "BMW 7er.",
+    subheaderText: "Überzeugend in Design und Leistung."
+  }
+}
+
+const displayImgSrc = carAdvertisement[_props.carModel]?.imgSrc || ''
+const displayHeaderText = carAdvertisement[_props.carModel]?.headerText || ''
+const displaySubheaderText = carAdvertisement[_props.carModel]?.subheaderText || ''
+const displayImgAltText = carAdvertisement[_props.carModel]?.imgAltText || ""
 
 defineEmits<{
   (e: 'primary' | 'secondary'): void

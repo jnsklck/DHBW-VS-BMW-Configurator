@@ -7,7 +7,7 @@
       <slot/>
     </UMain>
     <footer>
-      <lazy-page-footer/>
+      <lazy-page-footer hydrate-on-visible/>
     </footer>
   </div>
 </template>

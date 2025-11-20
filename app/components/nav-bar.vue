@@ -8,13 +8,13 @@
                 v-if="!activeDropdown"
                 alt="BMW Logo"
                 class="bmw-logo"
-                src="https://www.bmw.de/content/dam/bmw/common/images/logo-icons/BMW/BMW_White_Logo.svg.asset.1670245093434.svg"
+                src="/img/bmw-logo-white.svg"
             >
             <img
                 v-else
                 alt="BMW Logo"
                 class="bmw-logo"
-                src="https://www.bmw.de/content/dam/bmw/common/images/logo-icons/BMW/BMW_Grey-Colour_RGB.svg.asset.1756199978277.svg"
+                src="/img/bmw-logo-white.svg"
             >
           </NuxtLink>
         </li>
