@@ -13,7 +13,6 @@
       <client-only>
         <iframe
             allow="autoplay; fullscreen; picture-in-picture"
-            allowfullscreen
             class="yt-media"
             src="https://www.youtube.com/embed/D7aVxrTejlU?autoplay=1&mute=1&loop=1&controls=0&playlist=D7aVxrTejlU"
             title="Background video"/>

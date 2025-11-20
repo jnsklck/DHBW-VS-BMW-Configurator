@@ -3,7 +3,7 @@
     <nav class="global-navigation-bar content-max-width">
       <ul class="nav-list">
         <li id="BMW-logo-nav-bar-item" class="nav-item">
-          <NuxtLink aria-label="BMW Homepage" to="/">
+          <NuxtLink to="/">
             <img
                 v-if="!activeDropdown"
                 alt="BMW Logo"
@@ -69,7 +69,7 @@
       <ul class="nav-list nav-list-right">
         <li class="nav-item">
           <NuxtLink
-              aria-label="My BMW"
+
               class="nav-icon-link"
               to="">
             <UIcon
@@ -81,7 +81,7 @@
         </li>
         <li class="nav-item">
           <NuxtLink
-              aria-label="BMW Warenkorb" class="nav-icon-link"
+              class="nav-icon-link"
               to="">
             <UIcon
                 :class="activeDropdown ? 'icon-dark' : 'icon-light'"
@@ -92,7 +92,6 @@
         </li>
         <li class="nav-item">
           <NuxtLink
-              aria-label="BWM ID Anmeldung"
               class="nav-icon-link"
               to="">
             <UIcon
@@ -104,7 +103,7 @@
         </li>
         <li class="nav-item">
           <NuxtLink
-              aria-label="BWM Händlerübersicht" class="nav-icon-link"
+              class="nav-icon-link"
               to="">
             <UIcon
                 :class="activeDropdown ? 'icon-dark' : 'icon-light'"
