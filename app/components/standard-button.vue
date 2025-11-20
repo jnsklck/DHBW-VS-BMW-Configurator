@@ -35,12 +35,12 @@ const buttonStyles: Record<string, {
   },
   'bmw-transparent-dark': {
     bg: 'bg-gray-800',
-    hover: 'hover:bg-gray-900', // needs changing
+    hover: 'hover:bg-black hover:text-white', // needs changing to #262626
     text: 'var(--color-BMWblack)'
   },
   'bmw-transparent-light': {
     bg: 'bg-gray-200',
-    hover: 'hover:bg-gray-300', // needs changing
+    hover: 'hover:bg-white hover:text-black', // needs changing to #262626
     text: 'text-white',
     border: 'border-white'
   },
