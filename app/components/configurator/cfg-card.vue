@@ -1,33 +1,46 @@
 <template>
-  <div
-      class="flex flex-col justify-between bg-white rounded-lg shadow p-6 w-80 aspect-[2/3] border border-gray-200 relative">
-    <!-- Selector Icon (optional) -->
-    <div v-if="selectable" class="absolute top-4 right-4">
-      <span class="block w-6 h-6 rounded-full border-2 border-gray-400"/>
-    </div>
+  <UCard class="max-w-sm rounded-xl shadow-lg">
+    <template #header>
+      <div class="flex items-center justify-between">
+        <span class="cfg-font-header">{{ headline }}</span>
+        <UCheckbox
+            v-if="selectable"
+            v-model="checked"
+            :ui="{
+      base: 'rounded-full ring ring-inset ring-accented overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2',
+      indicator: 'rounded-full flex items-center justify-center size-full text-inverted bg-primary'
+    }"
+            color="neutral"
+            icon="i-lucide-check"
+            size="xl"
+        />
+      </div>
+      <div>
+        <span class="cfg-font-values"> {{ price }}</span>
+      </div>
+    </template>
 
-    <div>
-      <h2 class="text-lg font-normal mb-2">{{ headline }}</h2>
-      <div class="text-lg font-bold mb-4">{{ price }}</div>
-    </div>
+    <slot/>
 
-    <img :src="imageSrc" alt="" class="w-full h-32 object-contain mb-4">
-
-    <p class="text-gray-600 text-sm mb-4">{{ description }}</p>
-
-    <button class="border border-black rounded py-2 px-4 w-full text-black hover:bg-gray-50 font-medium">
-      {{ buttonText }}
-    </button>
-  </div>
+    <template #footer>
+      <div class="flex justify-center items-center">
+        <standard-button :button-link="buttonLink" :button-style="'bmw-transparent-dark'" :button-text="buttonText"/>
+      </div>
+    </template>
+  </UCard>
 </template>
 
+
 <script setup>
+const checked = defineModel('checked', {type: Boolean, default: false})
+
 defineProps({
   headline: String,
   price: String,
-  imageSrc: String,
-  description: String,
+
   buttonText: String,
+  buttonLink: String,
+
   selectable: {type: Boolean, default: false}
 })
 </script>
