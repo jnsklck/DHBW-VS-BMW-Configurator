@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@nuxt/ui";
 @import url('/fonts/WEB/css/rajdhani.css');
 
 @theme {
