@@ -1,10 +1,11 @@
 <template>
   <button
       :class="[
-        'w-[264px] h-[52px] mt-[40px] rounded-xs transition-colors button-font',
+        'w-[264px] h-[52px] rounded-sm transition-colors button-font',
         displayStyle.bg,
         displayStyle.hover,
-        displayStyle.text
+        displayStyle.text,
+        displayStyle.border
       ]"
       style="cursor: pointer"
       @click="navigateTo(buttonLink)">
@@ -34,16 +35,16 @@ const buttonStyles: Record<string, {
     text: 'text-white'
   },
   'bmw-transparent-dark': {
-    bg: 'bg-color-BMWblack', // needs changing to #262626
-    hover: 'hover:bg-color-BMWblack hover:text-white', // needs changing to #262626
-    text: 'var(--color-BMWblack)',
-    border: 'var(--color-BMWblack)'
+    bg: 'bg-transparent',
+    hover: 'hover:bg-BMWblack hover:text-white', // needs changing to #262626
+    text: 'text-BMWblack',
+    border: 'border border-BMWblack'
   },
   'bmw-transparent-light': {
-    bg: 'bg-white',
-    hover: 'hover:bg-white hover:text--color-BMWblack', // needs changing to #262626
+    bg: 'bg-transparent',
+    hover: 'hover:bg-white hover:text-BMWblack', // needs changing to #262626
     text: 'text-white',
-    border: 'border-white'
+    border: ' border border-white'
   },
 } as const
 

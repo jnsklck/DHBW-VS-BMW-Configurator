@@ -1,5 +1,5 @@
 <template>
-  <div class="py-2">
+  <div class="py-2 px-6">
     <UHeader>
       <!-- Left Section -->
       <template #left>
@@ -59,31 +59,26 @@
 
       <!-- Right Section -->
       <template #right>
-        <div class="lg:flex hidden gap-6">
+        <div class="lg:flex hidden gap-6 items-center">
           <!-- Pricing Info -->
-          <div class="lg:flex hidden flex-col items-end text-sm gap-1">
-            <div class="flex items-center gap-1">
-              <UIcon class="w-4 h-4 text-gray-600" name="i-lucide-calculator"/>
-              <span class="text-gray-600">Leasing-Rate berechnen</span>
-            </div>
-            <span class="font-semibold text-gray-900">{{ vehicleData.monthlyRate }}</span>
+          <div class="lg:flex hidden flex-col gap-1">
+            <span class="cfg-font-info">Leasing-Rate berechnen</span>
+            <span class="cfg-font-values">{{ vehicleData.monthlyRate }}</span>
           </div>
 
           <!-- Divider -->
-          <div aria-hidden="true" class="lg:flex hidden h-6 w-px bg-gray-200"/>
+          <div aria-hidden="true" class="lg:block hidden h-6 w-px bg-gray-400"/>
 
           <!-- Total Price -->
-          <div class="hidden lg:flex flex-col text-sm gap-1">
-            <span class="text-gray-600">Gesamtpreis</span>
-            <span class="font-semibold text-gray-900">{{ vehicleData.totalPrice }}</span>
+          <div class="lg:flex hidden flex-col gap-1">
+            <span class="cfg-font-info">Gesamtpreis</span>
+            <span class="cfg-font-values">{{ vehicleData.totalPrice }}</span>
           </div>
 
           <!-- Save Configuration Button -->
-          <UButton
-              color="primary"
-              label="Konfiguration speichern"
-              size="md"
-          />
+          <standard-button
+              :button-link="''" :button-style="'bmw-default'"
+              :button-text="'Konfiguration speichern'"/>
 
           <!-- Notifications -->
           <UButton

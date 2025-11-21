@@ -3,11 +3,9 @@
     <div class="flex flex-col items-center md:items-start text-overlay">
       <span class="header-font text-white">Mit Hingabe gebaut.</span>
       <span class="subheader-font text-white">Entdecken Sie jetzt den brandneuen BMW iX3!</span>
-      <button
-          class="w-[264px] h-[52px] mt-[40px] bg-BMW text-white rounded-xs hover:bg-BMWhover transition-colors button-font"
-          style="cursor: pointer">
-        Jetzt konfigurieren
-      </button>
+      <standard-button
+          :button-link="'/construction-page'" :button-style="'bmw-default'"
+          :button-text="'Jetzt konfigurieren'" class="mt-[40px]"/>
     </div>
     <div aria-hidden="true" class="yt-box">
       <client-only>

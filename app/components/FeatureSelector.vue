@@ -32,9 +32,9 @@
             <span class="title-font block">Neuwagen</span>
           </div>
           <div class="pt-[32px]">
-            <button class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer">
-              Neuwagen suchen
-            </button>
+            <standard-button
+                :button-link="'/construction-page'" :button-style="'bmw-transparent-dark'"
+                :button-text="'Neuwagen suchen'"/>
           </div>
         </div>
       </div>
@@ -67,11 +67,9 @@
             <span class="title-font block">Gebrauchtwagen</span>
           </div>
           <div class="pt-[32px]">
-            <button
-                class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer"
-                @click="() => navigateTo('/construction-page')">
-              Gebrauchtwagen suchen
-            </button>
+            <standard-button
+                :button-link="'/construction-page'" :button-style="'bmw-transparent-dark'"
+                :button-text="'Gebrauchtwagen suchen'"/>
           </div>
         </div>
       </div>
@@ -104,11 +102,9 @@
             <span class="title-font block">konfigurieren</span>
           </div>
           <div class="pt-[32px]">
-            <button
-                class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer"
-                @click="() => navigateTo('/configurator')">
-              Konfigurieren & Preise
-            </button>
+            <standard-button
+                :button-link="'/configurator'" :button-style="'bmw-transparent-dark'"
+                :button-text="'Konfigurieren & Preise'"/>
           </div>
         </div>
       </div>
@@ -141,11 +137,9 @@
             <span class="title-font block">Fahrzeugempfehlung</span>
           </div>
           <div class="pt-[32px]">
-            <button
-                class="w-[236px] h-[52px] bg-transparent border button-font rounded-xs" style="cursor: pointer"
-                @click="() => navigateTo('/construction-page')">
-              Jetzt testen
-            </button>
+            <standard-button
+                :button-link="'/construction-page'" :button-style="'bmw-transparent-dark'"
+                :button-text="'Jetzt testen'"/>
           </div>
         </div>
       </div>

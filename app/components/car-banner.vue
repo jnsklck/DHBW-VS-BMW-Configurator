@@ -11,21 +11,13 @@
       <div class="text-overlay content-max-width flex flex-col">
         <span class="header-font text-white">{{ displayHeaderText }}</span>
         <span class="subheader-font text-white">{{ displaySubheaderText }}</span>
-        <span class="mt-[40px] mb-[32px]">
-          <button
-              class="w-[264px] h-[52px] mr-[12px] bg-BMW text-white rounded-xs hover:bg-BMWhover transition-colors button-font"
-              style="cursor: pointer"
-              @click="$emit('primary')"
-          >
-            {{ primaryButtonText }}
-          </button>
-          <button
-              class="w-[264px] h-[52px] mx-[12px] bg-transparent border button-font rounded-xs text-white border-white"
-              style="cursor: pointer"
-              @click="$emit('secondary')"
-          >
-            {{ secondaryButtonText }}
-          </button>
+        <span class="mt-[40px] mb-[32px] flex gap-6">
+          <standard-button
+              :button-link="'/construction-page'" :button-style="'bmw-default'"
+              :button-text="primaryButtonText"/>
+          <standard-button
+              :button-link="'/construction-page'" :button-style="'bmw-transparent-light'"
+              :button-text="secondaryButtonText"/>
         </span>
       </div>
     </div>
