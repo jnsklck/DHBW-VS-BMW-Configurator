@@ -1,5 +1,5 @@
 <template>
-  <UCard class="max-w-sm rounded-xl shadow-lg">
+  <UCard class="max-w-[420px] rounded-xl shadow-lg">
     <template #header>
       <div class="flex items-center justify-between">
         <span class="cfg-font-header">{{ headline }}</span>

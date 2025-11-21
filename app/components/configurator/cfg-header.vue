@@ -1,8 +1,8 @@
 <template>
   <div class="py-2 px-0">
     <UHeader
-:toggle="false"
-             :ui="{ container: 'w-full max-w-none mx-0 px-0', root: 'border-b-0 !border-0 shadow-none ring-0' }">
+        :toggle="false"
+        :ui="{ container: 'w-full max-w-none mx-0 px-0', root: 'border-b-0 !border-0 shadow-none ring-0' }">
       <!-- Left Section -->
       <template #left>
         <div class="flex gap-6">
@@ -21,7 +21,7 @@
 
           <div class="lg:flex hidden gap-6 items-center">
             <!-- Divider -->
-            <div aria-hidden="true" class="lg:block hidden h-6 w-px bg-gray-400"/>
+            <div aria-hidden="true" class="lg:block hidden h-6 w-px bg-grey-400"/>
 
             <div class="lg:flex flex-nowrap hidden flex-col">
               <span class="cfg-font-info">Elektrische Reichweite (WLTP)</span>
@@ -37,7 +37,7 @@
             <UIcon class="w-4 h-4 items-center" name="i-lucide-clock"/> {{ vehicleData.chargingTime }} </span>
             </div>
             <!-- Divider -->
-            <div aria-hidden="true" class="lg:block hidden h-6 w-px bg-gray-400"/>
+            <div aria-hidden="true" class="lg:block hidden h-6 w-px bg-grey-400"/>
             <div>
               <NuxtLink
                   class="lg:flex flex-nowrap hidden items-center cfg-font-info cfg-hoverable"
@@ -69,7 +69,7 @@
           </div>
 
           <!-- Divider -->
-          <div aria-hidden="true" class="lg:block hidden h-6 w-px bg-gray-400"/>
+          <div aria-hidden="true" class="lg:block hidden h-6 w-px bg-grey-400"/>
 
           <!-- Total Price -->
           <div class="lg:flex flex-nowrap hidden flex-col">
