@@ -12,8 +12,8 @@
 
 .cfg-font-header {
     font-family: var(--font-BMW), sans-serif;
-    font-weight: 300;
-    font-size: 24px;
+    font-weight: 500;
+    font-size: 22px;
     color: var(--color-BMWblack);
 }
 
@@ -21,12 +21,14 @@
     font-family: var(--font-BMW), sans-serif;
     font-weight: 500;
     font-size: 16px;
+    color: var(--color-BMWblack);
 }
 
 .cfg-font-values {
     font-family: var(--font-BMW), sans-serif;
     font-weight: 700;
-    font-size: 16px;
+    font-size: 18px;
+    color: var(--color-BMWblack);
 }
 
 .cfg-hoverable {
