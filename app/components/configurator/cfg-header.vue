@@ -1,6 +1,8 @@
 <template>
-  <div class="py-2 px-6">
-    <UHeader :toggle="false">
+  <div class="py-2 px-0">
+    <UHeader
+:toggle="false"
+             :ui="{ container: 'w-full max-w-none mx-0 px-0', root: 'border-b-0 !border-0 shadow-none ring-0' }">
       <!-- Left Section -->
       <template #left>
         <div class="flex gap-6">
@@ -13,7 +15,7 @@
           </NuxtLink>
 
           <div class="flex flex-nowrap flex-col gap-0 items-start justify-center ">
-            <span class="cfg-font-header"> {{ vehicleData.model }} </span>
+            <span class="cfg-font-header whitespace-nowrap"> {{ vehicleData.model }} </span>
             <span class="cfg-font-values"> {{ vehicleData.package }} </span>
           </div>
 

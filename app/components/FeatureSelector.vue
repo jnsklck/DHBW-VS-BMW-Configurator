@@ -1,5 +1,5 @@
 <template>
-  <UContainer class="content-max-width mx-auto my-[64px]">
+  <div class="content-max-width mx-auto my-[64px]">
     <p class="header-font mx-auto w-max">Finden Sie Ihren BMW.</p>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-[64px]">
@@ -144,7 +144,7 @@
         </div>
       </div>
     </div>
-  </UContainer>
+  </div>
 </template>
 
 <script lang="ts" setup>

@@ -1,5 +1,5 @@
 <template>
-  <UContainer class="w-[1920px] yt-section">
+  <div class="w-[1920px] yt-section">
     <div class="flex flex-col items-center md:items-start text-overlay">
       <span class="header-font text-white">Mit Hingabe gebaut.</span>
       <span class="subheader-font text-white">Entdecken Sie jetzt den brandneuen BMW iX3!</span>
@@ -20,7 +20,7 @@
       <!-- Optional: dunkler Overlay für visuellen Effekt -->
       <div class="yt-overlay"/>
     </div>
-  </UContainer>
+  </div>
 </template>
 
 <script lang="ts" setup>

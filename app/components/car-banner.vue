@@ -1,5 +1,5 @@
 <template>
-  <UContainer class="global-max-width my-[48px]">
+  <div class="global-max-width my-[48px]">
     <div class="relative gradiant-overlay">
       <NuxtPicture
           :img-attrs="{ class: 'w-full h-auto object-cover' }"
@@ -21,7 +21,7 @@
         </span>
       </div>
     </div>
-  </UContainer>
+  </div>
 
 </template>
 

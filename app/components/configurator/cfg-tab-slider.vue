@@ -1,5 +1,10 @@
 <template>
-  <UTabs :content="false" :items="items" class="w-[1500px]" color="primary"/>
+  <UTabs
+      :content="false"
+      :items="items"
+      :ui="tabUi"
+      class="w-[1500px]"
+  />
 </template>
 
 <script lang="ts" setup>
@@ -34,4 +39,16 @@ const items: TabsItem[] = [
     label: 'Fertig',
   }
 ]
+
+const tabUi = {
+  list: 'rounded-full bg-[var(--color-BMWgrey)]',
+  trigger: [
+    'rounded-full',
+    'hover:bg-[var(--color-BMW)]/10',
+  ].join(' '),
+  label: [
+    'data-[state=active]:!text-inverted'
+  ].join(' '),
+  indicator: 'rounded-full bg-[var(--color-BMW)]'
+}
 </script>
