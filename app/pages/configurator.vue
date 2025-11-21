@@ -4,7 +4,7 @@
       <cfg-header/>
     </header>
     <main>
-      <cfg-tab-slider/>
+      <cfg-tab-slider class="mt-12 ml-12"/>
     </main>
   </div>
 </template>
