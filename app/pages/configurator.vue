@@ -1,8 +1,22 @@
 <template>
-  <div>
+  <div :data-model="modelId">
     <main class="p-6 flex flex-col gap-8">
       <cfg-tab-slider class="mt-12 ml-12"/>
-      <cfg-carousel/>
+      <!-- Carousel of identical-body cards -->
+      <cfg-carousel
+          :count="carouselCount"
+          :selectable="true"
+          button-link="/construction-page"
+          button-text="Configure"
+          headline="Exterior"
+          price="1.250 €"
+      >
+        <CfgCardBodyImageDescription
+            description="Sport package with aerodynamic kit and 20'' wheels."
+            image-alt="Random exterior"
+            image-src="https://picsum.photos/800/500?random=11"
+        />
+      </cfg-carousel>
 
       <!-- 1) Image with description -->
       <cfg-card
@@ -37,7 +51,10 @@
           headline="Warranty"
           price="+ 299 €"
       >
-        <CfgCardBodyTextRows :texts="['bis zu 805 km', 'Elektrische Reichweite (WLTP)']"/>
+        <CfgCardBodyTextRows
+            header-subtitle="Elektrische Reichweite (WLTP)"
+            header-title="bis zu 805 km"
+        />
       </cfg-card>
     </main>
   </div>
@@ -57,7 +74,12 @@ definePageMeta({
   layout: 'configurator-layout'
 })
 
+// Read the selected model from the query parameter: /configurator?model=i5
+const route = useRoute()
+const modelId = computed(() => (route.query.model as string) || '')
+
 const imageDescSelected = ref(false)
+const carouselCount = ref(5)
 
 const rimImages = [
   'https://picsum.photos/128/128?random=21',
