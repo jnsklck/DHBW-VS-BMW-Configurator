@@ -29,6 +29,7 @@ export const engine = pgTable('engine', {
     electricRangeKm: smallint('electric_range_km'),
     drivetrain: varchar('drivetrain', {length: 3}),
     price: integer('price'),
+    isStandard: boolean('is_standard').notNull().default(false),
 });
 
 // Relations

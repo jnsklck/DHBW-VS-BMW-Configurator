@@ -1,98 +1,48 @@
 <template>
-  <div :data-model="modelId">
-    <main class="p-6 flex flex-col gap-8">
-      <cfg-tab-slider class="mt-12 ml-12"/>
-      <!-- Carousel of identical-body cards -->
-      <cfg-carousel
-          :count="carouselCount"
-          :selectable="true"
-          button-link="/construction-page"
-          button-text="Configure"
-          headline="Exterior"
-          price="1.250 €"
-      >
-        <CfgCardBodyImageDescription
-            description="Sport package with aerodynamic kit and 20'' wheels."
-            image-alt="Random exterior"
-            image-src="https://picsum.photos/800/500?random=11"
-        />
-      </cfg-carousel>
+  <!-- Full-screen, non-scrollable configurator page with in-page header -->
+  <div :data-model="modelId" class="h-screen overflow-hidden flex flex-col">
+    <!-- Moved header inside the page to avoid layout-induced scrolling -->
+    <cfg-header class="shrink-0"/>
 
-      <!-- 1) Image with description -->
-      <cfg-card
-          v-model:checked="imageDescSelected"
-          :selectable="true"
-          button-link="/construction-page"
-          button-text="Configure"
-          headline="Exterior"
-          price="1.250 €"
-      >
-        <CfgCardBodyImageDescription
-            description="Sport package with aerodynamic kit and 20'' wheels."
-            image-alt="Random exterior"
-            image-src="https://picsum.photos/800/500?random=11"
-        />
-      </cfg-card>
+    <main class="flex-1 h-0 w-full flex flex-row overflow-hidden">
+      <!-- Left main configuration area -->
+      <section class="flex-1 h-full overflow-hidden p-6 flex flex-col">
+        <!-- Top tabs / controls -->
+        <cfg-tab-slider v-model="selectedCarousel"/>
+        <!-- Add your main configurator content below; keep overflow handling inside subsections if needed -->
+      </section>
 
-      <!-- 2) Two rows with 5 small images -->
-      <cfg-card
-          button-link="/construction-page"
-          button-text="Select"
-          headline="Rims"
-          price="Included"
-      >
-        <CfgCardBodyImageGrid :images="rimImages"/>
-      </cfg-card>
-
-      <!-- 3) Two rows of text -->
-      <cfg-card
-          button-link="/construction-page"
-          button-text="Add"
-          headline="Warranty"
-          price="+ 299 €"
-      >
-        <CfgCardBodyTextRows
-            header-subtitle="Elektrische Reichweite (WLTP)"
-            header-title="bis zu 805 km"
-        />
-      </cfg-card>
+      <!-- Right sidescroller column -->
+      <aside :style="{ width: rightPaneWidth }" class="h-full shrink-0">
+        <cfg-sidescroller v-model:active-index="selectedCarousel"/>
+      </aside>
     </main>
   </div>
 
 </template>
 
 <script lang="ts" setup>
-
+import {computed, ref} from 'vue'
+import CfgSidescroller from "~/components/configurator/cfg-sidescroller.vue";
 import CfgTabSlider from "~/components/configurator/cfg-tab-slider.vue";
-import CfgCarousel from "~/components/configurator/cfg-carousel.vue";
-import CfgCard from "~/components/configurator/cfg-card.vue";
-import CfgCardBodyImageDescription from "~/components/configurator/bodies/cfg-card-body-imageDescription.vue";
-import CfgCardBodyImageGrid from "~/components/configurator/bodies/cfg-card-body-imageGrid.vue";
-import CfgCardBodyTextRows from "~/components/configurator/bodies/cfg-card-body-textRows.vue";
+import CfgHeader from "~/components/configurator/cfg-header.vue";
 
 definePageMeta({
   layout: 'configurator-layout'
 })
 
+// Keep a single page file without using the configurator layout to prevent extra scroll from a layout header
+
 // Read the selected model from the query parameter: /configurator?model=i5
 const route = useRoute()
 const modelId = computed(() => (route.query.model as string) || '')
 
-const imageDescSelected = ref(false)
-const carouselCount = ref(5)
+// Right pane width (can be adjusted or made responsive later)
+const rightPaneWidth = '420px'
 
-const rimImages = [
-  'https://picsum.photos/128/128?random=21',
-  'https://picsum.photos/128/128?random=22',
-  'https://picsum.photos/128/128?random=23',
-  'https://picsum.photos/128/128?random=24',
-  'https://picsum.photos/128/128?random=25',
-  'https://picsum.photos/128/128?random=26',
-  'https://picsum.photos/128/128?random=27',
-  'https://picsum.photos/128/128?random=28',
-  'https://picsum.photos/128/128?random=29',
-  'https://picsum.photos/128/128?random=30'
-]
+// Shared active carousel index between tab slider and sidescroller
+const selectedCarousel = ref(0)
+
 
 </script>
 
