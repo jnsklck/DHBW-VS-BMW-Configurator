@@ -1,0 +1,41 @@
+import {boolean, char, integer, numeric, pgTable, smallint, varchar} from 'drizzle-orm/pg-core';
+import {relations} from 'drizzle-orm';
+
+// Model table
+export const model = pgTable('model', {
+    modelId: varchar('model_id', {length: 10}).primaryKey(),
+    modelName: varchar('model_name', {length: 30}),
+    vehicleType: varchar('vehicle_type', {length: 10}),
+    modelSeries: char('model_series', {length: 1}),
+});
+
+// Engine table
+export const engine = pgTable('engine', {
+    engineId: varchar('engine_id', {length: 30}).primaryKey(),
+    modelId: varchar('model_id', {length: 30}).references(() => model.modelId),
+    engineName: varchar('engine_name', {length: 30}),
+    powerKw: smallint('power_kw'),
+    topSpeedKph: smallint('top_speed_kph'),
+    timeTo100kph: numeric('time_to_100kph', {precision: 4, scale: 2}),
+    isElectric: boolean('is_electric'),
+    isHybrid: boolean('is_hybrid'),
+    fuelType: varchar('fuel_type', {length: 12}),
+    co2EmissionsGKm: smallint('co2_emissions_g_km'),
+    wltpConsumptionLiters: numeric('wltp_consumption_liters', {precision: 3, scale: 1}),
+    wltpConsumptionKwh: numeric('wltp_consumption_kwh', {precision: 3, scale: 1}),
+    electricRangeKm: smallint('electric_range_km'),
+    drivetrain: varchar('drivetrain', {length: 3}),
+    price: integer('price'),
+});
+
+// Relations
+export const modelRelations = relations(model, ({many}) => ({
+    engines: many(engine),
+}));
+
+export const engineRelations = relations(engine, ({one}) => ({
+    model: one(model, {
+        fields: [engine.modelId],
+        references: [model.modelId],
+    }),
+}));
