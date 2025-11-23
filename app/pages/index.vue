@@ -2,8 +2,7 @@
   <div>
     <BackgroundVideo/>
     <FeatureSelector/>
-    <lazy-car-banner car-model="bmw-iX3" hydrate-on-visible/>
-    <lazy-car-banner car-model="bmw-7series" hydrate-on-visible/>
+    <lazy-car-banner hydrate-on-visible/>
     <engines-list/>
   </div>
 </template>

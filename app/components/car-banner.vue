@@ -1,23 +1,27 @@
 <template>
-  <div class="global-max-width my-[48px]">
+  <div
+      v-for="m in modelsList"
+      :key="m.modelId"
+      class="global-max-width my-[48px]"
+  >
     <div class="relative gradiant-overlay">
       <NuxtPicture
+          :alt="bannerImgAltText(m)"
           :img-attrs="{ class: 'w-full h-auto object-cover' }"
-          :src="displayImgSrc"
-          alt="{{ displayImgAltText }}"
+          :src="bannerImgSrc(m)"
           class="w-full mx-auto"
           format="webp"
       />
       <div class="text-overlay content-max-width flex flex-col">
-        <span class="header-font text-white">{{ displayHeaderText }}</span>
-        <span class="subheader-font text-white">{{ displaySubheaderText }}</span>
+        <span class="header-font text-white">{{ m.slogan || '' }}</span>
+        <span class="subheader-font text-white">{{ m.subslogan || '' }}</span>
         <span class="mt-[40px] mb-[32px] flex gap-6">
           <standard-button
               :button-link="'/construction-page'" :button-style="'bmw-default'"
-              :button-text="primaryButtonText"/>
+              :button-text="'Konfigurieren & Preise'"/>
           <standard-button
               :button-link="'/construction-page'" :button-style="'bmw-transparent-light'"
-              :button-text="secondaryButtonText"/>
+              :button-text="'Jetzt entdecken'"/>
         </span>
       </div>
     </div>
@@ -26,39 +30,27 @@
 </template>
 
 <script lang="ts" setup>
-const _props = withDefaults(defineProps<{
-  carModel: string
-  primaryButtonText?: string
-  secondaryButtonText?: string
-}>(), {
-  primaryButtonText: 'Konfigurieren & Preise',
-  secondaryButtonText: 'Jetzt entdecken'
-})
 
-const carAdvertisement: Record<string, {
-  imgSrc: string;
-  imgAltText: string;
-  headerText: string;
-  subheaderText: string
-}> = {
-  'bmw-iX3': {
-    imgSrc: "/img/ix3-banner.webp",
-    imgAltText: "BMW iX3",
-    headerText: "Der neue BMW iX3",
-    subheaderText: "Eine neue Ära der Fahrfreude."
-  },
-  'bmw-7series': {
-    imgSrc: "/img/i7-banner.webp",
-    imgAltText: "BMW 7 series",
-    headerText: "BMW 7er.",
-    subheaderText: "Überzeugend in Design und Leistung."
-  }
+type Model = {
+  modelId: string
+  modelName: string | null
+  vehicleType: string | null
+  modelSeries: string | null
+  slogan: string | null
+  subslogan: string | null
+  bannerImage: string | null
 }
 
-const displayImgSrc = carAdvertisement[_props.carModel]?.imgSrc || ''
-const displayHeaderText = carAdvertisement[_props.carModel]?.headerText || ''
-const displaySubheaderText = carAdvertisement[_props.carModel]?.subheaderText || ''
-const displayImgAltText = carAdvertisement[_props.carModel]?.imgAltText || ""
+const {data} = await useFetch<Model[]>('/api/configurator/models')
+const modelsList = computed(() => data.value ?? [])
+
+function bannerImgAltText(m: Model): string {
+  return m.modelName ?? m.modelId
+}
+
+function bannerImgSrc(m: Model): string {
+  return m.bannerImage ? `/img/${m.bannerImage}` : '/img/ix3-banner.webp'
+}
 
 defineEmits<{
   (e: 'primary' | 'secondary'): void

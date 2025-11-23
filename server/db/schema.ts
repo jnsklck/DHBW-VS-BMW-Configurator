@@ -1,12 +1,15 @@
-import {boolean, char, integer, numeric, pgTable, smallint, varchar} from 'drizzle-orm/pg-core';
+import {boolean, char, integer, numeric, pgTable, smallint, text, varchar} from 'drizzle-orm/pg-core';
 import {relations} from 'drizzle-orm';
 
 // Model table
 export const model = pgTable('model', {
     modelId: varchar('model_id', {length: 10}).primaryKey(),
-    modelName: varchar('model_name', {length: 30}),
-    vehicleType: varchar('vehicle_type', {length: 10}),
-    modelSeries: char('model_series', {length: 1}),
+    modelName: varchar('model_name', {length: 30}).notNull(),
+    vehicleType: varchar('vehicle_type', {length: 10}).notNull(),
+    modelSeries: char('model_series', {length: 1}).notNull(),
+    slogan: text('slogan').notNull(),
+    subslogan: text('subslogan').notNull().default(''),
+    bannerImage: text('banner_image_filename').notNull().default(''),
 });
 
 // Engine table
