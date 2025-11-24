@@ -1,7 +1,14 @@
 <template>
   <CfgCarouselShell :item-basis-class="'basis-[80%]'" :items="engines" headline="Antrieb">
     <template #item="{ item }">
-      <cfg-card :headline="item.engineName ?? '—'" :price="item.priceDisplay || ''" button-text="Auswählen">
+      <cfg-card
+          :checked="selectedEngineId === item.engineId"
+          :headline="item.engineName ?? '—'"
+          :price="item.priceDisplay || ''"
+          :selectable="true"
+          button-text="Auswählen"
+          @update:checked="onCardChecked(item.engineId, $event)"
+      >
         <CfgCardBodyTextRows
             :center-value="formatTopSpeed(item.topSpeedKph)"
             :icon-name="iconNameFor(item)"
@@ -33,6 +40,7 @@ interface Engine {
   fuelType?: string
   isElectric?: boolean | null
   isHybrid?: boolean | null
+  isStandard?: boolean | null
   powerKw?: number
   topSpeedKph?: number
   timeTo100kph?: number | string | null
@@ -51,6 +59,62 @@ const {data, pending, error} = await useFetch<Engine[]>(
 )
 
 const engines = computed(() => data.value ?? [])
+
+// Expose selected engine id so parent can also bind via v-model:selectedEngineId
+const selectedEngineId = defineModel<string | null>('selectedEngineId', {default: null})
+
+// Persist selection and one-time init across remounts within the configurator view
+const selectedEngineState = useState<string | null>(
+    `cfg:selectedEngine:${props.modelId}`,
+    () => null,
+)
+const defaultInitDone = useState<boolean>(
+    `cfg:engineInit:${props.modelId}`,
+    () => false,
+)
+
+// If parent model is empty but we have a persisted selection, sync it in
+watchEffect(() => {
+  if (selectedEngineId.value == null && selectedEngineState.value != null) {
+    selectedEngineId.value = selectedEngineState.value
+  }
+})
+
+// Always persist changes to the state so remounts keep the user selection
+watch(selectedEngineId, (val) => {
+  selectedEngineState.value = val
+})
+
+function onCardChecked(engineId: string, isChecked: boolean) {
+  if (isChecked) {
+    selectedEngineId.value = engineId
+  } else if (selectedEngineId.value === engineId) {
+    selectedEngineId.value = null
+  }
+}
+
+// Initialize default selection to the standard engine ONCE per model when data first arrives.
+// This will not run again on future remounts of this section due to the persisted `defaultInitDone` flag.
+watch(engines, (arr) => {
+  if (!arr || arr.length === 0) return
+  if (defaultInitDone.value) return
+
+  // If a selection already exists (from parent v-model or persisted state), respect it and just mark init done
+  if (selectedEngineId.value != null) {
+    defaultInitDone.value = true
+    // ensure state mirrors the existing selection
+    selectedEngineState.value = selectedEngineId.value
+    return
+  }
+
+  // Otherwise select the standard engine if available
+  const std = arr.find(e => e.isStandard)
+  if (std) {
+    selectedEngineId.value = std.engineId
+    selectedEngineState.value = std.engineId
+  }
+  defaultInitDone.value = true
+}, {immediate: true})
 
 function formatPower(val?: number | null) {
   if (val === undefined || val === null) return '—'

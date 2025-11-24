@@ -1,22 +1,23 @@
 <template>
   <UCard class="max-w-[420px] rounded-xl shadow-lg">
     <template #header>
-      <div class="flex items-center justify-between">
-        <span class="cfg-font-header">{{ headline }}</span>
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex flex-col">
+          <span class="cfg-font-header leading-none">{{ headline }}</span>
+          <span class="cfg-font-values">{{ price }}</span>
+        </div>
         <UCheckbox
             v-if="selectable"
             v-model="checked"
             :ui="{
-      base: 'rounded-full ring ring-inset ring-accented overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2',
-      indicator: 'rounded-full flex items-center justify-center size-full text-inverted bg-primary'
+      base: 'rounded-md w-6 h-6 aspect-square ring ring-inset ring-accented overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2',
+      indicator: 'rounded-md flex items-center justify-center size-full text-inverted bg-primary'
     }"
+            class="self-center"
             color="neutral"
             icon="i-lucide-check"
-            size="xl"
+            size="md"
         />
-      </div>
-      <div>
-        <span class="cfg-font-values"> {{ price }}</span>
       </div>
     </template>
 
