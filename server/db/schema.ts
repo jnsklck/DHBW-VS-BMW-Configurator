@@ -1,4 +1,15 @@
-import {boolean, char, integer, numeric, pgTable, smallint, text, varchar} from 'drizzle-orm/pg-core';
+import {
+    boolean,
+    char,
+    foreignKey,
+    integer,
+    numeric,
+    pgTable,
+    primaryKey,
+    smallint,
+    text,
+    varchar
+} from 'drizzle-orm/pg-core';
 import {relations} from 'drizzle-orm';
 
 // Model table
@@ -15,7 +26,7 @@ export const model = pgTable('model', {
 // Engine table
 export const engine = pgTable('engine', {
     engineId: varchar('engine_id', {length: 30}).primaryKey(),
-    modelId: varchar('model_id', {length: 30}).references(() => model.modelId),
+    modelId: varchar('model_id', {length: 10}).references(() => model.modelId).notNull(),
     engineName: varchar('engine_name', {length: 30}),
     powerKw: smallint('power_kw'),
     topSpeedKph: smallint('top_speed_kph'),
@@ -31,6 +42,26 @@ export const engine = pgTable('engine', {
     price: integer('price'),
     isStandard: boolean('is_standard').notNull().default(false),
 });
+
+// Color Tabelle
+export const color = pgTable('color', {
+    colorId: varchar('color_id', {length: 50}).primaryKey(),
+    colorName: varchar('color_name', {length: 50}).notNull(),
+    price: smallint('price').notNull(),
+    colorType: varchar('color_type', {length: 8}).notNull()
+});
+
+// Model_Color Verknüpfungstabelle
+export const modelColor = pgTable('model_color', {
+    modelId: varchar('model_id', {length: 10}).notNull(),
+    colorId: varchar('color_id', {length: 30}).notNull()
+}, (table) => ({
+    pk: primaryKey({columns: [table.modelId, table.colorId]}),
+    colorFk: foreignKey({
+        columns: [table.colorId],
+        foreignColumns: [color.colorId]
+    })
+}));
 
 // Relations
 export const modelRelations = relations(model, ({many}) => ({
