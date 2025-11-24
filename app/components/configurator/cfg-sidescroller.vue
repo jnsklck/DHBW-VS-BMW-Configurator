@@ -9,8 +9,8 @@
   >
     <!-- Single active carousel viewport -->
     <div class="h-full w-full overflow-hidden flex items-center justify-center">
-      <!-- Only render the active carousel -->
-      <component :is="activeCarousel.component" :key="activeCarousel.key"/>
+      <!-- Only render the active carousel; pass model identification down -->
+      <component :is="activeCarousel.component" :key="activeCarousel.key" :model-id="props.modelId"/>
     </div>
 
     <!-- Optional index indicator (small dots) -->
@@ -29,31 +29,44 @@
 <script lang="ts" setup>
 import type {Component} from 'vue'
 import {computed, h, onBeforeUnmount, onMounted, ref} from 'vue'
+import CfgCarousel from '~/components/configurator/cfg-carousel.vue'
 
-// Seven placeholder carousel components.
-// Replace these with your actual carousel components when available.
+// For each section label, create a wrapper component that renders our cfg-carousel.
+// We pass the "modelId" prop through so the carousel knows which model it's configuring
+// and can perform model-specific API requests internally.
 const makeCarousel = (label: string) => {
   return {
-    name: `CfgCarousel${label.replace(/\s+/g, '')}`,
-    render() {
+    name: `CfgCarouselWrap${label.replace(/\s+/g, '')}`,
+    props: {
+      modelId: {type: String, default: ''},
+    },
+    render(this: { modelId: string }) {
       return h(
-          'div',
+          CfgCarousel,
           {
-            class: 'h-full w-full flex items-center justify-center bg-white shadow-inner'
+            // propagate identification to the carousel
+            modelId: this.modelId,
+            // tell the carousel which section it is so it can pick the right API
+            sectionLabel: label,
+            // basic card/carousel props; adjust as needed per section
+            headline: label,
+            count: 5,
+            buttonText: 'Auswählen',
+            buttonLink: '#',
           },
-          [
-            h('div', {class: 'text-center p-6'}, [
-              h('div', {class: 'text-sm text-gray-500 mb-2'}, 'Carousel'),
-              h('div', {class: 'text-2xl font-semibold'}, label)
-            ])
-          ]
+          {
+            default: () => h('div', {class: 'p-4 text-center'}, [
+              h('div', {class: 'text-sm text-gray-500 mb-1'}, label),
+              h('div', {class: 'text-xs text-gray-400'}, `Model: ${this.modelId || '—'}`),
+            ]),
+          },
       )
-    }
+    },
   }
 }
 
 const labels = [
-  'Antrieb',
+  'engine',
   'Außenfarben',
   'Räder',
   'Interieurdesign',
@@ -65,8 +78,8 @@ const labels = [
 type CarouselDef = { key: string; component: Component }
 const carousels = labels.map<CarouselDef>(label => ({key: label, component: makeCarousel(label)}))
 
-// v-model:activeIndex support
-const props = defineProps<{ activeIndex?: number }>()
+// v-model:activeIndex support + model identification to pass into carousels
+const props = defineProps<{ activeIndex?: number; modelId?: string }>()
 const emit = defineEmits<{ (e: 'update:activeIndex', value: number): void }>()
 
 function clamp(val: number, min: number, max: number) {

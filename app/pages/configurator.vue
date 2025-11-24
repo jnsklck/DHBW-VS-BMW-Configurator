@@ -13,8 +13,8 @@
       </section>
 
       <!-- Right sidescroller column -->
-      <aside :style="{ width: rightPaneWidth }" class="h-full shrink-0">
-        <cfg-sidescroller v-model:active-index="selectedCarousel"/>
+      <aside class="h-full shrink-0 w-[700px]">
+        <cfg-sidescroller v-model:active-index="selectedCarousel" :model-id="modelId"/>
       </aside>
     </main>
   </div>
@@ -31,16 +31,9 @@ definePageMeta({
   layout: 'configurator-layout'
 })
 
-// Keep a single page file without using the configurator layout to prevent extra scroll from a layout header
-
-// Read the selected model from the query parameter: /configurator?model=i5
 const route = useRoute()
 const modelId = computed(() => (route.query.model as string) || '')
 
-// Right pane width (can be adjusted or made responsive later)
-const rightPaneWidth = '420px'
-
-// Shared active carousel index between tab slider and sidescroller
 const selectedCarousel = ref(0)
 
 
