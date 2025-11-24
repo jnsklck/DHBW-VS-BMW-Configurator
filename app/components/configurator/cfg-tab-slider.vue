@@ -4,7 +4,7 @@
       :content="false"
       :items="items"
       :ui="tabUi"
-      class="w-[1500px]"
+      class="w-full"
   />
 
 </template>
