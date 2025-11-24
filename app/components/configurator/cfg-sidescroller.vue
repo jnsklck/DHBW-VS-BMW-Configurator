@@ -31,6 +31,7 @@ import type {Component} from 'vue'
 import {computed, h, onBeforeUnmount, onMounted, ref} from 'vue'
 import CfgCarousel from '~/components/configurator/cfg-carousel.vue'
 import CfgCarouselEngine from '~/components/configurator/sections/cfg-carousel-engine.vue'
+import CfgCarouselExteriorColors from '~/components/configurator/sections/cfg-carousel-exterior-colors.vue'
 
 // For each section label, create a wrapper component that renders our cfg-carousel.
 // We pass the "modelId" prop through so the carousel knows which model it's configuring
@@ -55,6 +56,7 @@ const makeCarousel = (label: string) => {
       // Map normalized section key to a concrete component
       const componentMap: Record<string, Component> = {
         engine: CfgCarouselEngine,
+        color: CfgCarouselExteriorColors,
       }
       const Target: Component = componentMap[key] || CfgCarousel
 

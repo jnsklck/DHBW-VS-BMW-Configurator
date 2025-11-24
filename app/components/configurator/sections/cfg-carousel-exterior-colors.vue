@@ -1,0 +1,142 @@
+<template>
+  <CfgCarouselShell :item-basis-class="'basis-[80%]'" :items="engines" headline="Antrieb">
+    <template #item="{ item }">
+      <cfg-card
+          :checked="selectedEngineId === item.colorId"
+          :headline="item.colorName ?? '—'"
+          :price="item.price || ''"
+          :selectable="true"
+          button-text="Auswählen"
+          @update:checked="onCardChecked(item.engineId, $event)"
+      >
+        <CfgCardBodyImageGrid
+            :center-value="formatTopSpeed(item.topSpeedKph)"
+            :icon-name="iconNameFor(item)"
+            :left-value="formatPower(item.powerKw)"
+
+            :main-label="mainLabel(item)"
+
+            :main-value="formatRange(item.electricRangeKm)"
+
+            :right-value="formatTimeTo100(item.timeTo100kph)"
+        />
+      </cfg-card>
+    </template>
+  </CfgCarouselShell>
+
+  <div v-if="pending" class="text-sm text-gray-500">Lade Antriebe…</div>
+  <div v-if="error" class="text-sm text-red-600">{{ error.message || 'Fehler beim Laden' }}</div>
+</template>
+
+<script lang="ts" setup>
+import CfgCarouselShell from '~/components/configurator/cfg-carousel-shell.vue'
+import CfgCard from '~/components/configurator/cfg-card.vue'
+import CfgCardBodyImageGrid from "~/components/configurator/bodies/cfg-card-body-imageGrid.vue"
+
+interface color {
+  colorId: string
+  colorName: string
+  price: number
+  isStandard?: boolean | null
+  colorType: string
+}
+
+const props = defineProps<{ modelId: string }>()
+
+const {data, pending, error} = await useFetch<Engine[]>(
+    '/api/configurator/enginesByModel',
+    {
+      params: {modelId: props.modelId},
+      key: () => `engines:${props.modelId}`,
+    }
+)
+
+const engines = computed(() => data.value ?? [])
+
+// Expose selected engine id so parent can also bind via v-model:selectedEngineId
+const selectedEngineId = defineModel<string | null>('selectedEngineId', {default: null})
+
+// Persist selection and one-time init across remounts within the configurator view
+const selectedEngineState = useState<string | null>(
+    `cfg:selectedEngine:${props.modelId}`,
+    () => null,
+)
+const defaultInitDone = useState<boolean>(
+    `cfg:engineInit:${props.modelId}`,
+    () => false,
+)
+
+// If parent model is empty but we have a persisted selection, sync it in
+watchEffect(() => {
+  if (selectedEngineId.value == null && selectedEngineState.value != null) {
+    selectedEngineId.value = selectedEngineState.value
+  }
+})
+
+// Always persist changes to the state so remounts keep the user selection
+watch(selectedEngineId, (val) => {
+  selectedEngineState.value = val
+})
+
+function onCardChecked(engineId: string, isChecked: boolean) {
+  if (isChecked) {
+    selectedEngineId.value = engineId
+  } else if (selectedEngineId.value === engineId) {
+    selectedEngineId.value = null
+  }
+}
+
+// Initialize default selection to the standard engine ONCE per model when data first arrives.
+// This will not run again on future remounts of this section due to the persisted `defaultInitDone` flag.
+watch(engines, (arr) => {
+  if (!arr || arr.length === 0) return
+  if (defaultInitDone.value) return
+
+  // If a selection already exists (from parent v-model or persisted state), respect it and just mark init done
+  if (selectedEngineId.value != null) {
+    defaultInitDone.value = true
+    // ensure state mirrors the existing selection
+    selectedEngineState.value = selectedEngineId.value
+    return
+  }
+
+  // Otherwise select the standard engine if available
+  const std = arr.find(e => e.isStandard)
+  if (std) {
+    selectedEngineId.value = std.engineId
+    selectedEngineState.value = std.engineId
+  }
+  defaultInitDone.value = true
+}, {immediate: true})
+
+function formatPower(val?: number | null) {
+  if (val === undefined || val === null) return '—'
+  return `${val} kW`
+}
+
+function formatTopSpeed(val?: number | null) {
+  if (val === undefined || val === null) return '—'
+  return `${val} km/h`
+}
+
+function formatRange(val?: number | null) {
+  if (val === undefined || val === null) return '—'
+  return `${val} km`
+}
+
+function formatTimeTo100(val?: number | string | null) {
+  if (val === undefined || val === null) return '—'
+  const n = typeof val === 'string' ? parseFloat(val) : val
+  if (Number.isNaN(n)) return '—'
+  return `${n.toFixed(1).replace('.', ',')} s`
+}
+
+function mainLabel(i: Engine) {
+  if (i.electricRangeKm !== undefined && i.electricRangeKm !== null) return 'Elektrische Reichweite'
+  return i.fuelType || ''
+}
+
+</script>
+
+<style scoped>
+</style>
