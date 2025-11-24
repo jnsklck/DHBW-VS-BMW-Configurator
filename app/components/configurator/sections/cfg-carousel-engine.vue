@@ -6,7 +6,7 @@
           :headline="item.engineName ?? '—'"
           :price="item.priceDisplay || ''"
           :selectable="true"
-          button-text="Auswählen"
+          button-text="Details anzeigen"
           @update:checked="onCardChecked(item.engineId, $event)"
       >
         <CfgCardBodyTextRows

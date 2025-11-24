@@ -8,7 +8,7 @@
       @keydown.down.prevent="goNext"
   >
     <!-- Single active carousel viewport -->
-    <div class="h-full w-full overflow-hidden flex items-center justify-center">
+    <div class="h-full w-full overflow-hidden flex p-11 justify-center">
       <!-- Only render the active carousel; pass model identification down -->
       <component :is="activeCarousel.component" :key="activeCarousel.key" :model-id="props.modelId"/>
     </div>
@@ -89,7 +89,7 @@ const makeCarousel = (label: string) => {
 
 const labels = [
   'engine',
-  'Außenfarben',
+  'color',
   'Räder',
   'Interieurdesign',
   'Pakete',

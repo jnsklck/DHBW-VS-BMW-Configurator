@@ -1,5 +1,5 @@
 <template>
-  <UCard class="max-w-[420px] rounded-xl shadow-lg">
+  <UCard class="w-[420px] rounded-xl shadow-lg  min-w-[420px]">
     <template #header>
       <div class="flex items-center justify-between gap-4">
         <div class="flex flex-col">
