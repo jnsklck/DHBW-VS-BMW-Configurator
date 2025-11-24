@@ -30,10 +30,20 @@
 import type {Component} from 'vue'
 import {computed, h, onBeforeUnmount, onMounted, ref} from 'vue'
 import CfgCarousel from '~/components/configurator/cfg-carousel.vue'
+import CfgCarouselEngine from '~/components/configurator/sections/cfg-carousel-engine.vue'
 
 // For each section label, create a wrapper component that renders our cfg-carousel.
 // We pass the "modelId" prop through so the carousel knows which model it's configuring
 // and can perform model-specific API requests internally.
+function normalizeLabel(label: string) {
+  return label
+      .toString()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim()
+}
+
 const makeCarousel = (label: string) => {
   return {
     name: `CfgCarouselWrap${label}`,
@@ -41,25 +51,35 @@ const makeCarousel = (label: string) => {
       modelId: {type: String, default: ''},
     },
     render(this: { modelId: string }) {
+      const key = normalizeLabel(label)
+      // Map normalized section key to a concrete component
+      const componentMap: Record<string, Component> = {
+        engine: CfgCarouselEngine,
+      }
+      const Target: Component = componentMap[key] || CfgCarousel
+
+      // Props differ: section components fetch on their own; generic carousel still uses sectionLabel
+      const baseProps: Record<string, unknown> = {modelId: this.modelId}
+      const genericProps: Record<string, unknown> = {
+        ...baseProps,
+        sectionLabel: label,
+        headline: label,
+        count: 5,
+        buttonText: 'Auswählen',
+        buttonLink: '#',
+      }
+
       return h(
-          CfgCarousel,
-          {
-            // propagate identification to the carousel
-            modelId: this.modelId,
-            // tell the carousel which section it is so it can pick the right API
-            sectionLabel: label,
-            // basic card/carousel props; adjust as needed per section
-            headline: label,
-            count: 5,
-            buttonText: 'Auswählen',
-            buttonLink: '#',
-          },
-          {
-            default: () => h('div', {class: 'p-4 text-center'}, [
-              h('div', {class: 'text-sm text-gray-500 mb-1'}, label),
-              h('div', {class: 'text-xs text-gray-400'}, `Model: ${this.modelId || '—'}`),
-            ]),
-          },
+          Target,
+          Target === CfgCarousel ? genericProps : baseProps,
+          Target === CfgCarousel
+              ? {
+                default: () => h('div', {class: 'p-4 text-center'}, [
+                  h('div', {class: 'text-sm text-gray-500 mb-1'}, label),
+                  h('div', {class: 'text-xs text-gray-400'}, `Model: ${this.modelId || '—'}`),
+                ]),
+              }
+              : undefined,
       )
     },
   }

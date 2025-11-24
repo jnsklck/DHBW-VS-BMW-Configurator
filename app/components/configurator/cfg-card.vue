@@ -35,6 +35,7 @@
 const checked = defineModel('checked', {type: Boolean, default: false})
 
 defineProps({
+  headline: {type: String, default: ''},
   price: {type: String, default: ''},
 
   buttonText: {type: String, default: ''},
@@ -42,5 +43,4 @@ defineProps({
 
   selectable: {type: Boolean, default: false}
 })
-</script>
 </script>

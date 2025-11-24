@@ -17,7 +17,6 @@
           :key="item"
           :button-link="buttonLink"
           :button-text="buttonText"
-          :price="price"
       >
         <slot/>
       </cfg-card>
@@ -38,24 +37,13 @@ const props = defineProps({
   // Cfg-Card Information
   count: {type: Number, default: 1},
   headline: {type: String, default: ''},
-  price: {type: String, default: ''},
+
   buttonText: {type: String, default: ''},
   buttonLink: {type: String, default: ''},
-  // Identification of the model currently being configured
+
   modelId: {type: String, default: ''},
-  // Which sidescroller section this carousel instance represents (e.g. "engine")
   sectionLabel: {type: String, default: ''},
 })
-
-type Engine = {
-  engineId: string
-  modelId: string
-  engineName: string | null
-}
-
-// Finished API request wiring happens below in watchEffect for the 'engine' section.
-// We keep a typed ref for engines so consumers can use it safely if needed.
-const engines = ref<Engine[] | null>(null)
 
 
 /**
