@@ -1,7 +1,7 @@
 <template>
   <div
       ref="scrollerEl"
-      class="h-full w-full relative bg-[var(--color-BMWgrey)]"
+      class="h-full w-full relative bg-transparent"
       tabindex="0"
       @wheel.prevent="onWheel"
       @keydown.up.prevent="goPrev"

@@ -11,10 +11,10 @@
       >
         <CfgCardBodyTextRows
             :center-value="formatTopSpeed(item.topSpeedKph)"
-            :icon-name="iconNameFor(item)"
+            :icon-name="setIcon(item)"
             :left-value="formatPower(item.powerKw)"
 
-            :main-label="mainLabel(item)"
+            :main-label="setMainLabel(item)"
 
             :main-value="formatRange(item.electricRangeKm)"
 
@@ -73,18 +73,14 @@ const defaultInitDone = useState<boolean>(
     () => false,
 )
 
-// If parent model is empty but we have a persisted selection, sync it in
+// If selection is no longer present, load stored selection
 watchEffect(() => {
   if (selectedEngineId.value == null && selectedEngineState.value != null) {
     selectedEngineId.value = selectedEngineState.value
   }
 })
 
-// Always persist changes to the state so remounts keep the user selection
-watch(selectedEngineId, (val) => {
-  selectedEngineState.value = val
-})
-
+// Stores selected engine when changed by user
 function onCardChecked(engineId: string, isChecked: boolean) {
   if (isChecked) {
     selectedEngineId.value = engineId
@@ -93,7 +89,12 @@ function onCardChecked(engineId: string, isChecked: boolean) {
   }
 }
 
-// Initialize default selection to the standard engine ONCE per model when data first arrives.
+// Ensures selection is not lost when scrolling to another carousel
+watch(selectedEngineId, (val) => {
+  selectedEngineState.value = val
+})
+
+// Select standard engine on initial site load
 // This will not run again on future remounts of this section due to the persisted `defaultInitDone` flag.
 watch(engines, (arr) => {
   if (!arr || arr.length === 0) return
@@ -116,6 +117,7 @@ watch(engines, (arr) => {
   defaultInitDone.value = true
 }, {immediate: true})
 
+// Fallbacks for missing info
 function formatPower(val?: number | null) {
   if (val === undefined || val === null) return '—'
   return `${val} kW`
@@ -138,12 +140,13 @@ function formatTimeTo100(val?: number | string | null) {
   return `${n.toFixed(1).replace('.', ',')} s`
 }
 
-function mainLabel(i: Engine) {
+// Adjust text/icon based on fuel type
+function setMainLabel(i: Engine) {
   if (i.electricRangeKm !== undefined && i.electricRangeKm !== null) return 'Elektrische Reichweite'
   return i.fuelType || ''
 }
 
-function iconNameFor(i: Engine) {
+function setIcon(i: Engine) {
   if (i.isElectric || i.isHybrid) return 'i-lucide-battery-charging'
   return 'i-lucide-gauge'
 }
