@@ -1,7 +1,7 @@
 <template>
   <div
       ref="scrollerEl"
-      class="h-full w-full relative bg-[var(--color-BMWgrey-light,theme(colors.gray.100))]"
+      class="h-full w-full relative bg-[var(--color-BMWgrey)]"
       tabindex="0"
       @wheel.prevent="onWheel"
       @keydown.up.prevent="goPrev"
@@ -36,7 +36,7 @@ import CfgCarousel from '~/components/configurator/cfg-carousel.vue'
 // and can perform model-specific API requests internally.
 const makeCarousel = (label: string) => {
   return {
-    name: `CfgCarouselWrap${label.replace(/\s+/g, '')}`,
+    name: `CfgCarouselWrap${label}`,
     props: {
       modelId: {type: String, default: ''},
     },
