@@ -4,7 +4,7 @@
       <span class="header-font text-white">Mit Hingabe gebaut.</span>
       <span class="subheader-font text-white">Entdecken Sie jetzt den brandneuen BMW iX3!</span>
       <standard-button
-          :button-link="'/construction-page'" :button-style="'bmw-default'"
+          :button-link="'/configurator?model=bmw_ix3'" :button-style="'bmw-default'"
           :button-text="'Jetzt konfigurieren'" class="mt-[40px]"/>
     </div>
     <div aria-hidden="true" class="yt-box">

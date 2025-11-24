@@ -5,9 +5,9 @@
     </div>
     <UCarousel
         v-slot="{ item, index }"
+        :arrows="(items?.length || 0) > 1"
         :items="items"
         :ui="{ item: itemBasisClass }"
-        arrows
         class="mx-auto w-full max-w-[550px]"
     >
       <slot :index="index" :item="item" name="item"/>

@@ -33,8 +33,9 @@
           </div>
           <div class="footer-link-column flex flex-col">
             <span class="title-font mb-[32px]">Modelle</span>
-            <NuxtLink class="footer-link link-font" to="">BMW iX3</NuxtLink>
-            <NuxtLink class="footer-link link-font" to="">BMW 7er</NuxtLink>
+            <NuxtLink class="footer-link link-font" to="/configurator?model=bmw_ix3">BMW iX3</NuxtLink>
+            <NuxtLink class="footer-link link-font" to="/configurator?model=bmw_x3">BMW X3</NuxtLink>
+            <NuxtLink class="footer-link link-font" to="/configurator?model=bmw_7">BMW 7er</NuxtLink>
           </div>
         </div>
       </div>

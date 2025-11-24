@@ -22,11 +22,9 @@
       </NuxtImg>
       <span class="text-5xl error-font">Sorry, this page is still under construction.</span>
       <span class="text-3xl error-font">Our engineers are working to build it as soon as possible.</span>
-      <button
-          class="w-[264px] h-[52px] mt-[40px] bg-BMW text-white rounded-xs hover:bg-BMWhover transition-colors button-font"
-          style="cursor: pointer" @click="() => navigateTo('/')">
-        Go back home
-      </button>
+      <standard-button
+          :button-link="'/'" :button-style="'bmw-default'"
+          :button-text="'Go back home'" class="mt-10"/>
     </div>
   </UContainer>
 </template>

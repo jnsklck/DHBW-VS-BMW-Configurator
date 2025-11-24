@@ -24,7 +24,7 @@
     </template>
   </CfgCarouselShell>
 
-  <div v-if="pending" class="text-sm text-gray-500">Lade Antriebe…</div>
+  <div v-if="pending" class="text-sm text-grey-400">Lade Antriebe…</div>
   <div v-if="error" class="text-sm text-red-600">{{ error.message || 'Fehler beim Laden' }}</div>
 </template>
 

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col items-center gap-3">
+  <div class="flex flex-col items-center gap-4">
     <img
         :alt="imageAlt"
         :src="imageSrc"

@@ -17,7 +17,7 @@
         <span class="subheader-font text-white">{{ m.subslogan || '' }}</span>
         <span class="mt-[40px] mb-[32px] flex gap-6">
           <standard-button
-              :button-link="`/configurator?model=${encodeURIComponent(m.modelId)}`" :button-style="'bmw-default'"
+              :button-link="'/configurator?model=' + encodeURIComponent(m.modelId)" :button-style="'bmw-default'"
               :button-text="'Konfigurieren & Preise'"/>
           <standard-button
               :button-link="`/construction-page`" :button-style="'bmw-transparent-light'"
