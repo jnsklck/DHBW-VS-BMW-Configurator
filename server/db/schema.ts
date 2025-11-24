@@ -48,13 +48,16 @@ export const color = pgTable('color', {
     colorId: varchar('color_id', {length: 50}).primaryKey(),
     colorName: varchar('color_name', {length: 50}).notNull(),
     price: smallint('price').notNull(),
-    colorType: varchar('color_type', {length: 8}).notNull()
+    colorType: varchar('color_type', {length: 8}).notNull(),
+    // Note: actual DB column is singular: color_image_filepath
+    color_image_filepath: text('color_image_filepath').notNull().default('')
 });
 
 // Model_Color Verknüpfungstabelle
 export const modelColor = pgTable('model_color', {
     modelId: varchar('model_id', {length: 10}).notNull(),
-    colorId: varchar('color_id', {length: 30}).notNull()
+    colorId: varchar('color_id', {length: 30}).notNull(),
+    is_standard: boolean('is_standard').notNull().default(false)
 }, (table) => ({
     pk: primaryKey({columns: [table.modelId, table.colorId]}),
     colorFk: foreignKey({
