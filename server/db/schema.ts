@@ -60,11 +60,47 @@ export const modelColor = pgTable('model_color', {
     is_standard: boolean('is_standard').notNull().default(false)
 }, (table) => ({
     pk: primaryKey({columns: [table.modelId, table.colorId]}),
+    modelFk: foreignKey({
+        columns: [table.modelId],
+        foreignColumns: [model.modelId]
+    }),
     colorFk: foreignKey({
         columns: [table.colorId],
         foreignColumns: [color.colorId]
     })
 }));
+
+export const wheelRims = pgTable('wheel_rim', {
+    wheelRimId: varchar('rim_id', {length: 30}).primaryKey(),
+    wheelRimName: varchar('rim_name', {length: 30}).notNull(),
+    price: smallint('rim_price').notNull().default(0),
+    rimDiameter: smallint('rim_diameter').notNull(),
+});
+
+export const model_rim = pgTable('model_rim', {
+    modelId: varchar('model_id', {length: 10}).notNull(),
+    wheelRimId: varchar('rim_id', {length: 30}).notNull(),
+    is_standard: boolean('is_standard').notNull().default(false)
+}, (table) => ({
+    pk: primaryKey({columns: [table.modelId, table.wheelRimId]}),
+    modelFk: foreignKey({
+        columns: [table.modelId],
+        foreignColumns: [model.modelId]
+    }),
+    rimFk: foreignKey({
+        columns: [table.wheelRimId],
+        foreignColumns: [wheelRims.wheelRimId]
+    })
+}));
+
+export const interieur = pgTable('interieur', {
+    interieurId: varchar('interieur_id', {length: 50}).primaryKey(),
+    modelId: varchar('model_id', {length: 10}).references(() => model.modelId).notNull(),
+    interieurName: varchar('interieur_name', {length: 50}).notNull(),
+    price: smallint('price').notNull().default(0),
+    isStandard: boolean('is_standard').notNull().default(false),
+    interieurType: varchar('interieur_type', {length: 20}).notNull(),
+});
 
 // Relations
 export const modelRelations = relations(model, ({many}) => ({

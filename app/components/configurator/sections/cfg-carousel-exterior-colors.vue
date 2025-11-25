@@ -2,38 +2,19 @@
   <CfgCarouselShell :item-basis-class="'basis-[90%]'" :items="[{}]" headline="Außenfarben">
     <template #item>
       <cfg-card
-          :headline="selectedColorName ? selectedColorName : 'Außenfarben'" :price="selectedColorPriceDisplay"
+          :headline="selectedColorName" :price="selectedColorPriceDisplay"
           :selectable="false" button-text="Details anzeigen">
         <div>
           <div v-if="pending" class="text-sm text-gray-500">Lade Farben…</div>
           <div v-else-if="error" class="text-sm text-red-600">{{ error.message || 'Fehler beim Laden' }}</div>
 
-          <div v-else class="grid grid-cols-2 sm:grid-cols-3 gap-3 place-items-center">
-            <button
-                v-for="c in colors"
-                :key="c.colorId"
-                :aria-checked="selectedColorId === c.colorId"
-                :class="selectedColorId === c.colorId
-                  ? 'border-secondary ring-2 ring-secondary'
-                  : 'border-gray-200 hover:border-gray-300'"
-                class="rounded-full border transition overflow-hidden relative w-20 h-20"
-                role="radio"
-                type="button"
-                @click="onOptionClick(c.colorId)"
-            >
-              <img
-                  :alt="c.colorName"
-                  :src="imageUrl(c)"
-                  :title="c.colorName"
-                  class="w-full aspect-square object-cover rounded-full"
-                  loading="lazy"
-              >
-              <span class="sr-only">
-                {{ c.colorName }}
-                {{ c.priceDisplay || (c.isStandard ? 'Serie' : '') }}
-              </span>
-            </button>
-          </div>
+          <CfgCardBodyImageGrid
+              v-else
+              :images="imageList"
+              :labels="labelList"
+              :selected-index="selectedIndex"
+              @select="onGridSelect"
+          />
         </div>
       </cfg-card>
     </template>
@@ -43,6 +24,7 @@
 <script lang="ts" setup>
 import CfgCarouselShell from '~/components/configurator/cfg-carousel-shell.vue'
 import CfgCard from '~/components/configurator/cfg-card.vue'
+import CfgCardBodyImageGrid from '~/components/configurator/bodies/cfg-card-body-imageGrid.vue'
 
 interface Color {
   colorId: string
@@ -75,6 +57,11 @@ const selectedColorPriceDisplay = computed(() => {
   if (!c) return ''
   return c.priceDisplay || (c.isStandard ? 'Serie' : '')
 })
+
+// Derived lists for the image grid body
+const imageList = computed(() => colors.value.map(c => imageUrl(c)))
+const labelList = computed(() => colors.value.map(c => `${c.colorName} ${c.priceDisplay || (c.isStandard ? 'Serie' : '')}`.trim()))
+const selectedIndex = computed(() => colors.value.findIndex(c => c.colorId === selectedColorId.value))
 
 // Persist selection across remounts, like engine does
 const selectedColorState = useState<string | null>(
@@ -118,13 +105,14 @@ watch(colors, (arr) => {
   defaultInitDone.value = true
 }, {immediate: true})
 
-function onOptionClick(id: string) {
-  selectedColorId.value = id
+function onGridSelect(index: number) {
+  const c = colors.value[index]
+  if (c) selectedColorId.value = c.colorId
 }
 
 function imageUrl(c: Color) {
   const p = c.color_image_filepath?.toString().trim() || ''
-  if (!p) return '/img/cfg-colors/placeholder.jpg'
+  if (!p) return ''
   // If the path already looks absolute (starts with / or http), use it as-is; otherwise prefix our public path
   if (p.startsWith('/') || p.startsWith('http://') || p.startsWith('https://')) return p
   return `/img/cfg-colors/${p}`

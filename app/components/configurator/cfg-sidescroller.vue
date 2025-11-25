@@ -32,6 +32,8 @@ import {computed, h, onBeforeUnmount, onMounted, ref} from 'vue'
 import CfgCarousel from '~/components/configurator/cfg-carousel.vue'
 import CfgCarouselEngine from '~/components/configurator/sections/cfg-carousel-engine.vue'
 import CfgCarouselExteriorColors from '~/components/configurator/sections/cfg-carousel-exterior-colors.vue'
+import CfgCarouselRims from '~/components/configurator/sections/cfg-carousel-rims.vue'
+import CfgCarouselInterieur from "~/components/configurator/sections/cfg-carousel-interieur.vue";
 
 // For each section label, create a wrapper component that renders our cfg-carousel.
 // We pass the "modelId" prop through so the carousel knows which model it's configuring
@@ -57,6 +59,8 @@ const makeCarousel = (label: string) => {
       const componentMap: Record<string, Component> = {
         engine: CfgCarouselEngine,
         color: CfgCarouselExteriorColors,
+        rims: CfgCarouselRims,
+        interieur: CfgCarouselInterieur,
       }
       const Target: Component = componentMap[key] || CfgCarousel
 
@@ -90,8 +94,8 @@ const makeCarousel = (label: string) => {
 const labels = [
   'engine',
   'color',
-  'Räder',
-  'Interieurdesign',
+  'rims',
+  'interieur',
   'Pakete',
   'Sonderausstattung',
   'Zubehör'
