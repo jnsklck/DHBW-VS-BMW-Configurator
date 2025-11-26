@@ -5,15 +5,20 @@
           :headline="selectedRimName ? selectedRimName : 'Felge'" :price="selectedRimsPriceDisplay"
           :selectable="false" button-text="Details anzeigen">
         <div>
-          <div v-if="pending" class="text-sm text-gray-500">Lade Farben…</div>
+          <div v-if="pending" class="text-sm text-gray-500">Lade Felgen…</div>
           <div v-else-if="error" class="text-sm text-red-600">{{ error.message || 'Fehler beim Laden' }}</div>
 
           <CfgCardBodyImageGrid
               v-else
-              :images="imageList"
-              :labels="labelList"
-              :selected-index="selectedIndex"
-              @select="onGridSelect"
+              v-model:selected-id="selectedRimId"
+              :items="objects"
+              :persist-key="`cfg:selectedRim:${props.modelId}`"
+              auto-select="standard-first"
+              id-field="rimId"
+              image-base-path="/img/cfg-wheel-rims"
+              is-standard-field="isStandard"
+              name-field="rimName"
+              price-display-field="priceDisplay"
           />
         </div>
       </cfg-card>
@@ -59,64 +64,6 @@ const selectedRimsPriceDisplay = computed(() => {
   if (!o) return ''
   return o.priceDisplay || (o.isStandard ? 'Serie' : '')
 })
-
-// Derived lists for the image grid body
-const imageList = computed(() => objects.value.map(o => imageUrl(o)))
-const labelList = computed(() => objects.value.map(o => `${o.rimName} ${o.priceDisplay || (o.isStandard ? 'Serie' : '')}`.trim()))
-const selectedIndex = computed(() => objects.value.findIndex(o => o.rimId === selectedRimId.value))
-
-// Persist selection across remounts, like engine does
-const selectedRimState = useState<string | null>(
-    `cfg:selectedRim:${props.modelId}`,
-    () => null,
-)
-const defaultInitDone = useState<boolean>(
-    `cfg:rimInit:${props.modelId}`,
-    () => false,
-)
-
-// If model is empty but we have a persisted selection, sync it in
-watchEffect(() => {
-  if (selectedRimId.value == null && selectedRimState.value != null) {
-    selectedRimId.value = selectedRimState.value
-  }
-})
-
-// Always persist changes
-watch(selectedRimId, (val) => {
-  selectedRimState.value = val
-})
-
-// Initialize default selection once when data arrives
-watch(objects, (arr) => {
-  if (!arr || arr.length === 0) return
-  if (defaultInitDone.value) return
-
-  if (selectedRimId.value != null) {
-    defaultInitDone.value = true
-    selectedRimState.value = selectedRimId.value
-    return
-  }
-
-  const std = arr.find(o => o.isStandard)
-  const pick = std || arr[0]
-  if (pick) {
-    selectedRimId.value = pick.rimId
-    selectedRimState.value = pick.rimId
-  }
-  defaultInitDone.value = true
-}, {immediate: true})
-
-function onGridSelect(index: number) {
-  const o = objects.value[index]
-  if (o) selectedRimId.value = o.rimId
-}
-
-function imageUrl(o: Rim) {
-  const a = (o.rimId + '.webp') || ''
-  if (!a) return ''
-  return `/img/cfg-wheel-rims/${a}`
-}
 </script>
 
 <style scoped></style>

@@ -10,10 +10,15 @@
 
           <CfgCardBodyImageGrid
               v-else
-              :images="imageList"
-              :labels="labelList"
-              :selected-index="selectedIndex"
-              @select="onGridSelect"
+              v-model:selected-id="selectedInterieurId"
+              :items="objects"
+              :persist-key="`cfg:selectedInterieur:${props.modelId}`"
+              auto-select="standard-first"
+              id-field="interieurId"
+              image-base-path="/img/cfg-interieur"
+              is-standard-field="isStandard"
+              name-field="interieurName"
+              price-display-field="priceDisplay"
           />
         </div>
       </cfg-card>
@@ -58,64 +63,6 @@ const selectedInterieurPriceDisplay = computed(() => {
   if (!o) return ''
   return o.priceDisplay || (o.isStandard ? 'Serie' : '')
 })
-
-// Derived lists for the image grid body
-const imageList = computed(() => objects.value.map(o => imageUrl(o)))
-const labelList = computed(() => objects.value.map(o => `${o.interieurName} ${o.priceDisplay || (o.isStandard ? 'Serie' : '')}`.trim()))
-const selectedIndex = computed(() => objects.value.findIndex(o => o.interieurId === selectedInterieurId.value))
-
-// Persist selection across remounts, like engine does
-const selectedInterieurState = useState<string | null>(
-    `cfg:selectedInterieur:${props.modelId}`,
-    () => null,
-)
-const defaultInitDone = useState<boolean>(
-    `cfg:interieurInit:${props.modelId}`,
-    () => false,
-)
-
-// If model is empty but we have a persisted selection, sync it in
-watchEffect(() => {
-  if (selectedInterieurId.value == null && selectedInterieurState.value != null) {
-    selectedInterieurId.value = selectedInterieurState.value
-  }
-})
-
-// Always persist changes
-watch(selectedInterieurId, (val) => {
-  selectedInterieurState.value = val
-})
-
-// Initialize default selection once when data arrives
-watch(objects, (arr) => {
-  if (!arr || arr.length === 0) return
-  if (defaultInitDone.value) return
-
-  if (selectedInterieurId.value != null) {
-    defaultInitDone.value = true
-    selectedInterieurState.value = selectedInterieurId.value
-    return
-  }
-
-  const std = arr.find(o => o.isStandard)
-  const pick = std || arr[0]
-  if (pick) {
-    selectedInterieurId.value = pick.interieurId
-    selectedInterieurState.value = pick.interieurId
-  }
-  defaultInitDone.value = true
-}, {immediate: true})
-
-function onGridSelect(index: number) {
-  const o = objects.value[index]
-  if (o) selectedInterieurId.value = o.interieurId
-}
-
-function imageUrl(o: Interieur) {
-  const a = (o.interieurId + '.webp') || ''
-  if (!a) return ''
-  return `/img/cfg-interieur/${a}`
-}
 </script>
 
 <style scoped></style>
