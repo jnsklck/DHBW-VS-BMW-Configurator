@@ -18,7 +18,11 @@
       >
         <div class="space-y-2">
           <span v-if="isLocked(item.optionId)" class="text-[11px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">Im Paket enthalten</span>
-          <p v-if="item.optionDescription" class="text-sm text-gray-600">{{ item.optionDescription }}</p>
+          <CfgCardBodyImageDescription
+              :description="item.optionDescription || ''"
+              :image-alt="item.optionName"
+              :image-src="imageSrcFor(item)"
+          />
         </div>
       </cfg-card>
     </template>
@@ -36,6 +40,7 @@
 <script lang="ts" setup>
 import CfgCarouselShell from '~/components/configurator/cfg-carousel-shell.vue'
 import CfgCard from '~/components/configurator/cfg-card.vue'
+import CfgCardBodyImageDescription from '~/components/configurator/bodies/cfg-card-body-imageDescription.vue'
 
 interface DriverAssistOption {
   optionId: string
@@ -123,6 +128,11 @@ function onToggle(id: string, checked: boolean) {
   if (checked) set.add(id)
   else set.delete(id)
   selectedAssistIds.value = Array.from(set)
+}
+
+function imageSrcFor(o: DriverAssistOption) {
+  const file = encodeURIComponent(o.optionId) + '.webp'
+  return `/img/cfg-equipment-options/${file}`
 }
 </script>
 

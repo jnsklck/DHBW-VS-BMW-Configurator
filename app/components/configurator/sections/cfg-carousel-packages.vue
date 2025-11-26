@@ -10,7 +10,11 @@
           @update:checked="onCardChecked(item.packageId, $event)"
       >
         <div class="space-y-3">
-          <p class="text-sm text-gray-600">{{ item.packageDescription }}</p>
+          <CfgCardBodyImageDescription
+              :description="item.packageDescription"
+              :image-alt="item.packageName"
+              :image-src="imageSrcFor(item)"
+          />
           <ul class="list-disc pl-5 space-y-1">
             <li v-for="opt in item.options" :key="opt.optionId" class="text-sm">
               <span>{{ opt.optionName }}</span>
@@ -31,6 +35,7 @@
 <script lang="ts" setup>
 import CfgCarouselShell from '~/components/configurator/cfg-carousel-shell.vue'
 import CfgCard from '~/components/configurator/cfg-card.vue'
+import CfgCardBodyImageDescription from '~/components/configurator/bodies/cfg-card-body-imageDescription.vue'
 
 interface PackageOption {
   optionId: string
@@ -105,6 +110,11 @@ function onCardChecked(packageId: string, isChecked: boolean) {
   } else if (selectedPackageId.value === packageId) {
     selectedPackageId.value = null
   }
+}
+
+function imageSrcFor(p: EquipPackage) {
+  const file = encodeURIComponent(p.packageId) + '.webp'
+  return `/img/cfg-packages/${file}`
 }
 </script>
 
