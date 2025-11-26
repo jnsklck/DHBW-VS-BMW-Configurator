@@ -95,12 +95,8 @@ watch(packages, (arr) => {
     selectedPackageState.value = selectedPackageId.value
     return
   }
-
-  const pick = arr[0]
-  if (pick) {
-    selectedPackageId.value = pick.packageId
-    selectedPackageState.value = pick.packageId
-  }
+  // Do not select any package by default; leave selection null on initial load
+  // Persisted selection (if any) is handled above via selectedPackageId
   defaultInitDone.value = true
 }, {immediate: true})
 
