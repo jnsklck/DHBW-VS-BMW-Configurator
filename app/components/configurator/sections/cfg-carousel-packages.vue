@@ -1,0 +1,111 @@
+<template>
+  <CfgCarouselShell :item-basis-class="'basis-[85%]'" :items="packages" headline="Pakete">
+    <template #item="{ item }">
+      <cfg-card
+          :checked="selectedPackageId === item.packageId"
+          :headline="item.packageName"
+          :price="item.priceDisplay || ''"
+          :selectable="true"
+          button-text="Details anzeigen"
+          @update:checked="onCardChecked(item.packageId, $event)"
+      >
+        <div class="space-y-3">
+          <p class="text-sm text-gray-600">{{ item.packageDescription }}</p>
+          <ul class="list-disc pl-5 space-y-1 max-h-40 overflow-auto">
+            <li v-for="opt in item.options" :key="opt.optionId" class="text-sm">
+              <span>{{ opt.optionName }}</span>
+              <span
+v-if="opt.isDriverAssistance"
+                    class="ml-2 text-[11px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 align-middle">Assistenz</span>
+            </li>
+          </ul>
+        </div>
+      </cfg-card>
+    </template>
+  </CfgCarouselShell>
+
+  <div v-if="pending" class="text-sm text-grey-400">Lade Pakete…</div>
+  <div v-if="error" class="text-sm text-red-600">{{ error.message || 'Fehler beim Laden' }}</div>
+</template>
+
+<script lang="ts" setup>
+import CfgCarouselShell from '~/components/configurator/cfg-carousel-shell.vue'
+import CfgCard from '~/components/configurator/cfg-card.vue'
+
+interface PackageOption {
+  optionId: string
+  optionName: string
+  optionDescription?: string
+  price?: number
+  isDriverAssistance?: boolean
+}
+
+interface EquipPackage {
+  packageId: string
+  packageName: string
+  packageDescription: string
+  priceTotal?: number
+  priceDisplay?: string
+  options: PackageOption[]
+}
+
+// Packages are the same for all models per requirement; no modelId needed for fetch
+const {data, pending, error} = await useFetch<EquipPackage[]>(
+    '/api/configurator/packages',
+    {key: 'packages:all'}
+)
+
+const packages = computed(() => data.value ?? [])
+
+// v-model:selectedPackageId so parent could bind if needed
+const selectedPackageId = defineModel<string | null>('selectedPackageId', {default: null})
+
+// Persist selection across remounts of the configurator
+const selectedPackageState = useState<string | null>(
+    'cfg:selectedPackage',
+    () => null,
+)
+const defaultInitDone = useState<boolean>(
+    'cfg:packageInit',
+    () => false,
+)
+
+watchEffect(() => {
+  if (selectedPackageId.value == null && selectedPackageState.value != null) {
+    selectedPackageId.value = selectedPackageState.value
+  }
+})
+
+watch(selectedPackageId, (val) => {
+  selectedPackageState.value = val
+})
+
+// Pick the first package by default on initial load
+watch(packages, (arr) => {
+  if (!arr || arr.length === 0) return
+  if (defaultInitDone.value) return
+
+  if (selectedPackageId.value != null) {
+    defaultInitDone.value = true
+    selectedPackageState.value = selectedPackageId.value
+    return
+  }
+
+  const pick = arr[0]
+  if (pick) {
+    selectedPackageId.value = pick.packageId
+    selectedPackageState.value = pick.packageId
+  }
+  defaultInitDone.value = true
+}, {immediate: true})
+
+function onCardChecked(packageId: string, isChecked: boolean) {
+  if (isChecked) {
+    selectedPackageId.value = packageId
+  } else if (selectedPackageId.value === packageId) {
+    selectedPackageId.value = null
+  }
+}
+</script>
+
+<style scoped></style>

@@ -102,6 +102,26 @@ export const interieur = pgTable('interieur', {
     interieurType: varchar('interieur_type', {length: 20}).notNull(),
 });
 
+
+export const equipment_options = pgTable('equipment_options', {
+    optionId: varchar('option_id', {length: 50}).primaryKey(),
+    optionName: varchar('option_name', {length: 50}).notNull(),
+    optionDescription: varchar('option_description').notNull(),
+    price: smallint('price').notNull().default(0),
+    isDriverAssistance: boolean('is_driver_assistance').notNull().default(false),
+});
+
+export const equipment_packages = pgTable('equipment_packages', {
+    packageId: varchar('package_id', {length: 30}).primaryKey(),
+    packageName: varchar('package_name', {length: 30}).notNull(),
+    packageDescription: varchar('package_description').notNull(),
+});
+
+export const package_contents = pgTable('package_contents', {
+    packageId: varchar('package_id', {length: 30}).references(() => equipment_packages.packageId).notNull(),
+    optionId: varchar('option_id', {length: 50}).references(() => equipment_options.optionId).notNull(),
+});
+
 // Relations
 export const modelRelations = relations(model, ({many}) => ({
     engines: many(engine),
