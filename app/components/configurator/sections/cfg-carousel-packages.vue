@@ -11,12 +11,12 @@
       >
         <div class="space-y-3">
           <p class="text-sm text-gray-600">{{ item.packageDescription }}</p>
-          <ul class="list-disc pl-5 space-y-1 max-h-40 overflow-auto">
+          <ul class="list-disc pl-5 space-y-1">
             <li v-for="opt in item.options" :key="opt.optionId" class="text-sm">
               <span>{{ opt.optionName }}</span>
               <span
-v-if="opt.isDriverAssistance"
-                    class="ml-2 text-[11px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 align-middle">Assistenz</span>
+                  v-if="opt.isDriverAssistance"
+                  class="ml-2 text-[11px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 align-middle">Assistenz</span>
             </li>
           </ul>
         </div>

@@ -122,6 +122,20 @@ export const package_contents = pgTable('package_contents', {
     optionId: varchar('option_id', {length: 50}).references(() => equipment_options.optionId).notNull(),
 });
 
+export const accessory = pgTable('accessory', {
+    accessoryId: varchar('accessory_id', {length: 50}).primaryKey(),
+    accessoryName: varchar('accessory_name', {length: 50}).notNull(),
+    accessoryDescription: varchar('accessory_description').notNull(),
+    price: smallint('accessory_price').notNull().default(0),
+});
+
+export const service = pgTable('service', {
+    serviceId: varchar('service_id', {length: 30}).primaryKey(),
+    serviceName: varchar('service_name', {length: 30}).notNull(),
+    serviceDescription: varchar('service_description'),
+    price: smallint('service_price'),
+});
+
 // Relations
 export const modelRelations = relations(model, ({many}) => ({
     engines: many(engine),

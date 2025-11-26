@@ -20,8 +20,10 @@ const items: TabsItem[] = [
   {label: 'Räder'},
   {label: 'Interieurdesign'},
   {label: 'Pakete'},
-  {label: 'Sonderausstattung'},
-  {label: 'Zubehör'}
+  {label: 'Fahrassistenz'},
+  {label: 'Zubehör'},
+  {label: 'Services'},
+  {label: 'Übersicht'}
 ]
 
 const props = defineProps<{ modelValue?: number }>()
