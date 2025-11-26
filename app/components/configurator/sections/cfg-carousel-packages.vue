@@ -74,8 +74,10 @@ const defaultInitDone = useState<boolean>(
     'cfg:packageInit',
     () => false,
 )
-
-watchEffect(() => {
+// One-time hydration on mount: restore from persisted state if nothing is selected yet.
+// This preserves user ability to clear selection because the persisted state is set to null
+// when the user deselects, so remount won't re-apply anything.
+onMounted(() => {
   if (selectedPackageId.value == null && selectedPackageState.value != null) {
     selectedPackageId.value = selectedPackageState.value
   }

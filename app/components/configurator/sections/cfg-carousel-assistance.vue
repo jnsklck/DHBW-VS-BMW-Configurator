@@ -99,19 +99,79 @@ const lockedOptionIds = computed<Set<string>>(() => {
 // Multi-selection state for assistance options (persisted across remounts)
 const selectedAssistIds = useState<string[]>('cfg:selectedAssistOptions', () => [])
 
-// Ensure all locked options are always included in the selected list
-watch(lockedOptionIds, (set) => {
-  const need = Array.from(set)
-  const cur = new Set(selectedAssistIds.value)
+// Track which assistance IDs were auto-added due to a selected package
+const autoAddedAssistIds = useState<string[]>('cfg:autoAddedAssistOptions', () => [])
+// Keep previous locked set snapshot to detect removals
+const prevLockedIds = ref<Set<string>>(new Set())
+
+// Sync selection with locked options:
+// - Add newly locked items and remember them as auto-added (only if not already selected by the user).
+// - Remove items that became unlocked only if we auto-added them previously.
+watch(lockedOptionIds, (current) => {
+  const prev = prevLockedIds.value
+  const selectedSet = new Set(selectedAssistIds.value)
+  const autoSet = new Set(autoAddedAssistIds.value)
+  let selectionChanged = false
+  let autoChanged = false
+
+  // Newly locked -> ensure selected; mark auto-added if it wasn't selected before
+  for (const id of current) {
+    if (!prev.has(id)) {
+      if (!selectedSet.has(id)) {
+        selectedSet.add(id)
+        selectionChanged = true
+        autoSet.add(id)
+        autoChanged = true
+      }
+    }
+  }
+
+  // No longer locked -> remove only if we auto-added it
+  for (const id of prev) {
+    if (!current.has(id) && autoSet.has(id)) {
+      if (selectedSet.has(id)) {
+        selectedSet.delete(id)
+        selectionChanged = true
+      }
+      autoSet.delete(id)
+      autoChanged = true
+    }
+  }
+
+  if (selectionChanged) selectedAssistIds.value = Array.from(selectedSet)
+  if (autoChanged) autoAddedAssistIds.value = Array.from(autoSet)
+
+  // Snapshot
+  prevLockedIds.value = new Set(current)
+}, {immediate: true})
+
+// When this carousel mounts or when the selected package is cleared while we're not
+// in this view, previously auto-added items may still linger in the selection.
+// Proactively clean them up whenever no package is selected.
+function cleanupAutoAddedIfNoPackage() {
+  if (selectedPackageIdState.value) return
+  if (!autoAddedAssistIds.value.length) return
+
+  const selectedSet = new Set(selectedAssistIds.value)
   let changed = false
-  for (const id of need) {
-    if (!cur.has(id)) {
-      cur.add(id);
+  for (const id of autoAddedAssistIds.value) {
+    if (selectedSet.has(id)) {
+      selectedSet.delete(id)
       changed = true
     }
   }
-  if (changed) selectedAssistIds.value = Array.from(cur)
-}, {immediate: true})
+  if (changed) selectedAssistIds.value = Array.from(selectedSet)
+  // Clear the auto-added markers since no package is selected anymore
+  if (autoAddedAssistIds.value.length) autoAddedAssistIds.value = []
+}
+
+onMounted(() => {
+  cleanupAutoAddedIfNoPackage()
+})
+
+watch(selectedPackageIdState, () => {
+  cleanupAutoAddedIfNoPackage()
+})
 
 function isLocked(id: string): boolean {
   return lockedOptionIds.value.has(id)
