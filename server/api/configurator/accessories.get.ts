@@ -18,6 +18,7 @@ export default defineEventHandler(async () => {
         accessoryId: r.accessoryId,
         accessoryName: r.accessoryName,
         accessoryDescription: r.accessoryDescription,
+        price: typeof r.price === 'number' ? r.price : undefined,
         priceDisplay: typeof r.price === 'number' ? formatter.format(r.price) : '',
     }))
 })

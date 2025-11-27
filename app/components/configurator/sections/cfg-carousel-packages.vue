@@ -103,6 +103,22 @@ watch(selectedPackageId, (val) => {
   sel.setSingleSelected(props.modelId, 'packages', val)
 }, {immediate: true})
 
+// Compute which assistance options are included by the currently selected package
+const includedAssistFromSelected = computed<string[]>(() => {
+  const list = packages.value || []
+  const selPkg = list.find(p => p.packageId === selectedPackageId.value)
+  if (!selPkg) return []
+  return (selPkg.options || [])
+      .filter(o => !!o.isDriverAssistance)
+      .map(o => o.optionId)
+})
+
+// Keep the global included assistance set in sync with the selected package
+watch([selectedPackageId, includedAssistFromSelected], () => {
+  const ids = selectedPackageId.value ? includedAssistFromSelected.value : []
+  sel.setIncludedAssistance(props.modelId, ids)
+}, {immediate: true})
+
 // Pick the first package by default on initial load
 watch(packages, (arr) => {
   if (!arr || arr.length === 0) return

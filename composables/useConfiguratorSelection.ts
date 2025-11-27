@@ -25,12 +25,15 @@ export interface EngineData {
 
 type SelectionMap = Record<string /* modelId */, Record<SectionKey, Set<string /* id */>>>
 type PriceMap = Record<string /* modelId */, Record<SectionKey, Record<string /* id */, number /* price */>>>
+type IncludedAssistMap = Record<string /* modelId */, Set<string /* optionId */>>
 
 export function useConfiguratorSelection() {
     // Central selection storage
     const selections = useState<SelectionMap>('cfg:selections', () => ({}))
     // Price registry per model/section/id
     const prices = useState<PriceMap>('cfg:prices', () => ({}))
+    // Assistance options that are included via selected package (per model)
+    const includedAssistanceByModel = useState<IncludedAssistMap>('cfg:includedAssist', () => ({}))
 
     // Selected engine id per model
     const selectedEngineId = useState<Record<string, string | null>>(
@@ -74,6 +77,36 @@ export function useConfiguratorSelection() {
         return set ? Array.from(set) : []
     }
 
+    // --- Included assistance (package-provided) helpers ---
+    function setIncludedAssistance(modelId: string, ids: string[]) {
+        // Replace the set for the given modelId
+        includedAssistanceByModel.value[modelId] = new Set(ids)
+        // Also prune these ids from user-chosen assistance selection to avoid confusion
+        const assistSet = selections.value[modelId]?.['assistance']
+        if (assistSet && assistSet.size) {
+            let changed = false
+            for (const id of ids) {
+                if (assistSet.has(id)) {
+                    assistSet.delete(id)
+                    changed = true
+                }
+            }
+            // No need to emit since we mutate reactive Set within state; Vue will notice size change
+            if (changed) {
+                // noop: mutation done above
+            }
+        }
+    }
+
+    function getIncludedAssistance(modelId: string): string[] {
+        const set = includedAssistanceByModel.value[modelId]
+        return set ? Array.from(set) : []
+    }
+
+    function isAssistanceIncluded(modelId: string, id: string): boolean {
+        return !!includedAssistanceByModel.value[modelId]?.has(id)
+    }
+
     // --- Prices helpers ---
     function ensurePriceSection(modelId: string, section: SectionKey) {
         if (!prices.value[modelId]) prices.value[modelId] = {}
@@ -106,8 +139,11 @@ export function useConfiguratorSelection() {
         const byModel = selections.value[modelId]
         if (!byModel) return 0
         let total = 0
+        const includedAssist = includedAssistanceByModel.value[modelId] || new Set<string>()
         for (const [section, set] of Object.entries(byModel)) {
             for (const id of set) {
+                // Skip assistance items that are already included in the selected package
+                if (section === 'assistance' && includedAssist.has(id)) continue
                 total += getItemPrice(modelId, section as SectionKey, id)
             }
         }
@@ -140,11 +176,15 @@ export function useConfiguratorSelection() {
     return {
         selections,
         prices,
+        includedAssistanceByModel,
         selectedEngineId,
         selectedEngineData,
         setSelected,
         setSingleSelected,
         getSectionSelection,
+        setIncludedAssistance,
+        getIncludedAssistance,
+        isAssistanceIncluded,
         setItemPrice,
         registerSectionPrices,
         getItemPrice,

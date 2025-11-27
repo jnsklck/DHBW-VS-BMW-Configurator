@@ -24,6 +24,7 @@ export default defineEventHandler(async () => {
             optionName: r.optionName,
             optionDescription: r.optionDescription,
             isDriverAssistance: r.isDriverAssistance,
+            price: typeof r.price === 'number' ? r.price : undefined,
             priceDisplay: typeof r.price === 'number' ? formatter.format(r.price) : '',
         }))
 
