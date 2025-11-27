@@ -31,11 +31,13 @@
 import CfgCard from "~/components/configurator/cfg-card.vue";
 import CfgCardBodyImageGrid from "~/components/configurator/bodies/cfg-card-body-imageGrid.vue";
 import CfgCarouselShell from "~/components/configurator/cfg-carousel-shell.vue";
+import {useConfiguratorSelection} from '~/composables/useConfiguratorSelection'
 
 interface Interieur {
   interieurId: string
   interieurName: string
   interieurType: string
+  price?: number
   priceDisplay?: string
   isStandard: boolean
 }
@@ -63,6 +65,18 @@ const selectedInterieurPriceDisplay = computed(() => {
   if (!o) return ''
   return o.priceDisplay || (o.isStandard ? 'Serie' : '')
 })
+
+// Register prices and sync selection into global store for total calculation
+const sel = useConfiguratorSelection()
+
+watch(objects, (arr) => {
+  const entries = (arr || []).map(it => ({id: it.interieurId, price: it.price}))
+  sel.registerSectionPrices(props.modelId, 'interieur', entries)
+}, {immediate: true})
+
+watch(selectedInterieurId, (val) => {
+  sel.setSingleSelected(props.modelId, 'interieur', val)
+}, {immediate: true})
 </script>
 
 <style scoped></style>

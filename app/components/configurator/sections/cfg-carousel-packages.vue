@@ -36,6 +36,7 @@
 import CfgCarouselShell from '~/components/configurator/cfg-carousel-shell.vue'
 import CfgCard from '~/components/configurator/cfg-card.vue'
 import CfgCardBodyImageDescription from '~/components/configurator/bodies/cfg-card-body-imageDescription.vue'
+import {useConfiguratorSelection} from '~/composables/useConfiguratorSelection'
 
 interface PackageOption {
   optionId: string
@@ -53,6 +54,9 @@ interface EquipPackage {
   priceDisplay?: string
   options: PackageOption[]
 }
+
+// Accept modelId so we can register prices and sync selection to the global store
+const props = defineProps<{ modelId: string }>()
 
 // Packages are the same for all models per requirement; no modelId needed for fetch
 const {data, pending, error} = await useFetch<EquipPackage[]>(
@@ -86,6 +90,18 @@ onMounted(() => {
 watch(selectedPackageId, (val) => {
   selectedPackageState.value = val
 })
+
+// Register package prices and sync selection for total price calculation
+const sel = useConfiguratorSelection()
+
+watch(packages, (arr) => {
+  const entries = (arr || []).map(p => ({id: p.packageId, price: p.priceTotal ?? 0}))
+  sel.registerSectionPrices(props.modelId, 'packages', entries)
+}, {immediate: true})
+
+watch(selectedPackageId, (val) => {
+  sel.setSingleSelected(props.modelId, 'packages', val)
+}, {immediate: true})
 
 // Pick the first package by default on initial load
 watch(packages, (arr) => {

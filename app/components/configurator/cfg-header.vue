@@ -16,7 +16,7 @@
 
           <div class="flex flex-nowrap flex-col gap-0 items-start justify-center ">
             <span class="cfg-font-header whitespace-nowrap"> {{ vehicleData.model }} </span>
-            <span class="cfg-font-values"> Placeholder </span>
+            <span class="cfg-font-values"> {{ vehicleData.power }} </span>
           </div>
 
           <div class="lg:flex hidden gap-6 items-center">
@@ -64,7 +64,7 @@
           <!-- Pricing Info -->
           <div class="lg:flex flex-nowrap hidden flex-col">
             <span class="cfg-font-info">Leasing-Rate berechnen</span>
-            <span class="cfg-font-values">{{ calculateMonthlyRate(vehicleData.totalPrice) }}</span>
+            <span class="cfg-font-values">{{ calculateMonthlyRate(totalPriceNumeric) }}</span>
           </div>
 
           <!-- Divider -->
@@ -73,7 +73,7 @@
           <!-- Total Price -->
           <div class="lg:flex flex-nowrap hidden flex-col">
             <span class="cfg-font-info">Gesamtpreis</span>
-            <span class="cfg-font-values">{{ vehicleData.totalPrice }}</span>
+            <span class="cfg-font-values">{{ totalPriceDisplay }}</span>
           </div>
 
           <!-- Save Configuration Button -->
@@ -93,63 +93,34 @@ import {useConfiguratorSelection} from '~/composables/useConfiguratorSelection'
 const route = useRoute()
 const modelId = computed(() => (route.query.model as string) || '')
 
-const {getSelectedEngine} = useConfiguratorSelection()
-
-const selectedEngine = computed(() => getSelectedEngine(modelId.value))
+const sel = useConfiguratorSelection()
+const selectedEngine = computed(() => sel.getSelectedEngine(modelId.value))
 
 const vehicleData = computed(() => ({
-  model: 'BMW',
-  engineType: selectedEngine.value?.fuelType || '',
-  power: formatPower(selectedEngine.value?.powerKw ?? null),
-  range: formatRange(selectedEngine.value?.electricRangeKm),
-  timeTo100: formatTimeTo100(selectedEngine.value?.timeTo100kph),
-  wltpConsumption: formatWltpConsumption(
-      selectedEngine.value?.isElectric ?? null,
-      selectedEngine.value?.wltpConsumptionLiters ?? null,
-      selectedEngine.value?.wltpConsumptionKwh ?? null,
-  ),
-  totalPrice: selectedEngine.value?.priceDisplay || '—'
+  model: selectedEngine.value?.engineName ? 'BMW ' + selectedEngine.value?.engineName : "-",
+  power: selectedEngine.value?.powerKw ? selectedEngine.value?.powerKw + " kW" : "-",
+  timeTo100: selectedEngine.value?.timeTo100kph ? selectedEngine.value?.timeTo100kph + " s" : "-",
+  wltpConsumption: selectedEngine.value ? formatWltpConsumption(!!selectedEngine.value.isElectric) : "-",
+  totalPrice: '—'
 }))
 
-function formatPower(val?: number | null) {
-  if (val === undefined || val === null) return '—'
-  return `${val} kW`
+function formatWltpConsumption(isElectric: boolean) {
+  return isElectric ? selectedEngine.value?.wltpConsumptionKwh + " kWh/100 km" : selectedEngine.value?.wltpConsumptionLiters + " l/100 km"
 }
 
-function formatTimeTo100(val?: number | string | null) {
-  if (val === undefined || val === null) return '—'
-  const n = typeof val === 'string' ? parseFloat(val) : val
-  if (Number.isNaN(n)) return '—'
-  return `${n.toFixed(1).replace('.', ',')} s`
+const totalPriceNumeric = computed(() => sel.getTotalPriceNumeric(modelId.value))
+const totalPriceDisplay = computed(() => sel.getTotalPriceDisplay(modelId.value))
+
+function formatCurrencyEUR(n: number) {
+  const formatter = new Intl.NumberFormat('de-DE', {style: 'currency', currency: 'EUR'})
+  return formatter.format(n)
 }
 
-function formatRange(val?: number | null) {
-  if (val === undefined || val === null) return '—'
-  return `${val} km`
-}
-
-function formatNumberOneDecimal(val?: number | string | null) {
-  if (val === undefined || val === null) return null
-  const n = typeof val === 'string' ? parseFloat(val) : val
-  if (typeof n !== 'number' || Number.isNaN(n)) return null
-  return n.toFixed(1).replace('.', ',')
-}
-
-function formatWltpConsumption(isElectric?: boolean | null, liters?: number | string | null, kwh?: number | string | null) {
-  if (isElectric) {
-    const v = formatNumberOneDecimal(kwh)
-    return v ? `${v} kWh/100 km` : '—'
+function calculateMonthlyRate(totalPrice?: number | null) {
+  if (typeof totalPrice === 'number' && Number.isFinite(totalPrice) && totalPrice > 0) {
+    return formatCurrencyEUR(totalPrice / 36)
   }
-  const v = formatNumberOneDecimal(liters)
-  return v ? `${v} l/100 km` : '—'
-}
-
-function calculateMonthlyRate(totalPrice: number) {
-  if (totalPrice != null) {
-    return totalPrice / 36
-  } else {
-    return '-'
-  }
+  return '—'
 }
 </script>
 

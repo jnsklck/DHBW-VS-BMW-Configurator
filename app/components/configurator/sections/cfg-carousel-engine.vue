@@ -44,6 +44,7 @@ interface Engine {
   topSpeedKph?: number
   timeTo100kph?: number | string | null
   electricRangeKm?: number
+  price?: number
   priceDisplay?: string
   co2EmissionsGKm: number
 }
@@ -129,6 +130,13 @@ watch(engines, (arr) => {
     sel.setSelectedEngine(props.modelId, std as unknown as EngineData)
   }
   defaultInitDone.value = true
+}, {immediate: true})
+
+// Register engine prices for total price calculation
+watch(engines, (arr) => {
+  const sel = useConfiguratorSelection()
+  const entries = (arr || []).map(e => ({id: e.engineId, price: e.price}))
+  sel.registerSectionPrices(props.modelId, 'engine', entries)
 }, {immediate: true})
 
 // Fallbacks for missing info

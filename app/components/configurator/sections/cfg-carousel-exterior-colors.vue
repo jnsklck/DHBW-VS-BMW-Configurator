@@ -31,12 +31,14 @@
 import CfgCarouselShell from '~/components/configurator/cfg-carousel-shell.vue'
 import CfgCard from '~/components/configurator/cfg-card.vue'
 import CfgCardBodyImageGrid from '~/components/configurator/bodies/cfg-card-body-imageGrid.vue'
+import {useConfiguratorSelection} from '~/composables/useConfiguratorSelection'
 
 interface Color {
   colorId: string
   colorName: string
   colorType?: string | null
   color_image_filepath?: string | null
+  price?: number
   priceDisplay?: string
   isStandard?: boolean | null
 }
@@ -63,4 +65,16 @@ const selectedColorPriceDisplay = computed(() => {
   if (!c) return ''
   return c.priceDisplay || (c.isStandard ? 'Serie' : '')
 })
+
+// Register prices and sync selection into the global store for total calculation
+const sel = useConfiguratorSelection()
+
+watch(colors, (arr) => {
+  const entries = (arr || []).map(c => ({id: c.colorId, price: c.price}))
+  sel.registerSectionPrices(props.modelId, 'color', entries)
+}, {immediate: true})
+
+watch(selectedColorId, (val) => {
+  sel.setSingleSelected(props.modelId, 'color', val)
+}, {immediate: true})
 </script>

@@ -16,6 +16,7 @@ export interface EngineData {
     topSpeedKph?: number
     timeTo100kph?: number | string | null
     electricRangeKm?: number
+    price?: number
     priceDisplay?: string
     co2EmissionsGKm: number
     wltpConsumptionLiters?: number | string | null
@@ -23,10 +24,13 @@ export interface EngineData {
 }
 
 type SelectionMap = Record<string /* modelId */, Record<SectionKey, Set<string /* id */>>>
+type PriceMap = Record<string /* modelId */, Record<SectionKey, Record<string /* id */, number /* price */>>>
 
 export function useConfiguratorSelection() {
     // Central selection storage
     const selections = useState<SelectionMap>('cfg:selections', () => ({}))
+    // Price registry per model/section/id
+    const prices = useState<PriceMap>('cfg:prices', () => ({}))
 
     // Selected engine id per model
     const selectedEngineId = useState<Record<string, string | null>>(
@@ -70,12 +74,63 @@ export function useConfiguratorSelection() {
         return set ? Array.from(set) : []
     }
 
+    // --- Prices helpers ---
+    function ensurePriceSection(modelId: string, section: SectionKey) {
+        if (!prices.value[modelId]) prices.value[modelId] = {}
+        if (!prices.value[modelId][section]) prices.value[modelId][section] = {}
+        return prices.value[modelId][section]
+    }
+
+    function setItemPrice(modelId: string, section: SectionKey, id: string, price: number | null | undefined) {
+        const sec = ensurePriceSection(modelId, section)
+        const n = typeof price === 'number' && Number.isFinite(price) ? price : 0
+        sec[id] = n
+    }
+
+    function registerSectionPrices(modelId: string, section: SectionKey, entries: Array<{
+        id: string,
+        price?: number | null
+    }>) {
+        const sec = ensurePriceSection(modelId, section)
+        for (const e of entries) {
+            const n = typeof e.price === 'number' && Number.isFinite(e.price) ? e.price as number : 0
+            sec[e.id] = n
+        }
+    }
+
+    function getItemPrice(modelId: string, section: SectionKey, id: string): number {
+        return prices.value[modelId]?.[section]?.[id] ?? 0
+    }
+
+    function getTotalPriceNumeric(modelId: string): number {
+        const byModel = selections.value[modelId]
+        if (!byModel) return 0
+        let total = 0
+        for (const [section, set] of Object.entries(byModel)) {
+            for (const id of set) {
+                total += getItemPrice(modelId, section as SectionKey, id)
+            }
+        }
+        return total
+    }
+
+    function getTotalPriceDisplay(modelId: string): string {
+        const n = getTotalPriceNumeric(modelId)
+        if (!Number.isFinite(n) || n <= 0) return '—'
+        const formatter = new Intl.NumberFormat('de-DE', {style: 'currency', currency: 'EUR'})
+        return formatter.format(n)
+    }
+
     // Engine-specific helpers
     function setSelectedEngine(modelId: string, engine: EngineData | null) {
         selectedEngineId.value[modelId] = engine?.engineId ?? null
         selectedEngineData.value[modelId] = engine
         // Keep generic section map in sync (section key: 'engine')
         setSingleSelected(modelId, 'engine', engine?.engineId ?? null)
+        // Register/refresh engine price if available
+        if (engine?.engineId) {
+            setItemPrice(modelId, 'engine', engine.engineId, engine.price)
+        }
     }
 
     function getSelectedEngine(modelId: string): EngineData | null {
@@ -84,11 +139,17 @@ export function useConfiguratorSelection() {
 
     return {
         selections,
+        prices,
         selectedEngineId,
         selectedEngineData,
         setSelected,
         setSingleSelected,
         getSectionSelection,
+        setItemPrice,
+        registerSectionPrices,
+        getItemPrice,
+        getTotalPriceNumeric,
+        getTotalPriceDisplay,
         setSelectedEngine,
         getSelectedEngine,
     }
