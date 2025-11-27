@@ -1,16 +1,4 @@
-import {
-    boolean,
-    char,
-    foreignKey,
-    integer,
-    numeric,
-    pgTable,
-    primaryKey,
-    smallint,
-    text,
-    varchar
-} from 'drizzle-orm/pg-core';
-import {relations} from 'drizzle-orm';
+import {boolean, char, integer, numeric, pgTable, smallint, text, varchar} from 'drizzle-orm/pg-core';
 
 // Model table
 export const model = pgTable('model', {
@@ -31,15 +19,15 @@ export const engine = pgTable('engine', {
     powerKw: smallint('power_kw'),
     topSpeedKph: smallint('top_speed_kph'),
     timeTo100kph: numeric('time_to_100kph', {precision: 4, scale: 2}),
-    isElectric: boolean('is_electric'),
-    isHybrid: boolean('is_hybrid'),
+    isElectric: boolean('is_electric').notNull().default(false),
+    isHybrid: boolean('is_hybrid').notNull().default(false),
     fuelType: varchar('fuel_type', {length: 12}),
     co2EmissionsGKm: smallint('co2_emissions_g_km'),
     wltpConsumptionLiters: numeric('wltp_consumption_liters', {precision: 3, scale: 1}),
     wltpConsumptionKwh: numeric('wltp_consumption_kwh', {precision: 3, scale: 1}),
     electricRangeKm: smallint('electric_range_km'),
-    drivetrain: varchar('drivetrain', {length: 3}),
-    price: integer('price'),
+    drivetrain: varchar('drivetrain', {length: 3}).notNull(),
+    price: integer('price').notNull(),
     isStandard: boolean('is_standard').notNull().default(false),
 });
 
@@ -47,51 +35,30 @@ export const engine = pgTable('engine', {
 export const color = pgTable('color', {
     colorId: varchar('color_id', {length: 50}).primaryKey(),
     colorName: varchar('color_name', {length: 50}).notNull(),
-    price: smallint('price').notNull(),
+    price: smallint('price').notNull().default(0),
     colorType: varchar('color_type', {length: 8}).notNull(),
-    // Note: actual DB column is singular: color_image_filepath
     color_image_filepath: text('color_image_filepath').notNull().default('')
 });
 
 // Model_Color Verknüpfungstabelle
 export const modelColor = pgTable('model_color', {
-    modelId: varchar('model_id', {length: 10}).notNull(),
-    colorId: varchar('color_id', {length: 30}).notNull(),
+    modelId: varchar('model_id', {length: 10}).primaryKey().references(() => model.modelId),
+    colorId: varchar('color_id', {length: 50}).primaryKey().references(() => color.colorId),
     is_standard: boolean('is_standard').notNull().default(false)
-}, (table) => ({
-    pk: primaryKey({columns: [table.modelId, table.colorId]}),
-    modelFk: foreignKey({
-        columns: [table.modelId],
-        foreignColumns: [model.modelId]
-    }),
-    colorFk: foreignKey({
-        columns: [table.colorId],
-        foreignColumns: [color.colorId]
-    })
-}));
+});
 
 export const wheelRims = pgTable('wheel_rim', {
-    wheelRimId: varchar('rim_id', {length: 30}).primaryKey(),
-    wheelRimName: varchar('rim_name', {length: 30}).notNull(),
+    wheelRimId: varchar('rim_id', {length: 50}).primaryKey(),
+    wheelRimName: varchar('rim_name', {length: 50}).notNull(),
     price: smallint('rim_price').notNull().default(0),
     rimDiameter: smallint('rim_diameter').notNull(),
 });
 
 export const model_rim = pgTable('model_rim', {
-    modelId: varchar('model_id', {length: 10}).notNull(),
-    wheelRimId: varchar('rim_id', {length: 30}).notNull(),
+    modelId: varchar('model_id', {length: 10}).primaryKey().references(() => model.modelId),
+    wheelRimId: varchar('rim_id', {length: 50}).primaryKey().references(() => wheelRims.wheelRimId),
     is_standard: boolean('is_standard').notNull().default(false)
-}, (table) => ({
-    pk: primaryKey({columns: [table.modelId, table.wheelRimId]}),
-    modelFk: foreignKey({
-        columns: [table.modelId],
-        foreignColumns: [model.modelId]
-    }),
-    rimFk: foreignKey({
-        columns: [table.wheelRimId],
-        foreignColumns: [wheelRims.wheelRimId]
-    })
-}));
+});
 
 export const interieur = pgTable('interieur', {
     interieurId: varchar('interieur_id', {length: 50}).primaryKey(),
@@ -106,44 +73,32 @@ export const interieur = pgTable('interieur', {
 export const equipment_options = pgTable('equipment_options', {
     optionId: varchar('option_id', {length: 50}).primaryKey(),
     optionName: varchar('option_name', {length: 50}).notNull(),
-    optionDescription: varchar('option_description').notNull(),
-    price: smallint('price').notNull().default(0),
+    optionDescription: text('option_description').notNull(),
+    price: smallint('price').notNull(),
     isDriverAssistance: boolean('is_driver_assistance').notNull().default(false),
 });
 
 export const equipment_packages = pgTable('equipment_packages', {
     packageId: varchar('package_id', {length: 30}).primaryKey(),
     packageName: varchar('package_name', {length: 30}).notNull(),
-    packageDescription: varchar('package_description').notNull(),
+    packageDescription: text('package_description').notNull(),
 });
 
 export const package_contents = pgTable('package_contents', {
-    packageId: varchar('package_id', {length: 30}).references(() => equipment_packages.packageId).notNull(),
-    optionId: varchar('option_id', {length: 50}).references(() => equipment_options.optionId).notNull(),
+    packageId: varchar('package_id', {length: 30}).primaryKey().references(() => equipment_packages.packageId),
+    optionId: varchar('option_id', {length: 50}).primaryKey().references(() => equipment_options.optionId),
 });
 
 export const accessory = pgTable('accessory', {
     accessoryId: varchar('accessory_id', {length: 50}).primaryKey(),
     accessoryName: varchar('accessory_name', {length: 50}).notNull(),
-    accessoryDescription: varchar('accessory_description').notNull(),
-    price: smallint('accessory_price').notNull().default(0),
+    accessoryDescription: text('accessory_description').notNull(),
+    price: smallint('accessory_price').notNull(),
 });
 
 export const service = pgTable('service', {
     serviceId: varchar('service_id', {length: 30}).primaryKey(),
     serviceName: varchar('service_name', {length: 30}).notNull(),
-    serviceDescription: varchar('service_description'),
+    serviceDescription: text('service_description'),
     price: smallint('service_price'),
 });
-
-// Relations
-export const modelRelations = relations(model, ({many}) => ({
-    engines: many(engine),
-}));
-
-export const engineRelations = relations(engine, ({one}) => ({
-    model: one(model, {
-        fields: [engine.modelId],
-        references: [model.modelId],
-    }),
-}));
