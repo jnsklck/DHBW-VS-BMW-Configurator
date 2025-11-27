@@ -5,8 +5,11 @@
       <p class="cfg-font-header"> BMW {{ engine?.engineName }}</p>
     </div>
 
-    <div class="mt-4 text-sm text-gray-800">
-      <div><span class="font-medium">Gesamtpreis:</span> {{ totalPriceDisplay }}</div>
+    <div class="bg-BMWgrey rounded-xl px-3 py-2 mt-3">
+      <div class="flex flex-col gap-1">
+        <span class="cfg-font-header">Gesamtpreis:</span>
+        <span class="cfg-font-values">{{ totalPriceDisplay }}</span>
+      </div>
     </div>
 
   </div>
