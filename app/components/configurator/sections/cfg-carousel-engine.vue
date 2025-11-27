@@ -30,6 +30,7 @@
 import CfgCarouselShell from '~/components/configurator/cfg-carousel-shell.vue'
 import CfgCard from '~/components/configurator/cfg-card.vue'
 import CfgCardBodyTextRows from '~/components/configurator/bodies/cfg-card-body-textRows.vue'
+import {type EngineData, useConfiguratorSelection} from '~/composables/useConfiguratorSelection'
 
 interface Engine {
   engineId: string
@@ -76,6 +77,10 @@ const defaultInitDone = useState<boolean>(
 watchEffect(() => {
   if (selectedEngineId.value == null && selectedEngineState.value != null) {
     selectedEngineId.value = selectedEngineState.value
+    // Sync global store as well if we can resolve the engine object
+    const eng: EngineData | null = (engines.value.find(e => e.engineId === selectedEngineState.value) as EngineData) || null
+    const sel = useConfiguratorSelection()
+    sel.setSelectedEngine(props.modelId, eng)
   }
 })
 
@@ -83,14 +88,22 @@ watchEffect(() => {
 function onCardChecked(engineId: string, isChecked: boolean) {
   if (isChecked) {
     selectedEngineId.value = engineId
+    const eng: EngineData | null = (engines.value.find(e => e.engineId === engineId) as EngineData) || null
+    const sel = useConfiguratorSelection()
+    sel.setSelectedEngine(props.modelId, eng)
   } else if (selectedEngineId.value === engineId) {
     selectedEngineId.value = null
+    const sel = useConfiguratorSelection()
+    sel.setSelectedEngine(props.modelId, null)
   }
 }
 
 // Ensures selection is not lost when scrolling to another carousel
 watch(selectedEngineId, (val) => {
   selectedEngineState.value = val
+  const sel = useConfiguratorSelection()
+  const eng: EngineData | null = (engines.value.find(e => e.engineId === val) as EngineData) || null
+  sel.setSelectedEngine(props.modelId, eng)
 })
 
 // Select standard engine on initial site load
@@ -112,6 +125,8 @@ watch(engines, (arr) => {
   if (std) {
     selectedEngineId.value = std.engineId
     selectedEngineState.value = std.engineId
+    const sel = useConfiguratorSelection()
+    sel.setSelectedEngine(props.modelId, std as unknown as EngineData)
   }
   defaultInitDone.value = true
 }, {immediate: true})

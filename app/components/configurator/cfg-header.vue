@@ -16,7 +16,7 @@
 
           <div class="flex flex-nowrap flex-col gap-0 items-start justify-center ">
             <span class="cfg-font-header whitespace-nowrap"> {{ vehicleData.model }} </span>
-            <span class="cfg-font-values"> {{ vehicleData.package }} </span>
+            <span class="cfg-font-values"> Placeholder </span>
           </div>
 
           <div class="lg:flex hidden gap-6 items-center">
@@ -25,16 +25,15 @@
 
             <div class="lg:flex flex-nowrap hidden flex-col">
               <span class="cfg-font-info">Max. Leistung (WLTP)</span>
-              <span class="cfg-font-values">{{ vehicleData.range }}</span>
+              <span class="cfg-font-values">{{ vehicleData.power }}</span>
             </div>
             <div class="lg:flex flex-nowrap hidden flex-col">
               <span class="cfg-font-info">0-100 km/h</span>
-              <span class="cfg-font-values">{{ vehicleData.consumption }}</span>
+              <span class="cfg-font-values">{{ vehicleData.timeTo100 }}</span>
             </div>
             <div class="lg:flex flex-nowrap hidden flex-col">
               <span class="cfg-font-info">Verbrauch (WLTP)</span>
-              <span class="cfg-font-values flex items-center gap-1">
-            <UIcon class="w-4 h-4 items-center" name="i-lucide-clock"/> {{ vehicleData.consumption }} </span>
+              <span class="cfg-font-values flex items-center gap-1">{{ vehicleData.wltpConsumption }}</span>
             </div>
             <!-- Divider -->
             <div aria-hidden="true" class="lg:block hidden h-6 w-px bg-gray-400"/>
@@ -65,7 +64,7 @@
           <!-- Pricing Info -->
           <div class="lg:flex flex-nowrap hidden flex-col">
             <span class="cfg-font-info">Leasing-Rate berechnen</span>
-            <span class="cfg-font-values">{{ vehicleData.monthlyRate }}</span>
+            <span class="cfg-font-values">{{ calculateMonthlyRate(vehicleData.totalPrice) }}</span>
           </div>
 
           <!-- Divider -->
@@ -85,18 +84,72 @@
       </template>
     </UHeader>
   </div>
+
 </template>
 
 <script lang="ts" setup>
+import {useConfiguratorSelection} from '~/composables/useConfiguratorSelection'
 
-const vehicleData = ref({
-  model: 'BMW iX3 50 xDrive',
-  engineType: 'electric',
-  package: 'M Sportpaket',
-  range: '742 km',
-  consumption: '16,5 kWh/100 km',
-  chargingTime: '0:21 h',
-  monthlyRate: '939,77 € pro Monat',
-  totalPrice: '84.650 €'
-})
+const route = useRoute()
+const modelId = computed(() => (route.query.model as string) || '')
+
+const {getSelectedEngine} = useConfiguratorSelection()
+
+const selectedEngine = computed(() => getSelectedEngine(modelId.value))
+
+const vehicleData = computed(() => ({
+  model: 'BMW',
+  engineType: selectedEngine.value?.fuelType || '',
+  power: formatPower(selectedEngine.value?.powerKw ?? null),
+  range: formatRange(selectedEngine.value?.electricRangeKm),
+  timeTo100: formatTimeTo100(selectedEngine.value?.timeTo100kph),
+  wltpConsumption: formatWltpConsumption(
+      selectedEngine.value?.isElectric ?? null,
+      selectedEngine.value?.wltpConsumptionLiters ?? null,
+      selectedEngine.value?.wltpConsumptionKwh ?? null,
+  ),
+  totalPrice: selectedEngine.value?.priceDisplay || '—'
+}))
+
+function formatPower(val?: number | null) {
+  if (val === undefined || val === null) return '—'
+  return `${val} kW`
+}
+
+function formatTimeTo100(val?: number | string | null) {
+  if (val === undefined || val === null) return '—'
+  const n = typeof val === 'string' ? parseFloat(val) : val
+  if (Number.isNaN(n)) return '—'
+  return `${n.toFixed(1).replace('.', ',')} s`
+}
+
+function formatRange(val?: number | null) {
+  if (val === undefined || val === null) return '—'
+  return `${val} km`
+}
+
+function formatNumberOneDecimal(val?: number | string | null) {
+  if (val === undefined || val === null) return null
+  const n = typeof val === 'string' ? parseFloat(val) : val
+  if (typeof n !== 'number' || Number.isNaN(n)) return null
+  return n.toFixed(1).replace('.', ',')
+}
+
+function formatWltpConsumption(isElectric?: boolean | null, liters?: number | string | null, kwh?: number | string | null) {
+  if (isElectric) {
+    const v = formatNumberOneDecimal(kwh)
+    return v ? `${v} kWh/100 km` : '—'
+  }
+  const v = formatNumberOneDecimal(liters)
+  return v ? `${v} l/100 km` : '—'
+}
+
+function calculateMonthlyRate(totalPrice: number) {
+  if (totalPrice != null) {
+    return totalPrice / 36
+  } else {
+    return '-'
+  }
+}
 </script>
+

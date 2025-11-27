@@ -5,7 +5,7 @@
         :src="imageSrc"
         class="w-full h-auto rounded-lg object-cover"
     >
-    <p class="cfg-font-info description-clamp">{{ description }}</p>
+    <p class="cfg-font-info description-sizing">{{ description }}</p>
   </div>
 </template>
 
@@ -20,7 +20,7 @@ withDefaults(defineProps<{
 </script>
 
 <style scoped>
-.description-clamp {
+.description-sizing {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
