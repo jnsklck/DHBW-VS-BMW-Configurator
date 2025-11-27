@@ -1,6 +1,6 @@
 <template>
   <div
-      ref="scrollerEl"
+      ref="sidescroller"
       class="h-full w-full relative bg-BMWgrey"
       tabindex="0"
       @wheel.prevent="onWheel"
@@ -65,9 +65,9 @@ const makeCarousel = (label: string) => {
         color: CfgCarouselExteriorColors,
         rims: CfgCarouselRims,
         interieur: CfgCarouselInterieur,
-        pakete: CfgCarouselPackages,
-        fahrassistenz: CfgCarouselAssistance,
-        zubehor: CfgCarouselAccessories,
+        packages: CfgCarouselPackages,
+        assistance: CfgCarouselAssistance,
+        accessories: CfgCarouselAccessories,
         services: CfgCarouselServices,
       }
       const Target: Component = componentMap[key] || CfgCarousel
@@ -104,11 +104,11 @@ const labels = [
   'color',
   'rims',
   'interieur',
-  'Pakete',
-  'Fahrassistenz',
-  'Zubehör',
-  'Services',
-  'Übersicht'
+  'packages',
+  'assistance',
+  'accessories',
+  'services',
+  'overview'
 ]
 
 type CarouselDef = { key: string; component: Component }
@@ -162,10 +162,10 @@ function goPrev() {
 }
 
 // Keyboard focus management to ensure the sidescroller captures arrow keys
-const scrollerEl = ref<HTMLElement | null>(null)
+const sidescroller = ref<HTMLElement | null>(null)
 
 function focusScrollerSoon() {
-  requestAnimationFrame(() => scrollerEl.value?.focus())
+  requestAnimationFrame(() => sidescroller.value?.focus())
 }
 
 onMounted(() => {
@@ -182,12 +182,12 @@ onMounted(() => {
     if (delta > 0) goNext()
     else goPrev()
   }
-  scrollerEl.value?.addEventListener('touchstart', onTouchStart, {passive: true})
-  scrollerEl.value?.addEventListener('touchend', onTouchEnd, {passive: true})
+  sidescroller.value?.addEventListener('touchstart', onTouchStart, {passive: true})
+  sidescroller.value?.addEventListener('touchend', onTouchEnd, {passive: true})
 
   onBeforeUnmount(() => {
-    scrollerEl.value?.removeEventListener('touchstart', onTouchStart)
-    scrollerEl.value?.removeEventListener('touchend', onTouchEnd)
+    sidescroller.value?.removeEventListener('touchstart', onTouchStart)
+    sidescroller.value?.removeEventListener('touchend', onTouchEnd)
   })
 })
 </script>

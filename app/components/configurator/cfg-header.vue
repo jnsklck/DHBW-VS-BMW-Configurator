@@ -24,17 +24,17 @@
             <div aria-hidden="true" class="lg:block hidden h-6 w-px bg-gray-400"/>
 
             <div class="lg:flex flex-nowrap hidden flex-col">
-              <span class="cfg-font-info">Elektrische Reichweite (WLTP)</span>
+              <span class="cfg-font-info">Max. Leistung (WLTP)</span>
               <span class="cfg-font-values">{{ vehicleData.range }}</span>
             </div>
             <div class="lg:flex flex-nowrap hidden flex-col">
-              <span class="cfg-font-info">Energieverbrauch (WLTP)</span>
+              <span class="cfg-font-info">0-100 km/h</span>
               <span class="cfg-font-values">{{ vehicleData.consumption }}</span>
             </div>
             <div class="lg:flex flex-nowrap hidden flex-col">
-              <span class="cfg-font-info">Min. Ladedauer DC</span>
+              <span class="cfg-font-info">Verbrauch (WLTP)</span>
               <span class="cfg-font-values flex items-center gap-1">
-            <UIcon class="w-4 h-4 items-center" name="i-lucide-clock"/> {{ vehicleData.chargingTime }} </span>
+            <UIcon class="w-4 h-4 items-center" name="i-lucide-clock"/> {{ vehicleData.consumption }} </span>
             </div>
             <!-- Divider -->
             <div aria-hidden="true" class="lg:block hidden h-6 w-px bg-gray-400"/>

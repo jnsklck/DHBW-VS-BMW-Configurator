@@ -1,7 +1,7 @@
 <template>
   <button
       :class="[
-        'w-[264px] h-[52px] rounded-sm transition-colors button-font',
+        'w-[264px] h-[52px] rounded-lg transition-colors button-font',
         displayStyle.bg,
         displayStyle.hover,
         displayStyle.text,

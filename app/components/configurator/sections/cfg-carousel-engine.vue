@@ -145,7 +145,7 @@ function formatTimeTo100(val?: number | string | null) {
 
 // Adjust text/icon based on fuel type
 function setMainLabel(i: Engine) {
-  if (i.electricRangeKm !== undefined && i.electricRangeKm !== null) return 'Elektrische Reichweite'
+  if (i.electricRangeKm !== undefined && i.electricRangeKm !== null) return 'Elektrische Reichweite (WLTP)'
   return i.fuelType || ''
 }
 
