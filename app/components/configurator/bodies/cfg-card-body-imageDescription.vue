@@ -20,9 +20,6 @@ withDefaults(defineProps<{
 </script>
 
 <style scoped>
-/* Clamp plain text descriptions to 2 lines everywhere this body is used.
-   This does not affect any extra content outside this component (e.g. the
-   bullet list rendered in the Packages carousel). */
 .description-clamp {
   display: -webkit-box;
   -webkit-line-clamp: 2;

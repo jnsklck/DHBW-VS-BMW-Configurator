@@ -15,9 +15,7 @@
             :left-value="formatPower(item.powerKw)"
 
             :main-label="setMainLabel(item)"
-
-            :main-value="formatRange(item.electricRangeKm)"
-
+            :main-value="setMainValue(item)"
             :right-value="formatTimeTo100(item.timeTo100kph)"
         />
       </cfg-card>
@@ -46,6 +44,7 @@ interface Engine {
   timeTo100kph?: number | string | null
   electricRangeKm?: number
   priceDisplay?: string
+  co2EmissionsGKm: number
 }
 
 const props = defineProps<{ modelId: string }>()
@@ -133,6 +132,10 @@ function formatRange(val?: number | null) {
   return `${val} km`
 }
 
+function formatCo2(val?: number | null) {
+  return `${val} g/km`
+}
+
 function formatTimeTo100(val?: number | string | null) {
   if (val === undefined || val === null) return '—'
   const n = typeof val === 'string' ? parseFloat(val) : val
@@ -144,6 +147,14 @@ function formatTimeTo100(val?: number | string | null) {
 function setMainLabel(i: Engine) {
   if (i.electricRangeKm !== undefined && i.electricRangeKm !== null) return 'Elektrische Reichweite'
   return i.fuelType || ''
+}
+
+function setMainValue(i: Engine) {
+  if (i.isElectric || i.isHybrid) {
+    return formatRange(i.electricRangeKm)
+  } else {
+    return formatCo2(i.co2EmissionsGKm)
+  }
 }
 
 function setIcon(i: Engine) {
