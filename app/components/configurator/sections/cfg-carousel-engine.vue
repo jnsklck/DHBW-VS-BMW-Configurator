@@ -35,14 +35,14 @@ import {type EngineData, useConfiguratorSelection} from '~/composables/useConfig
 interface Engine {
   engineId: string
   modelId: string
-  engineName: string | null
+  engineName: string
   fuelType?: string
   isElectric?: boolean | null
   isHybrid?: boolean | null
-  isStandard?: boolean | null
+  isStandard?: boolean
   powerKw?: number
   topSpeedKph?: number
-  timeTo100kph?: number | string | null
+  timeTo100kph?: number
   electricRangeKm?: number
   price?: number
   priceDisplay?: string
@@ -168,7 +168,7 @@ function formatTimeTo100(val?: number | string | null) {
 
 // Adjust text/icon based on fuel type
 function setMainLabel(i: Engine) {
-  if (i.electricRangeKm !== undefined && i.electricRangeKm !== null) return 'Elektrische Reichweite (WLTP)'
+  if (i.electricRangeKm !== null) return 'Elektrische Reichweite (WLTP)'
   return i.fuelType || ''
 }
 
