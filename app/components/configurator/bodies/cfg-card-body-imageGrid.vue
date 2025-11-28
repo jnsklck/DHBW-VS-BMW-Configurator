@@ -63,11 +63,7 @@ const cells = computed(() => {
   return arr.map((it: Record<string, any>) => {
     const id = it?.[props.idField as string]
     // Resolve image: prefer explicit file field, otherwise derive from id
-    const base = (props.imageBasePath || '').replace(/\/$/, '')
-    const fileFromField = props.imageFileField ? (it?.[props.imageFileField as string] as string | undefined) : undefined
-    const img = fileFromField && fileFromField.length > 0
-        ? fileFromField
-        : (base ? `${base}/${id}.webp` : `${id}.webp`)
+    const img = props.imageBasePath + '/' + id + '.webp'
 
     // Resolve label parts
     const name = (it?.[props.nameField as string] as string | undefined) || ''
