@@ -12,16 +12,12 @@
               v-else
               v-model:selected-id="selectedColorId"
               :items="colors"
-              :model-id="modelId"
-              :persist-key="null"
-              auto-select="none"
               id-field="colorId"
               image-base-path="/img/cfg-colors"
               image-file-field="color_image_filepath"
               is-standard-field="isStandard"
               name-field="colorName"
               price-display-field="priceDisplay"
-              section-key="color"
           />
         </div>
       </cfg-card>
@@ -78,8 +74,21 @@ const selectedColorPriceDisplay = computed(() => {
   return c.priceDisplay || (c.isStandard ? 'Serie' : '')
 })
 
-// Bridge: v-model → store (treat empty string as null; ignore transient clears)
-// Store bridging moved into CfgCardBodyImageGrid via modelId/sectionKey
+// Bridge: store → v-model (seed immediately so selection persists across navigation)
+watch(storeSelectedColorId, (val) => {
+  if ((selectedColorId.value ?? null) !== (val ?? null)) selectedColorId.value = val
+}, {immediate: true})
+
+// Bridge: v-model → store (treat '' as null; ignore transient clears)
+watch(selectedColorId, (val) => {
+  const cleaned: string | null = val === '' ? null : val
+  const current: string | null = storeSelectedColorId.value
+  if (cleaned == null && current != null) {
+    if (selectedColorId.value !== current) selectedColorId.value = current
+    return
+  }
+  if (current !== cleaned) sel.setSingleSelected(props.modelId, 'color', cleaned)
+})
 
 // Default selection: choose standard color after mount to avoid SSR hydration issues
 onMounted(() => {
