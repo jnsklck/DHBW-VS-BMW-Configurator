@@ -70,6 +70,7 @@ const sel = useConfiguratorSelection()
 // Reactive view of the globally stored engine id for this model
 const storeSelectedEngineId = computed<string | null>(() => sel.selectedEngineId.value[props.modelId] ?? null)
 
+
 // Stores selected engine when changed by user
 function onCardChecked(engineId: string, isChecked: boolean) {
   if (isChecked) {

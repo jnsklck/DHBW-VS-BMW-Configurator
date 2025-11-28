@@ -29,7 +29,7 @@ import CfgCardBodyImageDescription from '~/components/configurator/bodies/cfg-ca
 import {useConfiguratorSelection} from '~/composables/useConfiguratorSelection'
 
 // Accept modelId for consistency with sidescroller; if omitted, fall back to route
-const props = defineProps<{ modelId?: string }>()
+const props = defineProps<{ modelId: string }>()
 
 interface ServiceItem {
   serviceId: string
@@ -56,11 +56,11 @@ const route = useRoute()
 const effectiveModelId = computed(() => props.modelId || (route.query.model as string) || '')
 
 function isSelected(id: string): boolean {
-  return sel.getSectionSelection(effectiveModelId.value, 'services').includes(id)
+  return sel.getSectionSelection(props.modelId, 'services').includes(id)
 }
 
 function onToggle(id: string, checked: boolean) {
-  sel.setSelected(effectiveModelId.value, 'services', id, checked)
+  sel.setSelected(props.modelId, 'services', id, checked)
 }
 </script>
 

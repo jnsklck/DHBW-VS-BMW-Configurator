@@ -47,7 +47,7 @@ const {data, pending, error} = await useFetch<Accessory[]>(
 const accessories = computed(() => data.value ?? [])
 
 function imageSrcFor(a: Accessory) {
-  const file = encodeURIComponent(a.accessoryId) + '.webp'
+  const file = a.accessoryId + '.webp'
   return `/img/cfg-accessories/${file}`
 }
 
