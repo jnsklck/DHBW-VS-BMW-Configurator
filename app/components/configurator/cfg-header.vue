@@ -64,7 +64,7 @@
           <!-- Pricing Info -->
           <div class="lg:flex flex-nowrap hidden flex-col">
             <span class="cfg-font-info">Leasing-Rate berechnen</span>
-            <span class="cfg-font-values">{{ calculateMonthlyRate(totalPriceNumeric) }}</span>
+            <span class="cfg-font-values">{{ monthlyRateDisplay }}</span>
           </div>
 
           <!-- Divider -->
@@ -108,19 +108,8 @@ function formatWltpConsumption(isElectric: boolean) {
   return isElectric ? selectedEngine.value?.wltpConsumptionKwh + " kWh/100 km" : selectedEngine.value?.wltpConsumptionLiters + " l/100 km"
 }
 
-const totalPriceNumeric = computed(() => sel.getTotalPriceNumeric(modelId.value))
 const totalPriceDisplay = computed(() => sel.getTotalPriceDisplay(modelId.value))
+const monthlyRateDisplay = computed(() => sel.getLeasingRateDisplay(modelId.value, 36))
 
-function formatCurrencyEUR(n: number) {
-  const formatter = new Intl.NumberFormat('de-DE', {style: 'currency', currency: 'EUR'})
-  return formatter.format(n)
-}
-
-function calculateMonthlyRate(totalPrice?: number | null) {
-  if (typeof totalPrice === 'number' && Number.isFinite(totalPrice) && totalPrice > 0) {
-    return formatCurrencyEUR(totalPrice / 36)
-  }
-  return '—'
-}
 </script>
 

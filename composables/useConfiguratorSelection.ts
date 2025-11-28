@@ -150,18 +150,27 @@ export function useConfiguratorSelection() {
         return total
     }
 
+    function getLeasingRateDisplay(modelId: string, months: number): string {
+        const totalPrice = getTotalPriceNumeric(modelId)
+        const monthlyRate = totalPrice / months
+        return formatCurrencyEUR(monthlyRate)
+    }
+
+    function formatCurrencyEUR(n: number) {
+        const formatter = new Intl.NumberFormat('de-DE', {style: 'currency', currency: 'EUR'})
+        return formatter.format(n)
+    }
+
     function getTotalPriceDisplay(modelId: string): string {
         const n = getTotalPriceNumeric(modelId)
         if (!Number.isFinite(n) || n <= 0) return '—'
-        const formatter = new Intl.NumberFormat('de-DE', {style: 'currency', currency: 'EUR'})
-        return formatter.format(n)
+        return formatCurrencyEUR(n)
     }
 
     // Engine-specific helpers
     function setSelectedEngine(modelId: string, engine: EngineData | null) {
         selectedEngineId.value[modelId] = engine?.engineId ?? null
         selectedEngineData.value[modelId] = engine
-        // Keep generic section map in sync (section key: 'engine')
         setSingleSelected(modelId, 'engine', engine?.engineId ?? null)
         // Register/refresh engine price if available
         if (engine?.engineId) {
@@ -192,5 +201,7 @@ export function useConfiguratorSelection() {
         getTotalPriceDisplay,
         setSelectedEngine,
         getSelectedEngine,
+        getLeasingRateDisplay,
+        formatCurrencyEUR,
     }
 }

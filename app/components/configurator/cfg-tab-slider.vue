@@ -13,7 +13,7 @@
 import {computed} from 'vue'
 import type {TabsItem} from '@nuxt/ui'
 
-// Exactly 7 items to match the 7 carousels in the sidescroller
+// Exactly 9 items to match the 9 carousels in the sidescroller
 const items: TabsItem[] = [
   {label: 'Antrieb'},
   {label: 'Außenfarben'},
@@ -44,14 +44,22 @@ const innerIndex = computed<number>({
 })
 
 const tabUi = {
-  list: 'rounded-full bg-[var(--color-BMWgrey)]',
+  // pill-like container for the tabs
+  list: 'rounded-full bg-[var(--color-BMWgrey)] p-1',
+  // make the active tab clearly highlighted and keep hover subtle for others
   trigger: [
     'rounded-full',
+    'transition-colors',
     'hover:bg-[var(--color-BMW)]/10',
+    // active state
+    'data-[state=active]:!bg-[var(--color-BMW)]',
+    'data-[state=active]:!text-inverted',
   ].join(' '),
   label: [
-    'data-[state=active]:!text-inverted'
+    'data-[state=active]:!text-inverted',
+    'data-[state=active]:font-semibold'
   ].join(' '),
+  // keep an indicator for additional visual cue
   indicator: 'rounded-full bg-[var(--color-BMW)]'
 }
 </script>
