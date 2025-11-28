@@ -156,15 +156,15 @@ export function useConfiguratorSelection() {
         return formatCurrencyEUR(monthlyRate)
     }
 
-    function formatCurrencyEUR(n: number) {
-        const formatter = new Intl.NumberFormat('de-DE', {style: 'currency', currency: 'EUR'})
-        return formatter.format(n)
-    }
-
     function getTotalPriceDisplay(modelId: string): string {
         const n = getTotalPriceNumeric(modelId)
-        if (!Number.isFinite(n) || n <= 0) return '—'
         return formatCurrencyEUR(n)
+    }
+
+    function formatCurrencyEUR(n: number) {
+        const formatter = new Intl.NumberFormat('de-DE', {style: 'currency', currency: 'EUR'})
+        if (Number.isFinite(n) && n > 0) return formatter.format(n)
+        return '- €'
     }
 
     // Engine-specific helpers
