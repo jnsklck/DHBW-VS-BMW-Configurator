@@ -26,9 +26,10 @@
 import CfgCarouselShell from '~/components/configurator/cfg-carousel-shell.vue'
 import CfgCard from '~/components/configurator/cfg-card.vue'
 import CfgCardBodyImageDescription from '~/components/configurator/bodies/cfg-card-body-imageDescription.vue'
+import {useConfiguratorSelection} from '~/composables/useConfiguratorSelection'
 
-// Accept modelId for consistency with sidescroller (not used for services currently)
-defineProps<{ modelId?: string }>()
+// Accept modelId for consistency with sidescroller; if omitted, fall back to route
+const props = defineProps<{ modelId?: string }>()
 
 interface ServiceItem {
   serviceId: string
@@ -49,18 +50,17 @@ function imageSrcFor(s: ServiceItem) {
   return `/img/cfg-services/${file}`
 }
 
-// Persist multi-selection of services across remounts
-const selectedServiceIds = useState<string[]>('cfg:selectedServices', () => [])
+// Centralize selection in the global store under the current model
+const sel = useConfiguratorSelection()
+const route = useRoute()
+const effectiveModelId = computed(() => props.modelId || (route.query.model as string) || '')
 
 function isSelected(id: string): boolean {
-  return selectedServiceIds.value.includes(id)
+  return sel.getSectionSelection(effectiveModelId.value, 'services').includes(id)
 }
 
 function onToggle(id: string, checked: boolean) {
-  const set = new Set(selectedServiceIds.value)
-  if (checked) set.add(id)
-  else set.delete(id)
-  selectedServiceIds.value = Array.from(set)
+  sel.setSelected(effectiveModelId.value, 'services', id, checked)
 }
 </script>
 

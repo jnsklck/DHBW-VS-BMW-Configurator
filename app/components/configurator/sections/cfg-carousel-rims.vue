@@ -12,8 +12,8 @@
               v-else
               v-model:selected-id="selectedRimId"
               :items="objects"
-              :persist-key="`cfg:selectedRim:${props.modelId}`"
-              auto-select="standard-first"
+              :persist-key="null"
+              auto-select="none"
               id-field="rimId"
               image-base-path="/img/cfg-wheel-rims"
               is-standard-field="isStandard"
@@ -58,8 +58,17 @@ const {data, pending, error} = await useFetch<Rim[]>(
 
 const objects = computed(() => data.value ?? [])
 
-// Currently selected rim (object) and its name, derived from selectedRimId
-const selectedRim = computed(() => objects.value.find(o => o.rimId === selectedRimId.value) || null)
+// Global store
+const sel = useConfiguratorSelection()
+
+// Store-derived selected rim id (single-select section)
+const storeSelectedRimId = computed<string | null>(() => {
+  const ids = sel.getSectionSelection(props.modelId, 'rims')
+  return ids.length ? ids[0] : null
+})
+
+// Currently selected rim (object) and its name, derived from store
+const selectedRim = computed(() => objects.value.find(o => o.rimId === storeSelectedRimId.value) || null)
 const selectedRimName = computed(() => selectedRim.value?.rimName ?? '')
 const selectedRimsPriceDisplay = computed(() => {
   const o = selectedRim.value
@@ -67,16 +76,37 @@ const selectedRimsPriceDisplay = computed(() => {
   return o.priceDisplay || (o.isStandard ? 'Serie' : '')
 })
 
-// Register prices and sync selection into global store for total calculation
-const sel = useConfiguratorSelection()
+// v-model → store bridge (treat '' as null; ignore transient clears)
+watch(selectedRimId, (val) => {
+  const cleaned: string | null = val === '' ? null : val
+  const current: string | null = storeSelectedRimId.value
+  if (cleaned == null && current != null) {
+    if (selectedRimId.value !== current) selectedRimId.value = current
+    return
+  }
+  if (current !== cleaned) sel.setSingleSelected(props.modelId, 'rims', cleaned)
+})
+
+// store → v-model bridge (seed immediately on mount so grid shows persisted selection)
+watch(storeSelectedRimId, (val) => {
+  if ((selectedRimId.value ?? null) !== (val ?? null)) selectedRimId.value = val
+}, {immediate: true})
+
+// Default selection after mount to avoid hydration issues
+onMounted(() => {
+  watch(objects, (arr) => {
+    if (!arr || arr.length === 0) return
+    const hasStore = !!(storeSelectedRimId.value && storeSelectedRimId.value !== '')
+    const hasVm = !!(selectedRimId.value && selectedRimId.value !== '')
+    if (hasStore || hasVm) return
+    const std = arr.find(r => r.isStandard)
+    if (std) sel.setSingleSelected(props.modelId, 'rims', std.rimId)
+  }, {immediate: true})
+})
 
 watch(objects, (arr) => {
   const entries = (arr || []).map(r => ({id: r.rimId, price: r.price}))
   sel.registerSectionPrices(props.modelId, 'rims', entries)
-}, {immediate: true})
-
-watch(selectedRimId, (val) => {
-  sel.setSingleSelected(props.modelId, 'rims', val)
 }, {immediate: true})
 </script>
 

@@ -12,8 +12,8 @@
               v-else
               v-model:selected-id="selectedInterieurId"
               :items="objects"
-              :persist-key="`cfg:selectedInterieur:${props.modelId}`"
-              auto-select="standard-first"
+              :persist-key="null"
+              auto-select="none"
               id-field="interieurId"
               image-base-path="/img/cfg-interieur"
               is-standard-field="isStandard"
@@ -57,8 +57,17 @@ const {data, pending, error} = await useFetch<Interieur[]>(
 
 const objects = computed(() => data.value ?? [])
 
-// Currently selected rim (object) and its name, derived from selectedInterieurId
-const selectedInterieur = computed(() => objects.value.find(o => o.interieurId === selectedInterieurId.value) || null)
+// Global store
+const sel = useConfiguratorSelection()
+
+// Store-derived selected interieur id (single-select section)
+const storeSelectedInterieurId = computed<string | null>(() => {
+  const ids = sel.getSectionSelection(props.modelId, 'interieur')
+  return ids.length ? ids[0] : null
+})
+
+// Currently selected interieur, derived from store
+const selectedInterieur = computed(() => objects.value.find(o => o.interieurId === storeSelectedInterieurId.value) || null)
 const selectedInterieurName = computed(() => selectedInterieur.value?.interieurName ?? '')
 const selectedInterieurPriceDisplay = computed(() => {
   const o = selectedInterieur.value
@@ -66,16 +75,37 @@ const selectedInterieurPriceDisplay = computed(() => {
   return o.priceDisplay || (o.isStandard ? 'Serie' : '')
 })
 
-// Register prices and sync selection into global store for total calculation
-const sel = useConfiguratorSelection()
+// v-model → store bridge (treat '' as null; ignore transient clears)
+watch(selectedInterieurId, (val) => {
+  const cleaned: string | null = val === '' ? null : val
+  const current: string | null = storeSelectedInterieurId.value
+  if (cleaned == null && current != null) {
+    if (selectedInterieurId.value !== current) selectedInterieurId.value = current
+    return
+  }
+  if (current !== cleaned) sel.setSingleSelected(props.modelId, 'interieur', cleaned)
+})
+
+// store → v-model (seed immediately on mount so grid shows persisted selection)
+watch(storeSelectedInterieurId, (val) => {
+  if ((selectedInterieurId.value ?? null) !== (val ?? null)) selectedInterieurId.value = val
+}, {immediate: true})
+
+// Default selection: choose standard interieur after mount to avoid hydration issues
+onMounted(() => {
+  watch(objects, (arr) => {
+    if (!arr || arr.length === 0) return
+    const hasStore = !!(storeSelectedInterieurId.value && storeSelectedInterieurId.value !== '')
+    const hasVm = !!(selectedInterieurId.value && selectedInterieurId.value !== '')
+    if (hasStore || hasVm) return
+    const std = arr.find(it => it.isStandard)
+    if (std) sel.setSingleSelected(props.modelId, 'interieur', std.interieurId)
+  }, {immediate: true})
+})
 
 watch(objects, (arr) => {
   const entries = (arr || []).map(it => ({id: it.interieurId, price: it.price}))
   sel.registerSectionPrices(props.modelId, 'interieur', entries)
-}, {immediate: true})
-
-watch(selectedInterieurId, (val) => {
-  sel.setSingleSelected(props.modelId, 'interieur', val)
 }, {immediate: true})
 </script>
 

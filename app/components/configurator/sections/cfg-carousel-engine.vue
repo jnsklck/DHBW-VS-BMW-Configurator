@@ -2,7 +2,7 @@
   <CfgCarouselShell :item-basis-class="'basis-[80%]'" :items="engines" headline="Antrieb">
     <template #item="{ item }">
       <cfg-card
-          :checked="selectedEngineId === item.engineId"
+          :checked="storeSelectedEngineId === item.engineId"
           :headline="item.engineName ?? '—'"
           :price="item.priceDisplay || ''"
           :selectable="true"
@@ -64,77 +64,82 @@ const engines = computed(() => data.value ?? [])
 // Expose selected engine id so parent can also bind via v-model:selectedEngineId
 const selectedEngineId = defineModel<string | null>('selectedEngineId', {default: null})
 
-// Persist selection and one-time init across remounts within the configurator view
-const selectedEngineState = useState<string | null>(
-    `cfg:selectedEngine:${props.modelId}`,
-    () => null,
-)
-const defaultInitDone = useState<boolean>(
-    `cfg:engineInit:${props.modelId}`,
-    () => false,
-)
+// Central selection store
+const sel = useConfiguratorSelection()
 
-// If selection is no longer present, load stored selection
-watchEffect(() => {
-  if (selectedEngineId.value == null && selectedEngineState.value != null) {
-    selectedEngineId.value = selectedEngineState.value
-    // Sync global store as well if we can resolve the engine object
-    const eng: EngineData | null = (engines.value.find(e => e.engineId === selectedEngineState.value) as EngineData) || null
-    const sel = useConfiguratorSelection()
-    sel.setSelectedEngine(props.modelId, eng)
-  }
-})
+// Reactive view of the globally stored engine id for this model
+const storeSelectedEngineId = computed<string | null>(() => sel.selectedEngineId.value[props.modelId] ?? null)
 
 // Stores selected engine when changed by user
 function onCardChecked(engineId: string, isChecked: boolean) {
   if (isChecked) {
-    selectedEngineId.value = engineId
     const eng: EngineData | null = (engines.value.find(e => e.engineId === engineId) as EngineData) || null
-    const sel = useConfiguratorSelection()
     sel.setSelectedEngine(props.modelId, eng)
-  } else if (selectedEngineId.value === engineId) {
-    selectedEngineId.value = null
-    const sel = useConfiguratorSelection()
-    sel.setSelectedEngine(props.modelId, null)
+    // keep external v-model (if any) in sync
+    selectedEngineId.value = engineId
+  } else {
+    // Determine current effective selected id (ignore empty strings)
+    const effectiveSelectedId = (storeSelectedEngineId.value && storeSelectedEngineId.value !== ''
+        ? storeSelectedEngineId.value
+        : (selectedEngineId.value && selectedEngineId.value !== '' ? selectedEngineId.value : null))
+    if (effectiveSelectedId === engineId) {
+      sel.setSelectedEngine(props.modelId, null)
+      selectedEngineId.value = null
+    }
   }
 }
 
-// Ensures selection is not lost when scrolling to another carousel
+// Bridge: whenever the component v-model changes, update the global store
 watch(selectedEngineId, (val) => {
-  selectedEngineState.value = val
-  const sel = useConfiguratorSelection()
-  const eng: EngineData | null = (engines.value.find(e => e.engineId === val) as EngineData) || null
-  sel.setSelectedEngine(props.modelId, eng)
-})
+  // Treat empty string as null
+  const cleanedVal: string | null = (val === '' ? null : val)
+  const storeVal: string | null = sel.selectedEngineId.value[props.modelId] ?? null
 
-// Select standard engine on initial site load
-// This will not run again on future remounts of this section due to the persisted `defaultInitDone` flag.
-watch(engines, (arr) => {
-  if (!arr || arr.length === 0) return
-  if (defaultInitDone.value) return
-
-  // If a selection already exists (from parent v-model or persisted state), respect it and just mark init done
-  if (selectedEngineId.value != null) {
-    defaultInitDone.value = true
-    // ensure state mirrors the existing selection
-    selectedEngineState.value = selectedEngineId.value
+  // If parent/component emits a transient "no selection" (null or ''),
+  // but the store already has a valid selection, ignore the clear event
+  // and push the store value back to keep the default selection.
+  if (cleanedVal == null && storeVal != null) {
+    if (selectedEngineId.value !== storeVal) {
+      selectedEngineId.value = storeVal
+    }
     return
   }
 
-  // Otherwise select the standard engine if available
-  const std = arr.find(e => e.isStandard)
-  if (std) {
-    selectedEngineId.value = std.engineId
-    selectedEngineState.value = std.engineId
-    const sel = useConfiguratorSelection()
-    sel.setSelectedEngine(props.modelId, std as unknown as EngineData)
+  // Otherwise, propagate differences to the store
+  if (storeVal !== cleanedVal) {
+    const eng: EngineData | null = (engines.value.find(e => e.engineId === cleanedVal) as EngineData) || null
+    sel.setSelectedEngine(props.modelId, eng)
   }
-  defaultInitDone.value = true
-}, {immediate: true})
+})
+
+// Bridge: whenever the global store changes (from elsewhere), update the component v-model
+watch(storeSelectedEngineId, (val) => {
+  if ((selectedEngineId.value ?? null) !== (val ?? null)) {
+    selectedEngineId.value = val
+  }
+})
+
+// Initial selection: select the standard engine if nothing selected yet
+// Run this only after mount to avoid SSR/client hydration mismatches and flicker
+onMounted(() => {
+  watch(engines, (arr) => {
+    if (!arr || arr.length === 0) return
+    // If a selection already exists globally or via parent v-model, do nothing
+    // Treat empty string as "no selection"
+    const hasStoreSelection = !!(storeSelectedEngineId.value && storeSelectedEngineId.value !== '')
+    const hasVmSelection = !!(selectedEngineId.value && selectedEngineId.value !== '')
+    if (hasStoreSelection || hasVmSelection) return
+
+    const std = arr.find(e => e.isStandard)
+    if (std) {
+      sel.setSelectedEngine(props.modelId, std as unknown as EngineData)
+      selectedEngineId.value = std.engineId
+    }
+  }, {immediate: true})
+})
 
 // Register engine prices for total price calculation
 watch(engines, (arr) => {
-  const sel = useConfiguratorSelection()
   const entries = (arr || []).map(e => ({id: e.engineId, price: e.price}))
   sel.registerSectionPrices(props.modelId, 'engine', entries)
 }, {immediate: true})

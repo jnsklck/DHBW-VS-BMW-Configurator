@@ -12,8 +12,8 @@
               v-else
               v-model:selected-id="selectedColorId"
               :items="colors"
-              :persist-key="`cfg:selectedColor:${props.modelId}`"
-              auto-select="standard-first"
+              :persist-key="null"
+              auto-select="none"
               id-field="colorId"
               image-base-path="/img/cfg-colors"
               image-file-field="color_image_filepath"
@@ -57,8 +57,18 @@ const {data, pending, error} = await useFetch<Color[]>(
 )
 
 const colors = computed(() => data.value ?? [])
-// Currently selected color (object) and its name, derived from selectedColorId
-const selectedColor = computed(() => colors.value.find(c => c.colorId === selectedColorId.value) || null)
+
+// Global selection store
+const sel = useConfiguratorSelection()
+
+// Store-derived selected color id (single-select section)
+const storeSelectedColorId = computed<string | null>(() => {
+  const ids = sel.getSectionSelection(props.modelId, 'color')
+  return ids.length ? ids[0] : null
+})
+
+// Currently selected color (object) and its name, derived from store selection to avoid races
+const selectedColor = computed(() => colors.value.find(c => c.colorId === storeSelectedColorId.value) || null)
 const selectedColorName = computed(() => selectedColor.value?.colorName ?? '')
 const selectedColorPriceDisplay = computed(() => {
   const c = selectedColor.value
@@ -66,15 +76,36 @@ const selectedColorPriceDisplay = computed(() => {
   return c.priceDisplay || (c.isStandard ? 'Serie' : '')
 })
 
-// Register prices and sync selection into the global store for total calculation
-const sel = useConfiguratorSelection()
+// Bridge: v-model → store (treat empty string as null; ignore transient clears)
+watch(selectedColorId, (val) => {
+  const cleaned: string | null = val === '' ? null : val
+  const current: string | null = storeSelectedColorId.value
+  if (cleaned == null && current != null) {
+    if (selectedColorId.value !== current) selectedColorId.value = current
+    return
+  }
+  if (current !== cleaned) sel.setSingleSelected(props.modelId, 'color', cleaned)
+})
+
+// Bridge: store → v-model (seed immediately on mount so grid shows persisted selection)
+watch(storeSelectedColorId, (val) => {
+  if ((selectedColorId.value ?? null) !== (val ?? null)) selectedColorId.value = val
+}, {immediate: true})
+
+// Default selection: choose standard color after mount to avoid SSR hydration issues
+onMounted(() => {
+  watch(colors, (arr) => {
+    if (!arr || arr.length === 0) return
+    const hasStore = !!(storeSelectedColorId.value && storeSelectedColorId.value !== '')
+    const hasVm = !!(selectedColorId.value && selectedColorId.value !== '')
+    if (hasStore || hasVm) return
+    const std = arr.find(c => c.isStandard)
+    if (std) sel.setSingleSelected(props.modelId, 'color', std.colorId)
+  }, {immediate: true})
+})
 
 watch(colors, (arr) => {
   const entries = (arr || []).map(c => ({id: c.colorId, price: c.price}))
   sel.registerSectionPrices(props.modelId, 'color', entries)
-}, {immediate: true})
-
-watch(selectedColorId, (val) => {
-  sel.setSingleSelected(props.modelId, 'color', val)
 }, {immediate: true})
 </script>

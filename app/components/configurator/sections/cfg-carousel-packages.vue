@@ -2,7 +2,7 @@
   <CfgCarouselShell :item-basis-class="'basis-[85%]'" :items="packages" headline="Pakete">
     <template #item="{ item }">
       <cfg-card
-          :checked="selectedPackageId === item.packageId"
+          :checked="storeSelectedPackageId === item.packageId"
           :headline="item.packageName"
           :price="item.priceDisplay || ''"
           :selectable="true"
@@ -69,38 +69,34 @@ const packages = computed(() => data.value ?? [])
 // v-model:selectedPackageId so parent could bind if needed
 const selectedPackageId = defineModel<string | null>('selectedPackageId', {default: null})
 
-// Persist selection across remounts of the configurator
-const selectedPackageState = useState<string | null>(
-    'cfg:selectedPackage',
-    () => null,
-)
-const defaultInitDone = useState<boolean>(
-    'cfg:packageInit',
-    () => false,
-)
-// One-time hydration on mount: restore from persisted state if nothing is selected yet.
-// This preserves user ability to clear selection because the persisted state is set to null
-// when the user deselects, so remount won't re-apply anything.
-onMounted(() => {
-  if (selectedPackageId.value == null && selectedPackageState.value != null) {
-    selectedPackageId.value = selectedPackageState.value
-  }
-})
-
-watch(selectedPackageId, (val) => {
-  selectedPackageState.value = val
-})
-
 // Register package prices and sync selection for total price calculation
 const sel = useConfiguratorSelection()
+
+// Store-derived selected package id (single-select section)
+const storeSelectedPackageId = computed<string | null>(() => {
+  const ids = sel.getSectionSelection(props.modelId, 'packages')
+  return ids.length ? ids[0] : null
+})
 
 watch(packages, (arr) => {
   const entries = (arr || []).map(p => ({id: p.packageId, price: p.priceTotal ?? 0}))
   sel.registerSectionPrices(props.modelId, 'packages', entries)
 }, {immediate: true})
 
+// Bridge: v-model → store (treat '' as null; ignore transient clears)
 watch(selectedPackageId, (val) => {
-  sel.setSingleSelected(props.modelId, 'packages', val)
+  const cleaned: string | null = val === '' ? null : val
+  const current: string | null = storeSelectedPackageId.value
+  if (cleaned == null && current != null) {
+    if (selectedPackageId.value !== current) selectedPackageId.value = current
+    return
+  }
+  if (current !== cleaned) sel.setSingleSelected(props.modelId, 'packages', cleaned)
+}, {immediate: true})
+
+// Bridge: store → v-model (seed immediately so selection persists across navigation)
+watch(storeSelectedPackageId, (val) => {
+  if ((selectedPackageId.value ?? null) !== (val ?? null)) selectedPackageId.value = val
 }, {immediate: true})
 
 // Compute which assistance options are included by the currently selected package
@@ -119,27 +115,8 @@ watch([selectedPackageId, includedAssistFromSelected], () => {
   sel.setIncludedAssistance(props.modelId, ids)
 }, {immediate: true})
 
-// Pick the first package by default on initial load
-watch(packages, (arr) => {
-  if (!arr || arr.length === 0) return
-  if (defaultInitDone.value) return
-
-  if (selectedPackageId.value != null) {
-    defaultInitDone.value = true
-    selectedPackageState.value = selectedPackageId.value
-    return
-  }
-  // Do not select any package by default; leave selection null on initial load
-  // Persisted selection (if any) is handled above via selectedPackageId
-  defaultInitDone.value = true
-}, {immediate: true})
-
 function onCardChecked(packageId: string, isChecked: boolean) {
-  if (isChecked) {
-    selectedPackageId.value = packageId
-  } else if (selectedPackageId.value === packageId) {
-    selectedPackageId.value = null
-  }
+  sel.setSingleSelected(props.modelId, 'packages', isChecked ? packageId : null)
 }
 
 function imageSrcFor(p: EquipPackage) {
