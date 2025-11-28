@@ -78,12 +78,20 @@ const cells = computed(() => {
   if (useItemsMode.value) {
     const arr = props.items ?? []
     return arr.map((it: Record<string, unknown>) => {
-      const id = (it?.[props.idField as string])
+      const id = it?.[props.idField as string] as string | number | undefined
+
+      // Resolve image path
       const img = props.imageBasePath + '/' + id + '.webp'
-      const name = props.nameField
-      const priceDisplay = props.priceDisplayField
-      const isStd = !!(props.isStandardField)
-      const label = `${name} ${priceDisplay || (isStd ? 'Serie' : '')}`.trim()
+
+      // Resolve label parts
+      const name = (it?.[props.nameField as string] as string | undefined) || ''
+      const priceDisplay = (it?.[props.priceDisplayField as string] as string | undefined) || ''
+      const isStd = !!(it?.[props.isStandardField as string] as unknown)
+      const label = [
+        name,
+        priceDisplay || (isStd ? 'Serie' : ''),
+      ].filter(Boolean).join(' ').trim()
+
       return {img, alt: label, id}
     })
   }
@@ -107,63 +115,75 @@ const selectedIndex = computed(() => {
   return props.selectedIndex ?? -1
 })
 
-// Optional persistence for items mode
+// Optional persistence for items mode (client-only usage recommended)
 const persistedSelected = computed(() => props.persistKey ? useState<string | null>(props.persistKey, () => null) : null)
 const initDone = computed(() => props.persistKey ? useState<boolean>(`${props.persistKey}:init`, () => false) : null)
 
-watchEffect(() => {
-  if (!useItemsMode.value) return
-
-  // Sync from persisted state into v-model if empty
-  if (props.persistKey && persistedSelected.value && (props.selectedId == null) && (persistedSelected.value.value != null)) {
-    emit('update:selectedId', persistedSelected.value.value)
-  }
-})
-
-// Initialize default selection once when items arrive
-watch(() => props.items, (arr) => {
-  if (!useItemsMode.value) return
-  const list = arr ?? []
-  if (list.length === 0) return
-
-  if (props.persistKey && initDone.value && initDone.value.value) return
-
-  if (props.selectedId != null) {
-    // persist current selection
-    if (props.persistKey && persistedSelected.value) {
-      persistedSelected.value.value = props.selectedId
-      if (initDone.value) initDone.value.value = true
-    }
-    return
-  }
-
-  let pickId: string | null = null
-  if (props.autoSelect === 'standard-first') {
-    const std = list.find((it: Record<string, unknown>) => !!(it?.[props.isStandardField as string] as unknown))
-    pickId = (std?.[props.idField as string] as string | null | undefined) ?? null
-  }
-  if (!pickId && props.autoSelect === 'first') {
-    const first = list[0] as Record<string, unknown> | undefined
-    pickId = (first?.[props.idField as string] as string | null | undefined) ?? null
-  }
-
-  if (pickId) {
-    emit('update:selectedId', pickId)
-    if (props.persistKey && persistedSelected.value) {
-      persistedSelected.value.value = pickId
+// Client-only initialization to avoid SSR hydration mismatches
+onMounted(() => {
+  // Seed from persisted state into v-model if empty
+  if (useItemsMode.value && props.persistKey && persistedSelected.value) {
+    const current = (props.selectedId === '' ? null : props.selectedId)
+    const persisted = persistedSelected.value.value
+    if (current == null && persisted != null) {
+      emit('update:selectedId', persisted)
     }
   }
 
-  if (props.persistKey && initDone.value) initDone.value.value = true
-}, {immediate: true})
+  // Initialize default selection once when items arrive (only if autoSelect is not 'none')
+  watch(() => props.items, (arr) => {
+    if (!useItemsMode.value) return
+    const list = arr ?? []
+    if (list.length === 0) return
 
-// Always persist changes when in items mode
-watch(() => props.selectedId, (val) => {
-  if (!useItemsMode.value) return
-  if (props.persistKey && persistedSelected.value) {
-    persistedSelected.value.value = val ?? null
-  }
+    if (props.persistKey && initDone.value && initDone.value.value) return
+
+    const hasVm = props.selectedId != null && props.selectedId !== ''
+    if (hasVm) {
+      // persist current selection
+      if (props.persistKey && persistedSelected.value) {
+        persistedSelected.value.value = props.selectedId as string | null
+        if (initDone.value) initDone.value.value = true
+      }
+      return
+    }
+
+    if (props.autoSelect === 'none') {
+      if (props.persistKey && initDone.value) initDone.value.value = true
+      return
+    }
+
+    let pickId: string | null = null
+    if (props.autoSelect === 'standard-first') {
+      const std = list.find((it: Record<string, unknown>) => !!(it?.[props.isStandardField as string] as unknown))
+      pickId = (std?.[props.idField as string] as string | null | undefined) ?? null
+    }
+    if (!pickId && props.autoSelect === 'first') {
+      const first = list[0] as Record<string, unknown> | undefined
+      pickId = (first?.[props.idField as string] as string | null | undefined) ?? null
+    }
+
+    if (pickId) {
+      emit('update:selectedId', pickId)
+      if (props.persistKey && persistedSelected.value) {
+        persistedSelected.value.value = pickId
+      }
+    }
+
+    if (props.persistKey && initDone.value) initDone.value.value = true
+  }, {immediate: true})
+
+  // Persist changes to selectedId (client-only)
+  watch(() => props.selectedId, (val) => {
+    if (!useItemsMode.value) return
+    if (props.persistKey && persistedSelected.value) {
+      const cleaned = (val === '' ? null : val)
+      persistedSelected.value.value = cleaned ?? null
+    }
+  })
 })
+
+// (no-op on server) persistence handled inside onMounted above
 
 function onClick(idx: number) {
   const cell = cells.value[idx]
