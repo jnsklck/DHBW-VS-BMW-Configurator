@@ -12,7 +12,7 @@
         <CfgCardBodyImageDescription
             :description="item.accessoryDescription"
             :image-alt="item.accessoryName"
-            :image-src="imageSrcFor(item)"
+            :image-src="'/img/cfg-accessories/' + item.accessoryId + '.webp'"
         />
       </cfg-card>
     </template>
@@ -45,11 +45,6 @@ const {data, pending, error} = await useFetch<Accessory[]>(
 )
 
 const accessories = computed(() => data.value ?? [])
-
-function imageSrcFor(a: Accessory) {
-  const file = a.accessoryId + '.webp'
-  return `/img/cfg-accessories/${file}`
-}
 
 // Global selection/price store
 const sel = useConfiguratorSelection()

@@ -12,7 +12,7 @@
         <CfgCardBodyImageDescription
             :description="item.serviceDescription || ''"
             :image-alt="item.serviceName"
-            :image-src="imageSrcFor(item)"
+            :image-src="'/img/cfg-services/' + item.serviceId + '.webp'"
         />
       </cfg-card>
     </template>
@@ -45,15 +45,8 @@ const {data, pending, error} = await useFetch<ServiceItem[]>(
 
 const services = computed(() => data.value ?? [])
 
-function imageSrcFor(s: ServiceItem) {
-  const file = encodeURIComponent(s.serviceId) + '.webp'
-  return `/img/cfg-services/${file}`
-}
-
 // Centralize selection in the global store under the current model
 const sel = useConfiguratorSelection()
-const route = useRoute()
-const effectiveModelId = computed(() => props.modelId || (route.query.model as string) || '')
 
 function isSelected(id: string): boolean {
   return sel.getSectionSelection(props.modelId, 'services').includes(id)

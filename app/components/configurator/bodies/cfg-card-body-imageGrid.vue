@@ -78,21 +78,11 @@ const cells = computed(() => {
   if (useItemsMode.value) {
     const arr = props.items ?? []
     return arr.map((it: Record<string, unknown>) => {
-      const id = (it?.[props.idField as string] as string | number | undefined ?? '').toString()
-      // Build image URL
-      let img = ''
-      if (props.imageFileField && (it?.[props.imageFileField as string] as string | undefined)) {
-        const fVal = it[props.imageFileField as string] as unknown
-        const f = typeof fVal === 'string' ? fVal : String(fVal ?? '')
-        const isAbsolute = f.startsWith('/') || f.startsWith('http://') || f.startsWith('https://')
-        img = isAbsolute ? f : (props.imageBasePath ? `${props.imageBasePath}/${f}` : f)
-      } else if (props.imageFromId && id) {
-        const file = `${id}.webp`
-        img = props.imageBasePath ? `${props.imageBasePath}/${file}` : file
-      }
-      const name = (it?.[props.nameField as string] as string | number | undefined ?? '').toString()
-      const priceDisplay = (it?.[props.priceDisplayField as string] as string | number | undefined ?? '').toString()
-      const isStd = !!(it?.[props.isStandardField as string] as unknown)
+      const id = (it?.[props.idField as string])
+      const img = props.imageBasePath + '/' + id + '.webp'
+      const name = props.nameField
+      const priceDisplay = props.priceDisplayField
+      const isStd = !!(props.isStandardField)
       const label = `${name} ${priceDisplay || (isStd ? 'Serie' : '')}`.trim()
       return {img, alt: label, id}
     })

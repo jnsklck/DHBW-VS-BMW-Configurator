@@ -13,7 +13,7 @@
           <CfgCardBodyImageDescription
               :description="item.packageDescription"
               :image-alt="item.packageName"
-              :image-src="imageSrcFor(item)"
+              :image-src="'/img/cfg-packages/' + item.packageId + '.webp'"
           />
           <ul class="list-disc pl-5 space-y-1">
             <li v-for="opt in item.options" :key="opt.optionId" class="text-sm">
@@ -117,11 +117,6 @@ watch([selectedPackageId, includedAssistFromSelected], () => {
 
 function onCardChecked(packageId: string, isChecked: boolean) {
   sel.setSingleSelected(props.modelId, 'packages', isChecked ? packageId : null)
-}
-
-function imageSrcFor(p: EquipPackage) {
-  const file = encodeURIComponent(p.packageId) + '.webp'
-  return `/img/cfg-packages/${file}`
 }
 </script>
 

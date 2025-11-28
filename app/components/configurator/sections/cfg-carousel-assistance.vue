@@ -21,7 +21,7 @@
           <CfgCardBodyImageDescription
               :description="item.optionDescription || ''"
               :image-alt="item.optionName"
-              :image-src="imageSrcFor(item)"
+              :image-src="'/img/cfg-equipment-options/' + item.optionId + '.webp'"
           />
         </div>
       </cfg-card>
@@ -79,11 +79,6 @@ function isSelected(id: string): boolean {
 function onToggle(id: string, checked: boolean) {
   if (isLocked(id)) return
   sel.setSelected(props.modelId, 'assistance', id, checked)
-}
-
-function imageSrcFor(o: DriverAssistOption) {
-  const file = encodeURIComponent(o.optionId) + '.webp'
-  return `/img/cfg-equipment-options/${file}`
 }
 </script>
 
