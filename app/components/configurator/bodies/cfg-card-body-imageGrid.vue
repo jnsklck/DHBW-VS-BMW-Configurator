@@ -24,14 +24,12 @@
 <script lang="ts" setup>
 
 interface Props {
-  // Data-driven mode (kept minimal and stateless)
   items?: Record<string, unknown>[]
   idField?: string
   nameField?: string
   priceDisplayField?: string
   isStandardField?: string
   imageBasePath?: string
-  imageFileField?: string
   imageFromId?: boolean
   // v-model for selection
   selectedId?: string | null
@@ -44,7 +42,6 @@ const props = withDefaults(defineProps<Props>(), {
   priceDisplayField: 'priceDisplay',
   isStandardField: 'isStandard',
   imageBasePath: '',
-  imageFileField: '',
   imageFromId: true,
   selectedId: null,
 })
@@ -62,7 +59,6 @@ const cells = computed(() => {
   const arr = props.items ?? []
   return arr.map((it: Record<string, any>) => {
     const id = it?.[props.idField as string]
-    // Resolve image: prefer explicit file field, otherwise derive from id
     const img = props.imageBasePath + '/' + id + '.webp'
 
     // Resolve label parts
