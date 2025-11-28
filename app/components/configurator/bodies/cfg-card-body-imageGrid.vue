@@ -22,6 +22,8 @@
 </template>
 
 <script lang="ts" setup>
+import {useConfiguratorSelection} from '~/composables/useConfiguratorSelection'
+
 interface Props {
   // Legacy, display-only mode (kept for backward compatibility)
   images: string[]
@@ -40,6 +42,9 @@ interface Props {
   imageFromId?: boolean
   // v-model for selection when using items mode
   selectedId?: string | null
+  // Central store sync (activates when both are provided)
+  modelId?: string | null
+  sectionKey?: string | null
   // Persist selection across remounts if provided
   persistKey?: string | null
   // Initial selection strategy when nothing selected
@@ -61,6 +66,8 @@ const props = withDefaults(defineProps<Props>(), {
   imageFileField: '',
   imageFromId: true,
   selectedId: null,
+  modelId: null,
+  sectionKey: null,
   persistKey: null,
   autoSelect: 'standard-first',
 })
@@ -73,14 +80,18 @@ const emit = defineEmits<{
 // Whether we are in data-driven items mode
 const useItemsMode = computed(() => (props.items?.length ?? 0) > 0)
 
+// Whether store synchronization is active
+const useStoreSync = computed(() => !!props.modelId && !!props.sectionKey)
+
+// Central selection store (used only when useStoreSync)
+const sel = useConfiguratorSelection()
+
 // Build cells depending on mode
 const cells = computed(() => {
   if (useItemsMode.value) {
     const arr = props.items ?? []
     return arr.map((it: Record<string, unknown>) => {
-      const id = it?.[props.idField as string] as string | number | undefined
-
-      // Resolve image path
+      const id = it?.[props.idField as string]
       const img = props.imageBasePath + '/' + id + '.webp'
 
       // Resolve label parts
@@ -116,13 +127,45 @@ const selectedIndex = computed(() => {
 })
 
 // Optional persistence for items mode (client-only usage recommended)
-const persistedSelected = computed(() => props.persistKey ? useState<string | null>(props.persistKey, () => null) : null)
-const initDone = computed(() => props.persistKey ? useState<boolean>(`${props.persistKey}:init`, () => false) : null)
+const persistedSelected = computed(() => (useStoreSync.value ? null : (props.persistKey ? useState<string | null>(props.persistKey, () => null) : null)))
+const initDone = computed(() => (useStoreSync.value ? null : (props.persistKey ? useState<boolean>(`${props.persistKey}:init`, () => false) : null)))
+
+// Store-selected id view (single-select) when store sync active
+const storeSelectedId = computed<string | null>(() => {
+  if (!useStoreSync.value || !props.modelId || !props.sectionKey) return null
+  const ids = sel.getSectionSelection(props.modelId, props.sectionKey)
+  return ids.length ? ids[0] : null
+})
 
 // Client-only initialization to avoid SSR hydration mismatches
 onMounted(() => {
+  // When store sync is enabled, keep v-model and store in sync (client-only to avoid SSR hydration issues)
+  if (useItemsMode.value && useStoreSync.value && props.modelId && props.sectionKey) {
+    // Store -> v-model (seed immediately so the grid reflects persisted selection)
+    watch(storeSelectedId, (val) => {
+      const vm = (props.selectedId === '' ? null : props.selectedId)
+      if ((vm ?? null) !== (val ?? null)) {
+        emit('update:selectedId', val)
+      }
+    }, {immediate: true})
+
+    // v-model -> store (ignore transient clears, treat '' as null)
+    watch(() => props.selectedId, (val) => {
+      const cleaned: string | null = (val === '' ? null : (val as string | null))
+      const current: string | null = storeSelectedId.value
+      if (cleaned == null && current != null) {
+        // Prevent losing selection due to transient clears (e.g., hydration)
+        if ((props.selectedId ?? null) !== current) emit('update:selectedId', current)
+        return
+      }
+      if (current !== cleaned) {
+        sel.setSingleSelected(props.modelId as string, props.sectionKey as string, cleaned)
+      }
+    })
+  }
+
   // Seed from persisted state into v-model if empty
-  if (useItemsMode.value && props.persistKey && persistedSelected.value) {
+  if (useItemsMode.value && !useStoreSync.value && props.persistKey && persistedSelected.value) {
     const current = (props.selectedId === '' ? null : props.selectedId)
     const persisted = persistedSelected.value.value
     if (current == null && persisted != null) {
@@ -136,12 +179,12 @@ onMounted(() => {
     const list = arr ?? []
     if (list.length === 0) return
 
-    if (props.persistKey && initDone.value && initDone.value.value) return
+    if (!useStoreSync.value && props.persistKey && initDone.value && initDone.value.value) return
 
     const hasVm = props.selectedId != null && props.selectedId !== ''
     if (hasVm) {
       // persist current selection
-      if (props.persistKey && persistedSelected.value) {
+      if (!useStoreSync.value && props.persistKey && persistedSelected.value) {
         persistedSelected.value.value = props.selectedId as string | null
         if (initDone.value) initDone.value.value = true
       }
@@ -149,7 +192,7 @@ onMounted(() => {
     }
 
     if (props.autoSelect === 'none') {
-      if (props.persistKey && initDone.value) initDone.value.value = true
+      if (!useStoreSync.value && props.persistKey && initDone.value) initDone.value.value = true
       return
     }
 
@@ -165,18 +208,18 @@ onMounted(() => {
 
     if (pickId) {
       emit('update:selectedId', pickId)
-      if (props.persistKey && persistedSelected.value) {
+      if (!useStoreSync.value && props.persistKey && persistedSelected.value) {
         persistedSelected.value.value = pickId
       }
     }
 
-    if (props.persistKey && initDone.value) initDone.value.value = true
+    if (!useStoreSync.value && props.persistKey && initDone.value) initDone.value.value = true
   }, {immediate: true})
 
   // Persist changes to selectedId (client-only)
   watch(() => props.selectedId, (val) => {
     if (!useItemsMode.value) return
-    if (props.persistKey && persistedSelected.value) {
+    if (!useStoreSync.value && props.persistKey && persistedSelected.value) {
       const cleaned = (val === '' ? null : val)
       persistedSelected.value.value = cleaned ?? null
     }
@@ -191,6 +234,9 @@ function onClick(idx: number) {
   if (useItemsMode.value) {
     // Update selectedId via v-model and still emit select for backwards-compat consumers
     const id = (cell as unknown as { id?: string }).id ?? null
+    if (useStoreSync.value && props.modelId && props.sectionKey) {
+      sel.setSingleSelected(props.modelId as string, props.sectionKey as string, id as string | null)
+    }
     emit('update:selectedId', id)
   }
   emit('select', idx)

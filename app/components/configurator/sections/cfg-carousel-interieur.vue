@@ -12,6 +12,7 @@
               v-else
               v-model:selected-id="selectedInterieurId"
               :items="objects"
+              :model-id="modelId"
               :persist-key="null"
               auto-select="none"
               id-field="interieurId"
@@ -19,6 +20,7 @@
               is-standard-field="isStandard"
               name-field="interieurName"
               price-display-field="priceDisplay"
+              section-key="interieur"
           />
         </div>
       </cfg-card>
@@ -75,21 +77,7 @@ const selectedInterieurPriceDisplay = computed(() => {
   return o.priceDisplay || (o.isStandard ? 'Serie' : '')
 })
 
-// v-model → store bridge (treat '' as null; ignore transient clears)
-watch(selectedInterieurId, (val) => {
-  const cleaned: string | null = val === '' ? null : val
-  const current: string | null = storeSelectedInterieurId.value
-  if (cleaned == null && current != null) {
-    if (selectedInterieurId.value !== current) selectedInterieurId.value = current
-    return
-  }
-  if (current !== cleaned) sel.setSingleSelected(props.modelId, 'interieur', cleaned)
-})
-
-// store → v-model (seed immediately on mount so grid shows persisted selection)
-watch(storeSelectedInterieurId, (val) => {
-  if ((selectedInterieurId.value ?? null) !== (val ?? null)) selectedInterieurId.value = val
-}, {immediate: true})
+// Store bridging moved into CfgCardBodyImageGrid via modelId/sectionKey
 
 // Default selection: choose standard interieur after mount to avoid hydration issues
 onMounted(() => {
