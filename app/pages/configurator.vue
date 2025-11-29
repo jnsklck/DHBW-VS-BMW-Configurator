@@ -4,7 +4,9 @@
     <!-- Moved header inside the page to avoid layout-induced scrolling -->
     <cfg-header class="shrink-0"/>
 
-    <main class="flex-1 h-0 w-full flex flex-row overflow-hidden">
+    <main class="relative flex-1 h-0 w-full flex flex-row overflow-hidden">
+      <!-- Background image spanning entire configurator width (behind sidebar too) -->
+      <cfg-background-image :active-section-key="activeSectionKey" :model-id="modelId"/>
       <!-- Left main configuration area -->
       <section class="flex-1 h-full overflow-hidden p-6 flex flex-col">
         <!-- Top tabs / controls -->
@@ -26,6 +28,7 @@ import {computed, ref} from 'vue'
 import CfgSidescroller from "~/components/configurator/cfg-sidescroller.vue";
 import CfgTabSlider from "~/components/configurator/cfg-tab-slider.vue";
 import CfgHeader from "~/components/configurator/cfg-header.vue";
+import CfgBackgroundImage from "~/components/configurator/cfg-background-image.vue";
 
 definePageMeta({
   layout: 'configurator-layout'
@@ -34,6 +37,21 @@ definePageMeta({
 const modelId = computed(() => (useRoute().query.model as string) || '')
 
 const selectedCarousel = ref(0)
+
+// Keep section keys in sync with cfg-sidescroller labels order
+const sectionKeys = [
+  'engine',
+  'color',
+  'rims',
+  'interieur',
+  'packages',
+  'assistance',
+  'accessories',
+  'services',
+  'overview',
+]
+
+const activeSectionKey = computed(() => sectionKeys[selectedCarousel.value] || 'engine')
 
 
 </script>

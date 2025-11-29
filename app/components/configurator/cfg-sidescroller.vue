@@ -1,7 +1,7 @@
 <template>
   <div
       ref="sidescroller"
-      class="h-full w-full relative bg-BMWgrey"
+      class="h-full w-full relative"
       tabindex="0"
       @wheel.prevent="onWheel"
       @keydown.up.prevent="goPrev"
