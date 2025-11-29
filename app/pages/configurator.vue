@@ -31,8 +31,7 @@ definePageMeta({
   layout: 'configurator-layout'
 })
 
-const route = useRoute()
-const modelId = computed(() => (route.query.model as string) || '')
+const modelId = computed(() => (useRoute().query.model as string) || '')
 
 const selectedCarousel = ref(0)
 
