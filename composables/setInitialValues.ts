@@ -14,21 +14,20 @@ interface Rim {
     price?: number
 }
 
-// Idempotent initializer for configurator defaults
 export async function setInitialValues(modelId: string) {
-    if (!modelId) return
-
     const sel = useConfiguratorSelection()
-    const booted = useState<Set<string>>('cfg:booted', () => new Set())
-    if (booted.value.has(modelId)) return
-
     const hasColor = sel.getSectionSelection(modelId, 'color').length > 0
     const hasRims = sel.getSectionSelection(modelId, 'rims').length > 0
 
-    if (hasColor && hasRims) {
-        booted.value.add(modelId)
+    const alreadySetModels = useState<Set<string>>('cfg:alreadySetModels', () => new Set())
+
+    if (!modelId || alreadySetModels.value.has(modelId)) {
+        return
+    } else if (hasColor && hasRims) {
+        alreadySetModels.value.add(modelId)
         return
     }
+
 
     const [colorsRes, rimsRes] = await Promise.allSettled([
         $fetch<Color[]>('/api/configurator/colorByModel', {params: {modelId}}),
@@ -36,23 +35,21 @@ export async function setInitialValues(modelId: string) {
     ])
 
     if (!hasColor && colorsRes.status === 'fulfilled') {
-        const arr = colorsRes.value || []
-        const std = arr.find(c => c.isStandard) ?? arr[0]
+        const std = colorsRes.value.find(c => c.isStandard) ?? colorsRes.value[0]
         if (std) {
             sel.setSingleSelected(modelId, 'color', std.colorId)
             // Optional: register prices for totals
-            sel.registerSectionPrices(modelId, 'color', arr.map(c => ({id: c.colorId, price: c.price})))
+            sel.registerSectionPrices(modelId, 'color', colorsRes.value.map(c => ({id: c.colorId, price: c.price})))
         }
     }
 
     if (!hasRims && rimsRes.status === 'fulfilled') {
-        const arr = rimsRes.value || []
-        const std = arr.find(r => r.isStandard) ?? arr[0]
+        const std = rimsRes.value.find(r => r.isStandard) ?? rimsRes.value[0]
         if (std) {
             sel.setSingleSelected(modelId, 'rims', std.rimId)
-            sel.registerSectionPrices(modelId, 'rims', arr.map(r => ({id: r.rimId, price: r.price})))
+            sel.registerSectionPrices(modelId, 'rims', rimsRes.value.map(r => ({id: r.rimId, price: r.price})))
         }
     }
 
-    booted.value.add(modelId)
+    alreadySetModels.value.add(modelId)
 }

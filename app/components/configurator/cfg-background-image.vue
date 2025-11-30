@@ -59,7 +59,6 @@ const fileName = computed(() => {
 const currentImg = computed(() => {
   console.log(props.modelId, selectedColorId.value, selectedRimId.value)
   if (!props.modelId || !selectedColorId.value || !selectedRimId.value) return ''
-  console.log('Success')
   return `/img/cfg-background/${props.modelId}/${selectedColorId.value}/${selectedRimId.value}/${fileName.value}.webp`
 })
 
