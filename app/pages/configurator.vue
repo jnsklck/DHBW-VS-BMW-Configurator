@@ -24,11 +24,13 @@
 </template>
 
 <script lang="ts" setup>
-import {computed, ref} from 'vue'
+import {computed, onMounted, ref, watch} from 'vue'
 import CfgSidescroller from "~/components/configurator/cfg-sidescroller.vue";
 import CfgTabSlider from "~/components/configurator/cfg-tab-slider.vue";
 import CfgHeader from "~/components/configurator/cfg-header.vue";
 import CfgBackgroundImage from "~/components/configurator/cfg-background-image.vue";
+// Use a stable relative path to avoid IDE/TS alias resolution issues
+import {setInitialValues} from '~~/composables/setInitialValues'
 
 definePageMeta({
   layout: 'configurator-layout'
@@ -52,6 +54,12 @@ const sectionKeys = [
 ]
 
 const activeSectionKey = computed(() => sectionKeys[selectedCarousel.value] || 'engine')
+
+onMounted(() => {
+  watch(modelId, id => {
+    if (id) setInitialValues(id)
+  }, {immediate: true})
+})
 
 
 </script>
