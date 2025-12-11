@@ -95,3 +95,9 @@
     color: #ffffff;
     transition: color 0.3s ease;
 }
+
+.error-font {
+    font-family: var(--font-BMW), sans-serif;
+    color: var(--color-BMWblack);
+    font-weight: 700;
+}

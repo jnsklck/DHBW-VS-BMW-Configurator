@@ -35,16 +35,3 @@ definePageMeta({
 })
 
 </script>
-
-<style scoped>
-.error-font {
-  font-family: var(--font-BMW), sans-serif;
-  color: var(--color-BMWblack);
-  font-weight: 700;
-}
-
-.button-font {
-  font-family: var(--font-BMW), sans-serif;
-  font-weight: 700;
-}
-</style>
