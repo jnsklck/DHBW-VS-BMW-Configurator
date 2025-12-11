@@ -39,7 +39,6 @@ const modelId = computed(() => (useRoute().query.model as string) || '')
 
 const selectedCarousel = ref(0)
 
-// Keep section keys in sync with cfg-sidescroller labels order
 const sectionKeys = [
   'engine',
   'color',

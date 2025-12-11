@@ -15,10 +15,7 @@
             src="https://www.youtube.com/embed/D7aVxrTejlU?autoplay=1&mute=1&loop=1&controls=0&playlist=D7aVxrTejlU"
             title="Background video"/>
       </client-only>
-      <!-- Blockiert alle Interaktionen mit dem Video -->
       <div class="yt-blocker"/>
-      <!-- Optional: dunkler Overlay für visuellen Effekt -->
-      <div class="yt-overlay"/>
     </div>
   </div>
 </template>
@@ -58,21 +55,11 @@
   height: 100%;
 }
 
-/* Unsichtbarer Blocker über dem iframe - verhindert Hover/Click */
 .yt-blocker {
   position: absolute;
   inset: 0;
   z-index: 2; /* über dem iframe */
   pointer-events: auto; /* fängt alle Klicks/Hover ab */
   background: transparent;
-}
-
-/* Optionaler visueller Overlay (dahinter) */
-.yt-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1; /* unter dem Blocker, über dem iframe */
-  background: rgba(0, 0, 0, 0.25);
-  pointer-events: none; /* lässt Interaktionen durch */
 }
 </style>

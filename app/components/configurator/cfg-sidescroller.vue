@@ -7,13 +7,11 @@
       @keydown.up.prevent="goPrev"
       @keydown.down.prevent="goNext"
   >
-    <!-- Single active carousel viewport -->
     <div class="h-full w-full overflow-hidden flex p-11 justify-center">
       <!-- Only render the active carousel; pass model identification down -->
       <component :is="activeCarousel.component" :key="activeCarousel.key" :model-id="props.modelId"/>
     </div>
 
-    <!-- Optional index indicator (small dots) -->
     <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 select-none">
       <span
           v-for="(c, i) in carousels"
@@ -28,7 +26,7 @@
 
 <script lang="ts" setup>
 import type {Component} from 'vue'
-import {computed, h, onBeforeUnmount, onMounted, ref} from 'vue'
+import {computed, h, onMounted, ref} from 'vue'
 import CfgCarousel from '~/components/configurator/cfg-carousel.vue'
 import CfgCarouselEngine from '~/components/configurator/sections/cfg-carousel-engine.vue'
 import CfgCarouselExteriorColors from '~/components/configurator/sections/cfg-carousel-exterior-colors.vue'
@@ -40,15 +38,6 @@ import CfgCarouselAccessories from "~/components/configurator/sections/cfg-carou
 import CfgCarouselServices from "~/components/configurator/sections/cfg-carousel-services.vue";
 import CfgOverview from '~/components/configurator/sections/cfg-overview.vue'
 
-function normalizeLabel(label: string) {
-  return label
-      .toString()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .trim()
-}
-
 const makeCarousel = (label: string) => {
   return {
     name: `CfgCarouselWrap${label}`,
@@ -56,8 +45,8 @@ const makeCarousel = (label: string) => {
       modelId: {type: String, default: ''},
     },
     render(this: { modelId: string }) {
-      const key = normalizeLabel(label)
-      // Map normalized section key to a concrete component
+      const key = label
+
       const componentMap: Record<string, Component> = {
         engine: CfgCarouselEngine,
         color: CfgCarouselExteriorColors,
@@ -71,7 +60,6 @@ const makeCarousel = (label: string) => {
       }
       const Target: Component = componentMap[key] || CfgCarousel
 
-      // Props differ: section components fetch on their own; generic carousel still uses sectionLabel
       const baseProps: Record<string, unknown> = {modelId: this.modelId}
       const genericProps: Record<string, unknown> = {
         ...baseProps,
@@ -113,7 +101,6 @@ const labels = [
 type CarouselDef = { key: string; component: Component }
 const carousels = labels.map<CarouselDef>(label => ({key: label, component: makeCarousel(label)}))
 
-// v-model:activeIndex support + model identification to pass into carousels
 const props = defineProps<{ activeIndex?: number; modelId?: string }>()
 const emit = defineEmits<{ (e: 'update:activeIndex', value: number): void }>()
 
@@ -133,12 +120,10 @@ const syncedActiveIndex = computed<number>({
 
 const activeCarousel = computed(() => carousels[syncedActiveIndex.value])
 
-// Wheel handling with a short cooldown to prevent accidental multi-steps
 let wheelCooldown = false
 const wheelCooldownMs = 350
 
 function onWheel(e: WheelEvent) {
-  // Prevent page scroll and only switch once per cooldown interval
   e.preventDefault()
   if (wheelCooldown) return
   wheelCooldown = true
@@ -160,7 +145,6 @@ function goPrev() {
   syncedActiveIndex.value = clamp(syncedActiveIndex.value - 1, 0, carousels.length - 1)
 }
 
-// Keyboard focus management to ensure the sidescroller captures arrow keys
 const sidescroller = ref<HTMLElement | null>(null)
 
 function focusScrollerSoon() {
@@ -169,30 +153,10 @@ function focusScrollerSoon() {
 
 onMounted(() => {
   focusScrollerSoon()
-  // Basic touch support (vertical swipe)
-  let touchStartY = 0
-  const onTouchStart = (ev: TouchEvent) => {
-    touchStartY = ev.touches[0]?.clientY ?? 0
-  }
-  const onTouchEnd = (ev: TouchEvent) => {
-    const endY = ev.changedTouches[0]?.clientY ?? 0
-    const delta = touchStartY - endY
-    if (Math.abs(delta) < 30) return
-    if (delta > 0) goNext()
-    else goPrev()
-  }
-  sidescroller.value?.addEventListener('touchstart', onTouchStart, {passive: true})
-  sidescroller.value?.addEventListener('touchend', onTouchEnd, {passive: true})
-
-  onBeforeUnmount(() => {
-    sidescroller.value?.removeEventListener('touchstart', onTouchStart)
-    sidescroller.value?.removeEventListener('touchend', onTouchEnd)
-  })
 })
 </script>
 
 <style scoped>
-/* Ensure the sidescroller itself does not create a scrollbar */
 :host, div[tabindex="0"] {
   overscroll-behavior: contain;
 }
