@@ -12,7 +12,6 @@
         arrows
         class="mx-auto max-w-lg"
     >
-      <!-- Each slide contains a cfg-card. All cards share the same body content via the default slot. -->
       <cfg-card
           :key="item"
           :button-link="buttonLink"

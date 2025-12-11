@@ -40,9 +40,6 @@ import CfgCarouselAccessories from "~/components/configurator/sections/cfg-carou
 import CfgCarouselServices from "~/components/configurator/sections/cfg-carousel-services.vue";
 import CfgOverview from '~/components/configurator/sections/cfg-overview.vue'
 
-// For each section label, create a wrapper component that renders our cfg-carousel.
-// We pass the "modelId" prop through so the carousel knows which model it's configuring
-// and can perform model-specific API requests internally.
 function normalizeLabel(label: string) {
   return label
       .toString()

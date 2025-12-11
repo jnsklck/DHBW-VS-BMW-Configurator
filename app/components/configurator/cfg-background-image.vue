@@ -1,5 +1,4 @@
 <template>
-  <!-- Full-bleed background image that sits behind the entire configurator -->
   <div class="absolute inset-0 -z-10 pointer-events-none select-none">
     <img
         v-if="currentImg"
