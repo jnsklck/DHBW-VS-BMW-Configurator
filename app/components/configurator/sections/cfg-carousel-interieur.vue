@@ -42,7 +42,6 @@ interface Interieur {
 
 const props = defineProps<{ modelId: string }>()
 
-// Parent can bind via v-model:selectedInterieurId
 const selectedInterieurId = defineModel<string | null>('selectedInterieurId', {default: null})
 
 const {data, pending, error} = await useFetch<Interieur[]>(
@@ -55,16 +54,14 @@ const {data, pending, error} = await useFetch<Interieur[]>(
 
 const objects = computed(() => data.value ?? [])
 
-// Global store
+// Read and Write Selected from central store
 const sel = useConfiguratorSelection()
 
-// Store-derived selected interieur id (single-select section)
 const storeSelectedInterieurId = computed<string | null>(() => {
   const ids = sel.getSectionSelection(props.modelId, 'interieur')
   return ids.length ? ids[0] : null
 })
 
-// Currently selected interieur, derived from store
 const selectedInterieur = computed(() => objects.value.find(o => o.interieurId === storeSelectedInterieurId.value) || null)
 const selectedInterieurName = computed(() => selectedInterieur.value?.interieurName ?? '')
 const selectedInterieurPriceDisplay = computed(() => {
@@ -73,12 +70,12 @@ const selectedInterieurPriceDisplay = computed(() => {
   return o.priceDisplay || (o.isStandard ? 'Serie' : '')
 })
 
-// Bridge: store → v-model (seed immediately so selection persists across navigation)
+
 watch(storeSelectedInterieurId, (val) => {
   if ((selectedInterieurId.value ?? null) !== (val ?? null)) selectedInterieurId.value = val
 }, {immediate: true})
 
-// Bridge: v-model → store (treat '' as null; ignore transient clears)
+
 watch(selectedInterieurId, (val) => {
   const cleaned: string | null = val === '' ? null : val
   const current: string | null = storeSelectedInterieurId.value
@@ -89,7 +86,7 @@ watch(selectedInterieurId, (val) => {
   if (current !== cleaned) sel.setSingleSelected(props.modelId, 'interieur', cleaned)
 })
 
-// Default selection: choose standard interieur after mount to avoid hydration issues
+
 onMounted(() => {
   watch(objects, (arr) => {
     if (!arr || arr.length === 0) return

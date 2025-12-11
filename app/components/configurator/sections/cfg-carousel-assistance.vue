@@ -30,7 +30,7 @@
 
   <!-- Loading / Error states -->
   <div v-if="pendingOpts" class="text-sm text-gray-500">Lade Assistenzsysteme…</div>
-  <div v-else-if="errorOpts" class="text-sm text-red-600">{{ errorOpts.message || 'Fehler beim Laden' }}</div>
+  <div v-else-if="errorOpts" class="text-sm text-red-600">Fehler beim Laden</div>
 </template>
 
 <script lang="ts" setup>
@@ -48,10 +48,8 @@ interface DriverAssistOption {
   isDriverAssistance?: boolean
 }
 
-// Accept modelId to register prices and sync selection with global store
 const props = defineProps<{ modelId: string }>()
 
-// Fetch only the driver assistance options
 const {data: optionsData, pending: pendingOpts, error: errorOpts} = await useFetch<DriverAssistOption[]>(
     '/api/configurator/driverAssistanceOptions',
     {key: 'driver-assistance:all'}
@@ -59,18 +57,8 @@ const {data: optionsData, pending: pendingOpts, error: errorOpts} = await useFet
 
 const options = computed(() => optionsData.value ?? [])
 
-// Global selection/price store
+// Read and Write Selected from central store
 const sel = useConfiguratorSelection()
-
-// Register assistance prices for total price calculation
-watch(options, (arr) => {
-  const entries = (arr || []).map(o => ({id: o.optionId, price: o.price}))
-  sel.registerSectionPrices(props.modelId, 'assistance', entries)
-}, {immediate: true})
-
-function isLocked(id: string): boolean {
-  return sel.isAssistanceIncluded(props.modelId, id)
-}
 
 function isSelected(id: string): boolean {
   return sel.getSectionSelection(props.modelId, 'assistance').includes(id)
@@ -80,6 +68,16 @@ function onToggle(id: string, checked: boolean) {
   if (isLocked(id)) return
   sel.setSelected(props.modelId, 'assistance', id, checked)
 }
+
+function isLocked(id: string): boolean {
+  return sel.isAssistanceIncluded(props.modelId, id)
+}
+
+// Add to total price
+watch(options, (arr) => {
+  const entries = (arr || []).map(o => ({id: o.optionId, price: o.price}))
+  sel.registerSectionPrices(props.modelId, 'assistance', entries)
+}, {immediate: true})
 </script>
 
 <style scoped></style>

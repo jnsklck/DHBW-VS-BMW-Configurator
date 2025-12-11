@@ -90,15 +90,11 @@ function onCardChecked(engineId: string, isChecked: boolean) {
   }
 }
 
-// Bridge: whenever the component v-model changes, update the global store
 watch(selectedEngineId, (val) => {
-  // Treat empty string as null
+
   const cleanedVal: string | null = (val === '' ? null : val)
   const storeVal: string | null = sel.selectedEngineId.value[props.modelId] ?? null
 
-  // If parent/component emits a transient "no selection" (null or ''),
-  // but the store already has a valid selection, ignore the clear event
-  // and push the store value back to keep the default selection.
   if (cleanedVal == null && storeVal != null) {
     if (selectedEngineId.value !== storeVal) {
       selectedEngineId.value = storeVal
@@ -106,22 +102,18 @@ watch(selectedEngineId, (val) => {
     return
   }
 
-  // Otherwise, propagate differences to the store
   if (storeVal !== cleanedVal) {
     const eng: EngineData | null = (engines.value.find(e => e.engineId === cleanedVal) as EngineData) || null
     sel.setSelectedEngine(props.modelId, eng)
   }
 })
 
-// Bridge: whenever the global store changes (from elsewhere), update the component v-model
 watch(storeSelectedEngineId, (val) => {
   if ((selectedEngineId.value ?? null) !== (val ?? null)) {
     selectedEngineId.value = val
   }
 })
 
-// Initial selection: select the standard engine if nothing selected yet
-// Run this only after mount to avoid SSR/client hydration mismatches and flicker
 onMounted(() => {
   watch(engines, (arr) => {
     if (!arr || arr.length === 0) return
@@ -139,13 +131,13 @@ onMounted(() => {
   }, {immediate: true})
 })
 
-// Register engine prices for total price calculation
+// Add to total price
 watch(engines, (arr) => {
   const entries = (arr || []).map(e => ({id: e.engineId, price: e.price}))
   sel.registerSectionPrices(props.modelId, 'engine', entries)
 }, {immediate: true})
 
-// Fallbacks for missing info
+// Formaters
 function formatPower(val?: number | null) {
   if (val === undefined || val === null) return '—'
   return `${val} kW`
@@ -172,7 +164,7 @@ function formatTimeTo100(val?: number | string | null) {
   return `${n.toFixed(1).replace('.', ',')} s`
 }
 
-// Adjust text/icon based on fuel type
+// Set main label and value based on engine type
 function setMainLabel(i: Engine) {
   if (i.electricRangeKm !== null) return 'Elektrische Reichweite (WLTP)'
   return i.fuelType || ''

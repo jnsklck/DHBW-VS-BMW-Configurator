@@ -56,16 +56,14 @@ const {data, pending, error} = await useFetch<Rim[]>(
 
 const objects = computed(() => data.value ?? [])
 
-// Global store
+// Read and Write Selected from central store
 const sel = useConfiguratorSelection()
 
-// Store-derived selected rim id (single-select section)
 const storeSelectedRimId = computed<string | null>(() => {
   const ids = sel.getSectionSelection(props.modelId, 'rims')
   return ids.length ? ids[0] : null
 })
 
-// Currently selected rim (object) and its name, derived from store
 const selectedRim = computed(() => objects.value.find(o => o.rimId === storeSelectedRimId.value) || null)
 const selectedRimName = computed(() => selectedRim.value?.rimName ?? '')
 const selectedRimsPriceDisplay = computed(() => {
@@ -74,12 +72,13 @@ const selectedRimsPriceDisplay = computed(() => {
   return o.priceDisplay || (o.isStandard ? 'Serie' : '')
 })
 
-// Bridge: store → v-model (seed immediately so selection persists across navigation)
+
+
 watch(storeSelectedRimId, (val) => {
   if ((selectedRimId.value ?? null) !== (val ?? null)) selectedRimId.value = val
 }, {immediate: true})
 
-// Bridge: v-model → store (treat '' as null; ignore transient clears)
+
 watch(selectedRimId, (val) => {
   const cleaned: string | null = val === '' ? null : val
   const current: string | null = storeSelectedRimId.value
@@ -90,7 +89,7 @@ watch(selectedRimId, (val) => {
   if (current !== cleaned) sel.setSingleSelected(props.modelId, 'rims', cleaned)
 })
 
-// Default selection after mount to avoid hydration issues
+
 onMounted(() => {
   watch(objects, (arr) => {
     if (!arr || arr.length === 0) return

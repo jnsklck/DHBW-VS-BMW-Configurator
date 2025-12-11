@@ -56,16 +56,14 @@ const {data, pending, error} = await useFetch<Color[]>(
 
 const colors = computed(() => data.value ?? [])
 
-// Global selection store
+// Read and Write Selected from central store
 const sel = useConfiguratorSelection()
 
-// Store-derived selected color id (single-select section)
 const storeSelectedColorId = computed<string | null>(() => {
   const ids = sel.getSectionSelection(props.modelId, 'color')
   return ids.length ? ids[0] : null
 })
 
-// Currently selected color (object) and its name, derived from store selection to avoid races
 const selectedColor = computed(() => colors.value.find(c => c.colorId === storeSelectedColorId.value) || null)
 const selectedColorName = computed(() => selectedColor.value?.colorName ?? '')
 const selectedColorPriceDisplay = computed(() => {
@@ -74,12 +72,10 @@ const selectedColorPriceDisplay = computed(() => {
   return c.priceDisplay || (c.isStandard ? 'Serie' : '')
 })
 
-// Bridge: store → v-model (seed immediately so selection persists across navigation)
 watch(storeSelectedColorId, (val) => {
   if ((selectedColorId.value ?? null) !== (val ?? null)) selectedColorId.value = val
 }, {immediate: true})
 
-// Bridge: v-model → store (treat '' as null; ignore transient clears)
 watch(selectedColorId, (val) => {
   const cleaned: string | null = val === '' ? null : val
   const current: string | null = storeSelectedColorId.value
@@ -90,7 +86,6 @@ watch(selectedColorId, (val) => {
   if (current !== cleaned) sel.setSingleSelected(props.modelId, 'color', cleaned)
 })
 
-// Default selection: choose standard color after mount to avoid SSR hydration issues
 onMounted(() => {
   watch(colors, (arr) => {
     if (!arr || arr.length === 0) return

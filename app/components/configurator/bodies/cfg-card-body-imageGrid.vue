@@ -51,7 +51,6 @@ const emit = defineEmits<{
   (e: 'update:selectedId', val: string | null): void
 }>()
 
-// Whether we are in data-driven items mode
 const useItemsMode = computed(() => (props.items?.length ?? 0) > 0)
 
 // Build cells depending on mode
@@ -81,10 +80,6 @@ const selectedIndex = computed(() => {
   const idx = cells.value.findIndex(c => (c as unknown as { id?: string }).id === props.selectedId)
   return idx
 })
-
-// No store sync, no persistence, no auto-select: keep the grid stateless
-
-// (no-op on server) persistence handled inside onMounted above
 
 function onClick(idx: number) {
   const cell = cells.value[idx]

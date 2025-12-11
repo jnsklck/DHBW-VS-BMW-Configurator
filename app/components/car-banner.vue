@@ -49,7 +49,7 @@ function bannerImgAltText(m: Model): string {
 }
 
 function bannerImgSrc(m: Model): string {
-  return m.bannerImage ? `/img/${m.bannerImage}` : '/img/ix3-banner.webp'
+  return `/img/banners/${m.modelId}-banner.webp`
 }
 
 defineEmits<{

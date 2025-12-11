@@ -9,7 +9,7 @@
           <NuxtImg
               v-slot="{ src, isLoaded, imgAttrs }"
               :custom="true"
-              alt="image"
+              alt="Available Models"
               height="80"
               src="/img/Neuwagen.png"
               width="80"
@@ -44,7 +44,7 @@
           <NuxtImg
               v-slot="{ src, isLoaded, imgAttrs }"
               :custom="true"
-              alt="image"
+              alt="Available Models"
               height="80"
               src="/img/Gebrauchtwagen.png"
               width="80"
@@ -79,7 +79,7 @@
           <NuxtImg
               v-slot="{ src, isLoaded, imgAttrs }"
               :custom="true"
-              alt="image"
+              alt="Configure Model"
               height="80"
               src="/img/Konfigurator.png"
               width="80"
@@ -114,7 +114,7 @@
           <NuxtImg
               v-slot="{ src, isLoaded, imgAttrs }"
               :custom="true"
-              alt="image"
+              alt="Model Recommendation"
               height="80"
               src="/img/Fahrzeugempfehlung.png"
               width="80"

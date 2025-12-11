@@ -45,7 +45,7 @@ const {data, pending, error} = await useFetch<ServiceItem[]>(
 
 const services = computed(() => data.value ?? [])
 
-// Centralize selection in the global store under the current model
+// Read and Write Selected from central store
 const sel = useConfiguratorSelection()
 
 function isSelected(id: string): boolean {

@@ -28,7 +28,6 @@ import CfgCard from '~/components/configurator/cfg-card.vue'
 import CfgCardBodyImageDescription from '~/components/configurator/bodies/cfg-card-body-imageDescription.vue'
 import {useConfiguratorSelection} from '~/composables/useConfiguratorSelection'
 
-// Accept modelId to register prices and sync selection with global store
 const props = defineProps<{ modelId: string }>()
 
 interface Accessory {
@@ -46,7 +45,7 @@ const {data, pending, error} = await useFetch<Accessory[]>(
 
 const accessories = computed(() => data.value ?? [])
 
-// Global selection/price store
+// Read and Write Selected from central store
 const sel = useConfiguratorSelection()
 
 function isSelected(id: string): boolean {
@@ -57,7 +56,7 @@ function onToggle(id: string, checked: boolean) {
   sel.setSelected(props.modelId, 'accessories', id, checked)
 }
 
-// Register accessories prices for total price calculation
+// Add to total price
 watch(accessories, (arr) => {
   const entries = (arr || []).map(a => ({id: a.accessoryId, price: a.price}))
   sel.registerSectionPrices(props.modelId, 'accessories', entries)

@@ -37,7 +37,7 @@ withDefaults(defineProps<{
   mainLabel: string
 
   leftValue: string
-  leftLabel?: string
+  leftLabel: string
 
   centerValue: string
   centerLabel?: string
