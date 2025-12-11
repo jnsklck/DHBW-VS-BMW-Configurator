@@ -42,9 +42,8 @@ defineProps({
   buttonLink: {type: String, default: ''},
 
   selectable: {type: Boolean, default: false},
-  // When true, the checkbox is disabled (used e.g. for options included via package)
+
   disabled: {type: Boolean, default: false},
-  // When true, visually dim the entire card (used together with disabled)
   dimmed: {type: Boolean, default: false},
 })
 </script>
