@@ -5,13 +5,11 @@
     <cfg-header class="shrink-0"/>
 
     <main class="relative flex-1 h-0 w-full flex flex-row overflow-hidden">
-      <!-- Background image spanning entire configurator width (behind sidebar too) -->
       <cfg-background-image :active-section-key="activeSectionKey" :model-id="modelId"/>
       <!-- Left main configuration area -->
       <section class="flex-1 h-full overflow-hidden p-6 flex flex-col">
         <!-- Top tabs / controls -->
         <cfg-tab-slider v-model="selectedCarousel"/>
-        <!-- Add your main configurator content below; keep overflow handling inside subsections if needed -->
       </section>
 
       <!-- Right sidescroller column -->

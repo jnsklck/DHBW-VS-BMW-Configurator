@@ -6,7 +6,7 @@
     <UCarousel
         v-slot="{ item }"
         :data-model="modelId"
-        :data-section="normalizedSection"
+        :data-section="props.sectionLabel"
         :items="items"
         :ui="{ item: 'basis-[70%]' }"
         arrows
