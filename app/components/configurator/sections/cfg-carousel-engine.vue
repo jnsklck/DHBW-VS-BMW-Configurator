@@ -1,13 +1,13 @@
 <template>
-  <CfgCarouselShell :item-basis-class="'basis-[80%]'" :items="engines" headline="Antrieb">
+  <CfgCarouselShell v-if="!pending && !error" :item-basis-class="'basis-[80%]'" :items="engines" headline="Antrieb">
     <template #item="{ item }">
       <cfg-card
-          :checked="storeSelectedEngineId === item.engineId"
+          :checked="isSelected(item.engineId)"
           :headline="item.engineName ?? '—'"
           :price="item.priceDisplay || ''"
           :selectable="true"
           button-text="Details anzeigen"
-          @update:checked="onCardChecked(item.engineId, $event)"
+          @update:checked="onToggle(item.engineId, $event)"
       >
         <CfgCardBodyTextRows
             :center-value="formatTopSpeed(item.topSpeedKph)"
@@ -22,8 +22,8 @@
     </template>
   </CfgCarouselShell>
 
-  <div v-if="pending" class="text-sm text-grey-400">Lade Antriebe…</div>
-  <div v-if="error" class="text-sm text-red-600">{{ error.message || 'Fehler beim Laden' }}</div>
+  <div v-if="pending" class="text-sm text-gray-400">Lade Antriebe…</div>
+  <div v-else-if="error" class="text-sm text-red-600">{{ error.message || 'Fehler beim Laden' }}</div>
 </template>
 
 <script lang="ts" setup>
@@ -61,75 +61,32 @@ const {data, pending, error} = await useFetch<Engine[]>(
 
 const engines = computed(() => data.value ?? [])
 
-// Expose selected engine id so parent can also bind via v-model:selectedEngineId
-const selectedEngineId = defineModel<string | null>('selectedEngineId', {default: null})
-
 // Central selection store
 const sel = useConfiguratorSelection()
 
-// Reactive view of the globally stored engine id for this model
-const storeSelectedEngineId = computed<string | null>(() => sel.selectedEngineId.value[props.modelId] ?? null)
+function isSelected(id: string): boolean {
+  return (sel.selectedEngineId.value[props.modelId] ?? null) === id
+}
 
-
-// Stores selected engine when changed by user
-function onCardChecked(engineId: string, isChecked: boolean) {
+function onToggle(engineId: string, isChecked: boolean) {
+  const current = sel.selectedEngineId.value[props.modelId] ?? null
   if (isChecked) {
     const eng: EngineData | null = (engines.value.find(e => e.engineId === engineId) as EngineData) || null
     sel.setSelectedEngine(props.modelId, eng)
-    // keep external v-model (if any) in sync
-    selectedEngineId.value = engineId
-  } else {
-    // Determine current effective selected id (ignore empty strings)
-    const effectiveSelectedId = (storeSelectedEngineId.value && storeSelectedEngineId.value !== ''
-        ? storeSelectedEngineId.value
-        : (selectedEngineId.value && selectedEngineId.value !== '' ? selectedEngineId.value : null))
-    if (effectiveSelectedId === engineId) {
-      sel.setSelectedEngine(props.modelId, null)
-      selectedEngineId.value = null
-    }
+  } else if (current === engineId) {
+    sel.setSelectedEngine(props.modelId, null)
   }
 }
 
-watch(selectedEngineId, (val) => {
-
-  const cleanedVal: string | null = (val === '' ? null : val)
-  const storeVal: string | null = sel.selectedEngineId.value[props.modelId] ?? null
-
-  if (cleanedVal == null && storeVal != null) {
-    if (selectedEngineId.value !== storeVal) {
-      selectedEngineId.value = storeVal
-    }
-    return
+watch(engines, (arr) => {
+  if (!arr || arr.length === 0) return
+  const hasSelection = !!(sel.selectedEngineId.value[props.modelId] ?? null)
+  if (hasSelection) return
+  const std = arr.find(e => e.isStandard)
+  if (std) {
+    sel.setSelectedEngine(props.modelId, std as unknown as EngineData)
   }
-
-  if (storeVal !== cleanedVal) {
-    const eng: EngineData | null = (engines.value.find(e => e.engineId === cleanedVal) as EngineData) || null
-    sel.setSelectedEngine(props.modelId, eng)
-  }
-})
-
-watch(storeSelectedEngineId, (val) => {
-  if ((selectedEngineId.value ?? null) !== (val ?? null)) {
-    selectedEngineId.value = val
-  }
-})
-
-onMounted(() => {
-  watch(engines, (arr) => {
-    if (!arr || arr.length === 0) return
-    // If a selection already exists globally or via parent v-model, do nothing
-    // Treat empty string as "no selection"
-    const hasStoreSelection = !!(storeSelectedEngineId.value && storeSelectedEngineId.value !== '')
-    const hasVmSelection = !!(selectedEngineId.value && selectedEngineId.value !== '')
-    if (hasStoreSelection || hasVmSelection) return
-
-    const std = arr.find(e => e.isStandard)
-    if (std) {
-      sel.setSelectedEngine(props.modelId, std as unknown as EngineData)
-      selectedEngineId.value = std.engineId
-    }
-  }, {immediate: true})
-})
+}, {immediate: true})
 
 // Add to total price
 watch(engines, (arr) => {
@@ -166,7 +123,7 @@ function formatTimeTo100(val?: number | string | null) {
 
 // Set main label and value based on engine type
 function setMainLabel(i: Engine) {
-  if (i.electricRangeKm !== null) return 'Elektrische Reichweite (WLTP)'
+  if (i.electricRangeKm != null) return 'Elektrische Reichweite (WLTP)'
   return i.fuelType || ''
 }
 

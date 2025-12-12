@@ -28,7 +28,6 @@ import CfgCard from '~/components/configurator/cfg-card.vue'
 import CfgCardBodyImageDescription from '~/components/configurator/bodies/cfg-card-body-imageDescription.vue'
 import {useConfiguratorSelection} from '~/composables/useConfiguratorSelection'
 
-// Accept modelId for consistency with sidescroller; if omitted, fall back to route
 const props = defineProps<{ modelId: string }>()
 
 interface ServiceItem {

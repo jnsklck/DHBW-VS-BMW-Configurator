@@ -1,13 +1,13 @@
 <template>
-  <CfgCarouselShell :item-basis-class="'basis-[85%]'" :items="packages" headline="Pakete">
+  <CfgCarouselShell v-if="!pending && !error" :item-basis-class="'basis-[85%]'" :items="packages" headline="Pakete">
     <template #item="{ item }">
       <cfg-card
-          :checked="storeSelectedPackageId === item.packageId"
+          :checked="isSelected(item.packageId)"
           :headline="item.packageName"
           :price="item.priceDisplay || ''"
           :selectable="true"
           button-text="Details anzeigen"
-          @update:checked="onCardChecked(item.packageId, $event)"
+          @update:checked="onToggle(item.packageId, $event)"
       >
         <div class="space-y-3">
           <CfgCardBodyImageDescription
@@ -28,8 +28,8 @@
     </template>
   </CfgCarouselShell>
 
-  <div v-if="pending" class="text-sm text-grey-400">Lade Pakete…</div>
-  <div v-if="error" class="text-sm text-red-600">{{ error.message || 'Fehler beim Laden' }}</div>
+  <div v-if="pending" class="text-sm text-gray-500">Lade Pakete…</div>
+  <div v-else-if="error" class="text-sm text-red-600">{{ error.message || 'Fehler beim Laden' }}</div>
 </template>
 
 <script lang="ts" setup>
@@ -55,10 +55,8 @@ interface EquipPackage {
   options: PackageOption[]
 }
 
-// Accept modelId so we can register prices and sync selection to the global store
 const props = defineProps<{ modelId: string }>()
 
-// Packages are the same for all models per requirement; no modelId needed for fetch
 const {data, pending, error} = await useFetch<EquipPackage[]>(
     '/api/configurator/packages',
     {key: 'packages:all'}
@@ -68,8 +66,6 @@ const packages = computed(() => data.value ?? [])
 
 // Read and Write Selected from central store
 const sel = useConfiguratorSelection()
-
-const selectedPackageId = defineModel<string | null>('selectedPackageId', {default: null})
 
 const storeSelectedPackageId = computed<string | null>(() => {
   const ids = sel.getSectionSelection(props.modelId, 'packages')
@@ -81,40 +77,25 @@ watch(packages, (arr) => {
   sel.registerSectionPrices(props.modelId, 'packages', entries)
 }, {immediate: true})
 
-
-
-watch(selectedPackageId, (val) => {
-  const cleaned: string | null = val === '' ? null : val
-  const current: string | null = storeSelectedPackageId.value
-  if (cleaned == null && current != null) {
-    if (selectedPackageId.value !== current) selectedPackageId.value = current
-    return
-  }
-  if (current !== cleaned) sel.setSingleSelected(props.modelId, 'packages', cleaned)
-}, {immediate: true})
-
-
-watch(storeSelectedPackageId, (val) => {
-  if ((selectedPackageId.value ?? null) !== (val ?? null)) selectedPackageId.value = val
-}, {immediate: true})
-
+function isSelected(id: string): boolean {
+  return (storeSelectedPackageId.value ?? null) === id
+}
 
 const includedAssistFromSelected = computed<string[]>(() => {
   const list = packages.value || []
-  const selPkg = list.find(p => p.packageId === selectedPackageId.value)
+  const selPkg = list.find(p => p.packageId === storeSelectedPackageId.value)
   if (!selPkg) return []
   return (selPkg.options || [])
       .filter(o => !!o.isDriverAssistance)
       .map(o => o.optionId)
 })
 
-
-watch([selectedPackageId, includedAssistFromSelected], () => {
-  const ids = selectedPackageId.value ? includedAssistFromSelected.value : []
+watch([storeSelectedPackageId, includedAssistFromSelected], () => {
+  const ids = storeSelectedPackageId.value ? includedAssistFromSelected.value : []
   sel.setIncludedAssistance(props.modelId, ids)
 }, {immediate: true})
 
-function onCardChecked(packageId: string, isChecked: boolean) {
+function onToggle(packageId: string, isChecked: boolean) {
   sel.setSingleSelected(props.modelId, 'packages', isChecked ? packageId : null)
 }
 </script>
