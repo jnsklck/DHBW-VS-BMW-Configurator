@@ -103,7 +103,7 @@
           </div>
           <div class="pt-[32px]">
             <standard-button
-                :button-link="'/configurator'" :button-style="'bmw-transparent-dark'"
+                :button-link="'/construction-page'" :button-style="'bmw-transparent-dark'"
                 :button-text="'Konfigurieren & Preise'"/>
           </div>
         </div>

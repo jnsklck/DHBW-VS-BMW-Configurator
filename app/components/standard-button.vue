@@ -8,7 +8,7 @@
         displayStyle.border
       ]"
       style="cursor: pointer"
-      @click="navigateTo(buttonLink)">
+      @click="handleClick">
     {{ buttonText }}
   </button>
 </template>
@@ -49,5 +49,12 @@ const buttonStyles: Record<string, {
 } as const
 
 const displayStyle = buttonStyles[props.buttonStyle]
+
+const handleClick = () => {
+  const link = typeof props.buttonLink === 'string' ? props.buttonLink.trim() : ''
+  if (link) {
+    navigateTo(link)
+  }
+}
 </script>
 

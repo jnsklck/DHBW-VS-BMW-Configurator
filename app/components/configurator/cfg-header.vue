@@ -16,7 +16,7 @@
 
           <div class="flex flex-nowrap flex-col gap-0 items-start justify-center ">
             <span class="cfg-font-header whitespace-nowrap"> {{ vehicleData.model }} </span>
-            <span class="cfg-font-values"></span>
+            <span class="cfg-font-values"/>
           </div>
 
           <div class="lg:flex hidden gap-6 items-center">
