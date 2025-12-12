@@ -3,7 +3,7 @@
     <div class="grid grid-cols-4 gap-4 place-items-center">
       <button
           v-for="(cell, idx) in cells"
-          :key="idx"
+          :key="cell.id || idx"
           :aria-checked="selectedIndex === idx"
           :class="selectedIndex === idx
           ? 'border-secondary ring-3 ring-secondary'
@@ -11,10 +11,10 @@
           class="rounded-full border transition overflow-hidden relative w-18 h-18"
           role="radio"
           type="button"
+          :aria-label="cell.alt"
           @click="onClick(idx)"
       >
         <img :alt="cell.alt" :src="cell.img" class="w-full aspect-square object-cover rounded-full" loading="lazy">
-        <span class="sr-only">{{ cell.alt }}</span>
       </button>
     </div>
   </div>
@@ -31,6 +31,7 @@ interface Props {
   isStandardField?: string
   imageBasePath?: string
   imageFromId?: boolean
+  imageField?: string
   // v-model for selection
   selectedId?: string | null
 }
@@ -43,6 +44,7 @@ const props = withDefaults(defineProps<Props>(), {
   isStandardField: 'isStandard',
   imageBasePath: '',
   imageFromId: true,
+  imageField: 'image',
   selectedId: null,
 })
 
@@ -51,44 +53,33 @@ const emit = defineEmits<{
   (e: 'update:selectedId', val: string | null): void
 }>()
 
-const useItemsMode = computed(() => (props.items?.length ?? 0) > 0)
-
-// Build cells depending on mode
 const cells = computed(() => {
   const arr = props.items ?? []
-  return arr.map((it: Record<string, any>) => {
-    const id = it?.[props.idField as string]
-    const img = props.imageBasePath + '/' + id + '.webp'
+  return arr.map((it: Record<string, unknown>) => {
+    const id = String(it?.[props.idField as string] ?? '')
+    const name = String(it?.[props.nameField as string] ?? '')
+    const price = String(it?.[props.priceDisplayField as string] ?? '')
+    const isStd = Boolean(it?.[props.isStandardField as string])
+    const alt = [name, price || (isStd ? 'Serie' : '')].filter(Boolean).join(' ').trim()
+    const img = props.imageFromId
+      ? `${props.imageBasePath}/${id}.webp`
+      : String(it?.[props.imageField as string] ?? '')
 
-    // Resolve label parts
-    const name = (it?.[props.nameField as string] as string | undefined) || ''
-    const priceDisplay = (it?.[props.priceDisplayField as string] as string | undefined) || ''
-    const isStd = !!(it?.[props.isStandardField as string] as unknown)
-    const label = [
-      name,
-      priceDisplay || (isStd ? 'Serie' : ''),
-    ].filter(Boolean).join(' ').trim()
-
-    return {img, alt: label, id}
+    return { img, alt, id }
   })
 })
 
-// Selected index resolution
+// Selected index
 const selectedIndex = computed(() => {
-  if (!useItemsMode.value) return -1
   if (!props.selectedId) return -1
-  const idx = cells.value.findIndex(c => (c as unknown as { id?: string }).id === props.selectedId)
-  return idx
+  return cells.value.findIndex(c => c.id === props.selectedId)
 })
 
 function onClick(idx: number) {
   const cell = cells.value[idx]
   if (!cell) return
-  if (useItemsMode.value) {
-    // Update selectedId via v-model and still emit select for backwards-compat consumers
-    const id = (cell as unknown as { id?: string }).id ?? null
-    emit('update:selectedId', id)
-  }
+  const id = (cell as { id?: string }).id ?? null
+  emit('update:selectedId', id)
   emit('select', idx)
 }
 </script>
