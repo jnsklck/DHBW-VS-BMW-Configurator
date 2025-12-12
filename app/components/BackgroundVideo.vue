@@ -58,8 +58,8 @@
 .yt-blocker {
   position: absolute;
   inset: 0;
-  z-index: 2; /* über dem iframe */
-  pointer-events: auto; /* fängt alle Klicks/Hover ab */
+  z-index: 2;
+  pointer-events: auto;
   background: transparent;
 }
 </style>

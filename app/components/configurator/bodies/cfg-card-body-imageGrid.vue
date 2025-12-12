@@ -32,7 +32,6 @@ interface Props {
   imageBasePath?: string
   imageFromId?: boolean
   imageField?: string
-  // v-model for selection
   selectedId?: string | null
 }
 

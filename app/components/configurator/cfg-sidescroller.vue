@@ -1,6 +1,5 @@
 <template>
   <div
-      ref="sidescroller"
       class="h-full w-full relative"
       tabindex="0"
       @wheel.prevent="onWheel"
@@ -25,7 +24,7 @@
 
 <script lang="ts" setup>
 import type {Component} from 'vue'
-import {computed, onMounted, ref} from 'vue'
+import {computed} from 'vue'
 import CfgCarouselEngine from '~/components/configurator/sections/cfg-carousel-engine.vue'
 import CfgCarouselExteriorColors from '~/components/configurator/sections/cfg-carousel-exterior-colors.vue'
 import CfgCarouselRims from '~/components/configurator/sections/cfg-carousel-rims.vue'
@@ -109,16 +108,6 @@ function goNext() {
 function goPrev() {
   syncedActiveIndex.value = clamp(syncedActiveIndex.value - 1, 0, carousels.length - 1)
 }
-
-const sidescroller = ref<HTMLElement | null>(null)
-
-function focusScrollerSoon() {
-  requestAnimationFrame(() => sidescroller.value?.focus())
-}
-
-onMounted(() => {
-  focusScrollerSoon()
-})
 </script>
 
 <style scoped>
