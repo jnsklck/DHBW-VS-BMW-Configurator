@@ -1,5 +1,5 @@
 <template>
-  <CfgCarouselShell :item-basis-class="'basis-[85%]'" :items="services" headline="Services">
+  <CfgCarouselShell v-if="!pending && !error" :item-basis-class="'basis-[85%]'" :items="services" headline="Services">
     <template #item="{ item }">
       <cfg-card
           :checked="isSelected(item.serviceId)"

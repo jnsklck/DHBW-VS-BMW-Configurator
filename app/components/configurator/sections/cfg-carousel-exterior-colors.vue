@@ -1,16 +1,12 @@
 <template>
-  <CfgCarouselShell :item-basis-class="'basis-[90%]'" :items="[{}]" headline="Außenfarben">
+  <CfgCarouselShell v-if="!pending && !error" :item-basis-class="'basis-[90%]'" :items="[{}]" headline="Außenfarben">
     <template #item>
       <cfg-card
           :headline="selectedColorName" :price="selectedColorPriceDisplay"
           :selectable="false" button-text="Details anzeigen">
         <div>
-          <div v-if="pending" class="text-sm text-gray-500">Lade Farben…</div>
-          <div v-else-if="error" class="text-sm text-red-600">{{ error.message || 'Fehler beim Laden' }}</div>
-
           <CfgCardBodyImageGrid
-              v-else
-              v-model:selected-id="selectedColorId"
+              v-model:selected-id="selectedId"
               :items="colors"
               id-field="colorId"
               image-base-path="/img/cfg-colors"
@@ -23,6 +19,9 @@
       </cfg-card>
     </template>
   </CfgCarouselShell>
+
+  <div v-if="pending" class="text-sm text-gray-500">Lade Farben…</div>
+  <div v-else-if="error" class="text-sm text-red-600">{{ error?.message || 'Fehler beim Laden' }}</div>
 </template>
 
 <script lang="ts" setup>
@@ -43,9 +42,6 @@ interface Color {
 
 const props = defineProps<{ modelId: string }>()
 
-// Parent can bind via v-model:selectedColorId
-const selectedColorId = defineModel<string | null>('selectedColorId', {default: null})
-
 const {data, pending, error} = await useFetch<Color[]>(
     '/api/configurator/colorByModel',
     {
@@ -64,6 +60,14 @@ const storeSelectedColorId = computed<string | null>(() => {
   return ids.length ? ids[0] : null
 })
 
+const selectedId = computed<string | null>({
+  get: () => storeSelectedColorId.value,
+  set: (val) => {
+    const cleaned = val === '' ? null : val
+    sel.setSingleSelected(props.modelId, 'color', cleaned)
+  }
+})
+
 const selectedColor = computed(() => colors.value.find(c => c.colorId === storeSelectedColorId.value) || null)
 const selectedColorName = computed(() => selectedColor.value?.colorName ?? '')
 const selectedColorPriceDisplay = computed(() => {
@@ -72,30 +76,14 @@ const selectedColorPriceDisplay = computed(() => {
   return c.priceDisplay || (c.isStandard ? 'Serie' : '')
 })
 
-watch(storeSelectedColorId, (val) => {
-  if ((selectedColorId.value ?? null) !== (val ?? null)) selectedColorId.value = val
+// Default selection
+watch(colors, (arr) => {
+  if (!arr || arr.length === 0) return
+  const hasStore = !!(storeSelectedColorId.value ?? null)
+  if (hasStore) return
+  const std = arr.find(c => c.isStandard)
+  if (std) sel.setSingleSelected(props.modelId, 'color', std.colorId)
 }, {immediate: true})
-
-watch(selectedColorId, (val) => {
-  const cleaned: string | null = val === '' ? null : val
-  const current: string | null = storeSelectedColorId.value
-  if (cleaned == null && current != null) {
-    if (selectedColorId.value !== current) selectedColorId.value = current
-    return
-  }
-  if (current !== cleaned) sel.setSingleSelected(props.modelId, 'color', cleaned)
-})
-
-onMounted(() => {
-  watch(colors, (arr) => {
-    if (!arr || arr.length === 0) return
-    const hasStore = !!(storeSelectedColorId.value && storeSelectedColorId.value !== '')
-    const hasVm = !!(selectedColorId.value && selectedColorId.value !== '')
-    if (hasStore || hasVm) return
-    const std = arr.find(c => c.isStandard)
-    if (std) sel.setSingleSelected(props.modelId, 'color', std.colorId)
-  }, {immediate: true})
-})
 
 watch(colors, (arr) => {
   const entries = (arr || []).map(c => ({id: c.colorId, price: c.price}))
