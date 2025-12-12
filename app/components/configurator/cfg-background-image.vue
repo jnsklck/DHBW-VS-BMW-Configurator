@@ -41,6 +41,13 @@ const selectedRimId = computed<string | null>(() => {
   return ids.length ? ids[0] : null
 })
 
+// Interieur selection
+const selectedInterieurId = computed<string | null>(() => {
+  if (!props.modelId) return null
+  const ids = sel.getSectionSelection(props.modelId, 'interieur')
+  return ids.length ? ids[0] : null
+})
+
 const loaded = ref(false)
 const sectionKey = computed(() => (props.activeSectionKey || '').toLowerCase())
 const fileName = computed(() => {
@@ -56,7 +63,14 @@ const fileName = computed(() => {
 })
 
 const currentImg = computed(() => {
-  console.log(props.modelId, selectedColorId.value, selectedRimId.value)
+  // Interieur
+  if (sectionKey.value === 'interieur') {
+    if (!props.modelId || !selectedInterieurId.value) return ''
+    // As requested, use path without file extension
+    return `/img/cfg-background/${props.modelId}/interieur/${selectedInterieurId.value}.webp`
+  }
+
+  // Others (exterier view)
   if (!props.modelId || !selectedColorId.value || !selectedRimId.value) return ''
   return `/img/cfg-background/${props.modelId}/${selectedColorId.value}/${selectedRimId.value}/${fileName.value}.webp`
 })
