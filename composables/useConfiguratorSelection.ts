@@ -1,7 +1,3 @@
-// Global configurator selection state using Nuxt useState
-// Keeps track of per-model selections per section and provides
-// helpers for the currently selected engine and its data.
-
 export type SectionKey = string
 
 export interface EngineData {
@@ -28,20 +24,19 @@ type PriceMap = Record<string /* modelId */, Record<SectionKey, Record<string /*
 type IncludedAssistMap = Record<string /* modelId */, Set<string /* optionId */>>
 
 export function useConfiguratorSelection() {
-    // Central selection storage
+
     const selections = useState<SelectionMap>('cfg:selections', () => ({}))
-    // Price registry per model/section/id
+
     const prices = useState<PriceMap>('cfg:prices', () => ({}))
-    // Assistance options that are included via selected package (per model)
+
     const includedAssistanceByModel = useState<IncludedAssistMap>('cfg:includedAssist', () => ({}))
 
-    // Selected engine id per model
+    // Engine
     const selectedEngineId = useState<Record<string, string | null>>(
         'cfg:selectedEngineId',
         () => ({})
     )
 
-    // Selected engine object per model for quick access in header/overview
     const selectedEngineData = useState<Record<string, EngineData | null>>(
         'cfg:selectedEngineData',
         () => ({})
@@ -58,14 +53,14 @@ export function useConfiguratorSelection() {
         return byModel[section]
     }
 
-    // Multiple select toggle
+    // Multiple
     function setSelected(modelId: string, section: SectionKey, id: string, on: boolean) {
         const set = ensureSection(modelId, section)
         if (on) set.add(id)
         else set.delete(id)
     }
 
-    // Single select (replaces others)
+    // Single
     function setSingleSelected(modelId: string, section: SectionKey, id: string | null) {
         const set = ensureSection(modelId, section)
         set.clear()
@@ -77,11 +72,9 @@ export function useConfiguratorSelection() {
         return set ? Array.from(set) : []
     }
 
-    // --- Included assistance (package-provided) helpers ---
+    // Included assistance options (decided selected package)
     function setIncludedAssistance(modelId: string, ids: string[]) {
-        // Replace the set for the given modelId
         includedAssistanceByModel.value[modelId] = new Set(ids)
-        // Also prune these ids from user-chosen assistance selection to avoid confusion
         const assistSet = selections.value[modelId]?.['assistance']
         if (assistSet && assistSet.size) {
             let changed = false
@@ -91,9 +84,8 @@ export function useConfiguratorSelection() {
                     changed = true
                 }
             }
-            // No need to emit since we mutate reactive Set within state; Vue will notice size change
             if (changed) {
-                // noop: mutation done above
+                /* empty */
             }
         }
     }
@@ -107,7 +99,7 @@ export function useConfiguratorSelection() {
         return !!includedAssistanceByModel.value[modelId]?.has(id)
     }
 
-    // --- Prices helpers ---
+    // Pricing
     function ensurePriceSection(modelId: string, section: SectionKey) {
         if (!prices.value[modelId]) prices.value[modelId] = {}
         if (!prices.value[modelId][section]) prices.value[modelId][section] = {}
@@ -167,7 +159,7 @@ export function useConfiguratorSelection() {
         return '- €'
     }
 
-    // Engine-specific helpers
+    // Engine
     function setSelectedEngine(modelId: string, engine: EngineData | null) {
         selectedEngineId.value[modelId] = engine?.engineId ?? null
         selectedEngineData.value[modelId] = engine
