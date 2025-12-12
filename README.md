@@ -4,11 +4,11 @@ An interactive BMW website + vehicle configurator built with Nuxt 4 (Vue 3, Type
 
 This README documents the actual stack, scripts, environment variables, and project structure. Unknowns are marked as TODOs.
 
-## Overview
+## TechStack
 
-- Stack: Nuxt 4 + Vue 3 + TypeScript
-- Server routes: Nuxt/Nitro under `server/api/*`
+- Stack: Nuxt 4 + Vue 3 + TypeScript + Tailwind CSS
 - Database: PostgreSQL with Drizzle ORM (`drizzle-kit` for migrations)
+- Server routes: Nuxt/Nitro under `server/api/*`
 - Styling/UI: `@nuxt/ui`, `@nuxt/icon`
 - Content/Image tooling: `@nuxt/content`, `@nuxt/image`
 
@@ -17,6 +17,36 @@ This README documents the actual stack, scripts, environment variables, and proj
 - Node.js 20+
 - npm
 - PostgreSQL (local or remote)
+
+## Entry points
+
+- App entry: `app/app.vue` (Nuxt 4 application shell).
+- Server routes: files under `server/api/**` become endpoints automatically.
+- Static assets: `public/**` served at site root.
+## Project structure
+
+High-level layout:
+
+```
+.
+├─ app/                    # Nuxt application (Vue components, pages, layouts, assets)
+│  ├─ components/          # UI + configurator components
+│  ├─ pages/               # Route views
+│  └─ layouts/             # App layouts
+├─ composables/            # Shared Vue/Nuxt composables
+├─ public/                 # Static assets (served as-is)
+├─ server/
+│  ├─ api/                 # Server API routes (Nitro handlers)
+│  ├─ db/                  # Drizzle schema, migrations, DB helpers
+│  └─ utils/               # Server utilities (e.g., drizzle composable)
+├─ drizzle.config.ts       # Drizzle Kit configuration
+├─ nuxt.config.ts          # Nuxt configuration (modules, meta, CSS, etc.)
+├─ eslint.config.mjs       # ESLint configuration (via @nuxt/eslint)
+├─ tsconfig.json           # TypeScript configuration
+├─ qodana.yaml             # Qodana static analysis config (JetBrains)
+├─ package.json            # Scripts and dependencies
+└─ package-lock.json       # npm lockfile
+```
 
 ## Setup
 
@@ -103,40 +133,3 @@ Server handlers live under `server/api`. Key configurator endpoints:
 
 - Schema defined in `server/db/schema.ts` (tables: `model`, `engine`, `color`, `model_color`, `wheel_rim`, `model_rim`, `interieur`, `equipment_options`, `equipment_packages`, `package_contents`, `accessory`, `service`).
 - Drizzle setup for runtime in `server/utils/drizzle.ts`
-
-## Project structure
-
-High-level layout:
-
-```
-.
-├─ app/                    # Nuxt application (Vue components, pages, layouts, assets)
-│  ├─ components/          # UI + configurator components
-│  ├─ pages/               # Route views
-│  └─ layouts/             # App layouts
-├─ composables/            # Shared Vue/Nuxt composables
-├─ public/                 # Static assets (served as-is)
-├─ server/
-│  ├─ api/                 # Server API routes (Nitro handlers)
-│  ├─ db/                  # Drizzle schema, migrations, DB helpers
-│  └─ utils/               # Server utilities (e.g., drizzle composable)
-├─ drizzle.config.ts       # Drizzle Kit configuration
-├─ nuxt.config.ts          # Nuxt configuration (modules, meta, CSS, etc.)
-├─ eslint.config.mjs       # ESLint configuration (via @nuxt/eslint)
-├─ tsconfig.json           # TypeScript configuration
-├─ qodana.yaml             # Qodana static analysis config (JetBrains)
-├─ package.json            # Scripts and dependencies
-└─ package-lock.json       # npm lockfile
-```
-
-## Linting & formatting
-
-- ESLint is configured via `@nuxt/eslint` and `eslint.config.mjs`.
-- Run manually, for example: `npx eslint .`  
-TODO: Add npm scripts for linting/formatting if desired.
-
-## Entry points
-
-- App entry: `app/app.vue` (Nuxt 4 application shell).
-- Server routes: files under `server/api/**` become endpoints automatically.
-- Static assets: `public/**` served at site root.
