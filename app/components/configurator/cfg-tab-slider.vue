@@ -16,7 +16,7 @@ import type {TabsItem} from '@nuxt/ui'
 const items: TabsItem[] = [
   {label: 'Antrieb'},
   {label: 'Außenfarben'},
-  {label: 'Räder'},
+  {label: 'Felgen'},
   {label: 'Interieurdesign'},
   {label: 'Pakete'},
   {label: 'Fahrassistenz'},
@@ -42,11 +42,16 @@ const tabUi = {
     'rounded-full',
     'transition-colors',
     'hover:bg-[var(--color-BMW)]/10',
+    'data-[state=active]:!bg-transparent',
+    'text-inherit',
+    'hover:!text-inherit',
+    'data-[state=active]:!text-inherit'
   ].join(' '),
   label: [
-    'data-[state=active]:!text-inverted',
-    'data-[state=active]:font-semibold'
+    '!font-normal',
+    'data-[state=active]:!font-normal',
+    '!text-inherit'
   ].join(' '),
-  indicator: 'rounded-full bg-[var(--color-BMW)]'
+  indicator: 'hidden'
 }
 </script>
