@@ -8,7 +8,6 @@
       @keydown.down.prevent="goNext"
   >
     <div class="h-full w-full overflow-hidden flex p-11 justify-center">
-      <!-- Only render the active carousel; pass model identification down -->
       <component :is="activeCarousel.component" :key="activeCarousel.key" :model-id="props.modelId"/>
     </div>
 
@@ -22,12 +21,11 @@
       />
     </div>
   </div>
-</template>
+  </template>
 
 <script lang="ts" setup>
 import type {Component} from 'vue'
-import {computed, h, onMounted, ref} from 'vue'
-import CfgCarousel from '~/components/configurator/cfg-carousel.vue'
+import {computed, onMounted, ref} from 'vue'
 import CfgCarouselEngine from '~/components/configurator/sections/cfg-carousel-engine.vue'
 import CfgCarouselExteriorColors from '~/components/configurator/sections/cfg-carousel-exterior-colors.vue'
 import CfgCarouselRims from '~/components/configurator/sections/cfg-carousel-rims.vue'
@@ -38,53 +36,6 @@ import CfgCarouselAccessories from "~/components/configurator/sections/cfg-carou
 import CfgCarouselServices from "~/components/configurator/sections/cfg-carousel-services.vue";
 import CfgOverview from '~/components/configurator/sections/cfg-overview.vue'
 
-const makeCarousel = (label: string) => {
-  return {
-    name: `CfgCarouselWrap${label}`,
-    props: {
-      modelId: {type: String, default: ''},
-    },
-    render(this: { modelId: string }) {
-      const key = label
-
-      const componentMap: Record<string, Component> = {
-        engine: CfgCarouselEngine,
-        color: CfgCarouselExteriorColors,
-        rims: CfgCarouselRims,
-        interieur: CfgCarouselInterieur,
-        packages: CfgCarouselPackages,
-        assistance: CfgCarouselAssistance,
-        accessories: CfgCarouselAccessories,
-        services: CfgCarouselServices,
-        overview: CfgOverview,
-      }
-      const Target: Component = componentMap[key] || CfgCarousel
-
-      const baseProps: Record<string, unknown> = {modelId: this.modelId}
-      const genericProps: Record<string, unknown> = {
-        ...baseProps,
-        sectionLabel: label,
-        headline: label,
-        count: 5,
-        buttonText: 'Auswählen',
-        buttonLink: '#',
-      }
-
-      return h(
-          Target,
-          Target === CfgCarousel ? genericProps : baseProps,
-          Target === CfgCarousel
-              ? {
-                default: () => h('div', {class: 'p-4 text-center'}, [
-                  h('div', {class: 'text-sm text-gray-500 mb-1'}, label),
-                  h('div', {class: 'text-xs text-gray-400'}, `Model: ${this.modelId || '—'}`),
-                ]),
-              }
-              : undefined,
-      )
-    },
-  }
-}
 
 const labels = [
   'engine',
@@ -96,30 +47,44 @@ const labels = [
   'accessories',
   'services',
   'overview'
-]
+] as const
+type Label = typeof labels[number]
 
-type CarouselDef = { key: string; component: Component }
-const carousels = labels.map<CarouselDef>(label => ({key: label, component: makeCarousel(label)}))
+// Binding correct page of sidescroller to correct carousel
+const componentMap: Record<Label, Component> = {
+  engine: CfgCarouselEngine,
+  color: CfgCarouselExteriorColors,
+  rims: CfgCarouselRims,
+  interieur: CfgCarouselInterieur,
+  packages: CfgCarouselPackages,
+  assistance: CfgCarouselAssistance,
+  accessories: CfgCarouselAccessories,
+  services: CfgCarouselServices,
+  overview: CfgOverview,
+}
 
+type CarouselDef = Readonly<{ key: Label; component: Component }>
+const carousels: readonly CarouselDef[] = labels.map(label => ({
+  key: label,
+  component: componentMap[label],
+}))
+
+// Index for scrolling and using the tab-slider
 const props = defineProps<{ activeIndex?: number; modelId?: string }>()
 const emit = defineEmits<{ (e: 'update:activeIndex', value: number): void }>()
 
-function clamp(val: number, min: number, max: number) {
-  return Math.max(min, Math.min(max, val))
-}
+const clamp = (n: number, min: number, max: number) => (n < min ? min : n > max ? max : n)
+const maxIndex = computed(() => carousels.length - 1)
 
-const syncedActiveIndex = computed<number>({
-  get() {
-    const v = typeof props.activeIndex === 'number' ? props.activeIndex : 0
-    return clamp(v, 0, carousels.length - 1)
-  },
-  set(v: number) {
-    emit('update:activeIndex', clamp(v, 0, carousels.length - 1))
-  }
+const syncedActiveIndex = computed({
+  get: () => clamp(props.activeIndex ?? 0, 0, maxIndex.value),
+  set: (v: number) => emit('update:activeIndex', clamp(v, 0, maxIndex.value)),
 })
 
-const activeCarousel = computed(() => carousels[syncedActiveIndex.value])
+const activeCarousel = computed<CarouselDef>(() => carousels[syncedActiveIndex.value]!)
 
+
+// Wheel scrolling behaviour
 let wheelCooldown = false
 const wheelCooldownMs = 350
 
