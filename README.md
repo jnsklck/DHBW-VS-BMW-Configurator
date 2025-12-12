@@ -133,3 +133,19 @@ Server handlers live under `server/api`. Key configurator endpoints:
 
 - Schema defined in `server/db/schema.ts` (tables: `model`, `engine`, `color`, `model_color`, `wheel_rim`, `model_rim`, `interieur`, `equipment_options`, `equipment_packages`, `package_contents`, `accessory`, `service`).
 - Drizzle setup for runtime in `server/utils/drizzle.ts`
+
+
+## AI Usage Declaration
+
+- Coding Prompts:
+  - using Claude Sonnet 4.5: 
+  - Prompts:
+    - `I receive the following error with this code snippet: <Error Description>. What is the cause of this issue? Here is the code snippet: <Code Snippet>`
+    - `I have the following code snippet: <Code Snippet>. Is there a way to simplify this code snippet?`
+    - `I want to implement the following feature: <Feature Description>. What is the best way to do this?`
+
+- README: 
+  - using Google Gemini & Claude Sonnet 4.5:
+  - Prompt:
+    - `Here is the link to my GitHub repository. Based on the files in the repository, generate a README containing TechStack, Projectstructure, Requirements, Entrypoints, and a short description of the project.`
+  - The README was adjusted to fit the project, after the initial generation.
