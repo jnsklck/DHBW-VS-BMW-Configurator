@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col gap-6">
     <div>
-      <span class="title-font">{{ getSectionMetaData(props.sectionLabel) }}</span>
+      <span class="title-font">{{ capitalizeFirstLetter(props.sectionLabel) }}</span>
     </div>
     <UCarousel
         v-slot="{ item }"
@@ -41,25 +41,8 @@ const props = defineProps({
 
 const items = computed(() => Array.from({length: Math.max(1, props.count)}, (_, i) => i))
 
-function getSectionMetaData(section: string): { headline: string } | null {
-  switch (section) {
-    case 'engine':
-      return {headline: 'Antrieb'}
-    case 'außenfarben':
-      return {headline: 'Außenfarben'}
-    case 'räder':
-      return {headline: 'Räder'}
-    case 'interieurdesign':
-      return {headline: 'Interieurdesign'}
-    case 'pakete':
-      return {headline: 'Pakete'}
-    case 'sonderausstattung':
-      return {headline: 'Sonderausstattung'}
-    case 'zubehör':
-      return {headline: 'Zubehör'}
-    default:
-      return null
-  }
+function capitalizeFirstLetter(section: string): string {
+  return String(section).charAt(0).toUpperCase() + String(section).slice(1);
 }
 
 </script>
