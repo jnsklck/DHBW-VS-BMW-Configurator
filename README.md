@@ -7,7 +7,7 @@ This README documents the actual stack, scripts, environment variables, and proj
 ## TechStack
 
 - Stack: Nuxt 4 + Vue 3 + TypeScript + Tailwind CSS
-- Database: PostgreSQL with Drizzle ORM (`drizzle-kit` for migrations)
+- Database: PostgreSQL with Drizzle ORM (`drizzle-kit` for migrations) -> DB export with data included in repository
 - Server routes: Nuxt/Nitro under `server/api/*`
 - Styling/UI: `@nuxt/ui`, `@nuxt/icon`
 - Content/Image tooling: `@nuxt/content`, `@nuxt/image`
@@ -133,6 +133,7 @@ Server handlers live under `server/api`. Key configurator endpoints:
 
 - Schema defined in `server/db/schema.ts` (tables: `model`, `engine`, `color`, `model_color`, `wheel_rim`, `model_rim`, `interieur`, `equipment_options`, `equipment_packages`, `package_contents`, `accessory`, `service`).
 - Drizzle setup for runtime in `server/utils/drizzle.ts`
+- An export of the database Schema (including data) can be found in the repository.
 
 
 ## AI Usage Declaration
