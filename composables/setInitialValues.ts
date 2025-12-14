@@ -38,7 +38,6 @@ export async function setInitialValues(modelId: string) {
         const std = colorsRes.value.find(c => c.isStandard) ?? colorsRes.value[0]
         if (std) {
             sel.setSingleSelected(modelId, 'color', std.colorId)
-            // Optional: register prices for totals
             sel.registerSectionPrices(modelId, 'color', colorsRes.value.map(c => ({id: c.colorId, price: c.price})))
         }
     }
